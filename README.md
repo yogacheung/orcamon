@@ -40,6 +40,37 @@ Orcamon sits on your desktop and reflects what your AI coding agents are doing i
   </tr>
 </table>
 
+## Create & Switch Custom Characters
+
+Turn any single character image into a full 31-state animated desktop pet and switch between **Orcamon** and your custom characters anytime.
+
+1. **Generate a character image** using your preferred AI image generator (full guide & optional pose prompts in [character/PROMPT_TEMPLATE.md](character/PROMPT_TEMPLATE.md)):
+
+   ```text
+   A charming, crisp stylized desktop pet mascot of [CHARACTER] ([STYLE]),
+   facing right in a friendly hovering/standing pose, clean silhouette, vibrant
+   readable details, centered with generous padding on a PURE FLAT SOLID WHITE
+   (#FFFFFF) background. NO floor shadow, NO gradients, NO text, NO borders.
+   ```
+
+   Save the image under `character/` (for example, `character/foxbot.png`). Optional pose variants (`building.png`, `juggling.png`, `sleeping.png`, `yawning.png`, `sweeping.png`, `carrying.png`, `drag.png`, `mini-sleep.png`) can be placed in `character/<name>-poses/`.
+
+2. **Create & switch in 1 click (In-App)**:
+   - Open **Orcamon → Settings → Theme**.
+   - Click **Copy Prompt Template** to copy the prompt, or click **Create Character…** and pick your saved image.
+   - Orcamon removes the background, generates all 31 animated states + 9-state Mini Mode into your user themes folder, and switches to your new character immediately.
+   - Switch back to **Orcamon** or any saved character anytime from **Settings → Theme** or the menu bar tray.
+
+3. **Or create from the CLI**:
+
+   ```bash
+   # Print a customized AI prompt template
+   npm run create-character -- --prompt --name "Foxbot" --style "cyberpunk neon fox"
+
+   # Build & install a switchable character theme
+   npm run create-character -- character/foxbot.png --name "Foxbot"
+   ```
+
 ## Quick Start
 
 Requires **Node.js >= 22.12.0**.
