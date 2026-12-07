@@ -235,6 +235,8 @@ contextBridge.exposeInMainWorld("settingsAPI", {
   },
   openUserThemesDir: () => ipcRenderer.invoke("settings:open-user-themes-dir"),
   importUserThemeZip: () => ipcRenderer.invoke("settings:import-user-theme-zip"),
+  createCharacterFromImage: () => ipcRenderer.invoke("settings:create-character-from-image"),
+  copyCharacterPrompt: () => ipcRenderer.invoke("settings:copy-character-prompt"),
   refreshCodexPets: () => ipcRenderer.invoke("settings:refresh-codex-pets"),
   openCodexPetsDir: () => ipcRenderer.invoke("settings:open-codex-pets-dir"),
   importCodexPetZip: () => ipcRenderer.invoke("settings:import-codex-pet-zip"),

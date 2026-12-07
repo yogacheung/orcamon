@@ -1036,6 +1036,29 @@
     row.appendChild(codexGroup.group);
 
     const userThemeGroup = buildThemeActionGroup(t("themeActionGroupUserThemes"));
+    const createCharBtn = helpers.buildButton({
+      label: "Create Character…",
+      tone: "accent",
+      size: "compact",
+      title: "Pick a PNG/JPG character image to generate all 31 animated states and switch immediately",
+      disabled: !!runtime.characterCreatePending
+        || !window.settingsAPI
+        || typeof window.settingsAPI.createCharacterFromImage !== "function",
+      pending: !!runtime.characterCreatePending,
+    });
+    createCharBtn.addEventListener("click", handleCreateCharacterFromImage);
+    userThemeGroup.buttons.appendChild(createCharBtn);
+
+    const copyPromptBtn = helpers.buildButton({
+      label: "Copy Prompt Template",
+      size: "compact",
+      title: "Copy an AI image prompt template for generating a new character",
+      disabled: !window.settingsAPI
+        || typeof window.settingsAPI.copyCharacterPrompt !== "function",
+    });
+    copyPromptBtn.addEventListener("click", handleCopyCharacterPrompt);
+    userThemeGroup.buttons.appendChild(copyPromptBtn);
+
     const importThemeBtn = helpers.buildButton({
       labelKey: "themeImportUserThemeZip",
       size: "compact",
@@ -1071,6 +1094,40 @@
     }
 
     return row;
+  }
+
+  async function handleCreateCharacterFromImage() {
+    if (!window.settingsAPI || typeof window.settingsAPI.createCharacterFromImage !== "function") return;
+    if (runtime.characterCreatePending) return;
+    runtime.characterCreatePending = true;
+    ops.requestRender({ content: true });
+    try {
+      const result = await window.settingsAPI.createCharacterFromImage();
+      if (!result || result.status === "cancel") return;
+      if (result.status !== "ok") {
+        helpers.showToast(result.message || "Failed to create character", "error");
+        return;
+      }
+      await ops.fetchThemes();
+      helpers.showToast(`Created & switched to ${result.name}`, "ok");
+    } catch (err) {
+      helpers.showToast((err && err.message) || "Failed to create character", "error");
+    } finally {
+      runtime.characterCreatePending = false;
+      if (state.activeTab === "theme") ops.requestRender({ content: true });
+    }
+  }
+
+  async function handleCopyCharacterPrompt() {
+    if (!window.settingsAPI || typeof window.settingsAPI.copyCharacterPrompt !== "function") return;
+    try {
+      const result = await window.settingsAPI.copyCharacterPrompt();
+      if (result && result.status === "ok") {
+        helpers.showToast("Character prompt template copied to clipboard", "ok");
+      }
+    } catch (err) {
+      helpers.showToast((err && err.message) || "Failed to copy prompt template", "error");
+    }
   }
 
   function buildThemeActionGroup(title) {

@@ -11,6 +11,7 @@ const {
 const { DEFAULT_INTEGRATION_INSTALLED_IDS } = require("./prefs");
 const { effectiveClaudeConfigDirs } = require("../hooks/claude-config-dirs");
 const settingsThemeImporter = require("./settings-theme-importer");
+const characterBuilder = require("./character-builder");
 const {
   listPetTintOptions,
   listPetAccessoryOptions,
@@ -991,7 +992,7 @@ function registerSettingsIpc(options = {}) {
     try {
       result = await dialog.showOpenDialog(getDialogParent(event), {
         properties: ["openFile"],
-        filters: [{ name: "Clawd theme zip", extensions: ["zip"] }],
+        filters: [{ name: "Orcamon theme zip", extensions: ["zip"] }],
       });
     } catch (err) {
       return { status: "error", message: `theme zip picker failed: ${err && err.message}` };
@@ -1012,6 +1013,60 @@ function registerSettingsIpc(options = {}) {
     } catch (err) {
       return { status: "error", message: (err && err.message) || String(err) };
     }
+  });
+
+  handle("settings:create-character-from-image", async (event) => {
+    const rejected = rejectUntrustedSettingsEvent(event);
+    if (rejected) return rejected;
+    const defaultCharacterDir = path.join(__dirname, "..", "character");
+    let picked;
+    try {
+      picked = await dialog.showOpenDialog(getDialogParent(event), {
+        title: "Select a Character Image",
+        defaultPath: fs.existsSync(defaultCharacterDir) ? defaultCharacterDir : undefined,
+        properties: ["openFile"],
+        filters: [{ name: "Character Image", extensions: ["png", "jpg", "jpeg", "webp"] }],
+      });
+    } catch (err) {
+      return { status: "error", message: `character image picker failed: ${err && err.message}` };
+    }
+    if (!picked || picked.canceled || !picked.filePaths || !picked.filePaths[0]) {
+      return { status: "cancel" };
+    }
+    try {
+      const userThemesDir = typeof themeLoader.ensureUserThemesDir === "function"
+        ? themeLoader.ensureUserThemesDir()
+        : null;
+      if (!userThemesDir) {
+        return { status: "error", message: "user themes directory is unavailable" };
+      }
+      let nativeImage = null;
+      try { ({ nativeImage } = require("electron")); } catch {}
+      const built = characterBuilder.buildCharacterTheme({
+        imagePath: picked.filePaths[0],
+        targetThemesDir: userThemesDir,
+        nativeImage,
+      });
+      if (settingsController && typeof settingsController.applyCommand === "function") {
+        await settingsController.applyCommand("setThemeSelection", { themeId: built.themeId });
+      }
+      return built;
+    } catch (err) {
+      return { status: "error", message: (err && err.message) || String(err) };
+    }
+  });
+
+  handle("settings:copy-character-prompt", (event) => {
+    const rejected = rejectUntrustedSettingsEvent(event);
+    if (rejected) return rejected;
+    const template = characterBuilder.getCharacterPromptTemplate();
+    try {
+      const { clipboard } = require("electron");
+      if (clipboard && typeof clipboard.writeText === "function") {
+        clipboard.writeText(template);
+      }
+    } catch {}
+    return { status: "ok", template };
   });
 
   handle("settings:refresh-codex-pets", () => codexPetMain.refreshFromSettings());

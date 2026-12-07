@@ -166,6 +166,8 @@ scripts/manual/reasonix-hook-budget/*
 !scripts/windows-process-chain-observer.ps1
 !scripts/validate-theme.js
 !scripts/create-theme.js
+!scripts/create-character.js
+!scripts/build-orcamon-assets.mjs
 !scripts/export-agent-icons.js
 !scripts/verify-electron-install.js
 !scripts/audit-repository-assets.js

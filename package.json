@@ -29,6 +29,7 @@
     "verify:release": "node scripts/verify-release-version.js && node scripts/verify-release-contributors.js",
     "generate:readme-contributors": "node scripts/generate-readme-contributors.js",
     "build:orcamon-assets": "node scripts/build-orcamon-assets.mjs",
+    "create-character": "node scripts/create-character.js",
     "create-theme": "node scripts/create-theme.js",
     "export-agent-icons": "node scripts/export-agent-icons.js",
     "install:claude-hooks": "node hooks/install.js",
