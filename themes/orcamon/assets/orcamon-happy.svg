@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 200" width="266" height="200">
+  <defs>
+    <radialGradient id="orcaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#009dff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#009dff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warnGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5733" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ff5733" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <style>
+    .orca-float {
+      transform-origin: 133px 104px;
+      animation: orcaFloat 3.4s ease-in-out infinite;
+    }
+    .orca-shadow {
+      transform-origin: 133px 182px;
+      animation: orcaShadow 3.4s ease-in-out infinite;
+    }
+    @keyframes orcaFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-1.2deg); }
+    }
+    @keyframes orcaShadow {
+      0%, 100% { transform: scaleX(1); opacity: 0.18; }
+      50% { transform: scaleX(0.90); opacity: 0.11; }
+    }
+    
+      .orca-happy { transform-origin: 133px 115px; animation: happyLeap 1.15s ease-in-out infinite; }
+      .star1 { animation: twinkle 1.0s ease-in-out infinite; }
+      .star2 { animation: twinkle 1.0s ease-in-out 0.3s infinite; }
+      .star3 { animation: twinkle 1.0s ease-in-out 0.6s infinite; }
+      @keyframes happyLeap {
+        0%, 100% { transform: translateY(2px) rotate(0deg); }
+        45% { transform: translateY(-16px) rotate(-6deg); }
+      }
+      @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+    
+  </style>
+  <ellipse class="orca-shadow" cx="133" cy="182" rx="66" ry="8.5" fill="#00e5ff" opacity="0.16"/>
+  
+  <g class="orca-happy">
+    <image href="sprite-base.png" x="0" y="0" width="266" height="200" preserveAspectRatio="xMidYMid meet"/>
+    
+  </g>
+  
+      <g class="star1" transform="translate(52, 46)">
+        <path d="M0,-9 L2.2,-2.2 L9,0 L2.2,2.2 L0,9 L-2.2,2.2 L-9,0 L-2.2,-2.2 Z" fill="#00f0ff"/>
+      </g>
+      <g class="star2" transform="translate(216, 40)">
+        <path d="M0,-11 L2.6,-2.6 L11,0 L2.6,2.6 L0,11 L-2.6,2.6 L-11,0 L-2.6,-2.6 Z" fill="#7bf6ff"/>
+      </g>
+      <g class="star3" transform="translate(148, 22)">
+        <path d="M0,-7 L1.8,-1.8 L7,0 L1.8,1.8 L0,7 L-1.8,1.8 L-7,0 L-1.8,-1.8 Z" fill="#ffffff"/>
+      </g>
+    
+</svg>

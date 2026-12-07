@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "owners": {
+    "build-release": "Electron packaging and release engineering",
+    "design-assets": "Editable source artwork and retained design inputs",
+    "docs-readme": "Documentation and README media",
+    "legal": "Licensing and distribution notices",
+    "test-suite": "Automated test fixtures and regression coverage",
+    "theme-runtime": "Built-in theme runtime assets"
+  },
+  "classes": {
+    "runtime-required": "Runtime files directly or dynamically consumed by the product",
+    "target-specific-runtime": "Runtime payload that belongs to exactly one OS/architecture target",
+    "source-of-truth": "Editable or retained source used to produce runtime assets",
+    "docs-marketing": "Documentation, README, screenshot, or demonstration media",
+    "compatibility-bridge": "Versioned migration, rollback, or legacy-format support",
+    "tests-fixtures": "Regression tests and deterministic fixtures",
+    "generated-cache": "Deterministically generated or cached content that must remain ignored",
+    "safety-tombstone": "Minimal fail-fast replacement for a retired unsafe entry point",
+    "legal": "License or distribution notice with permanent retention requirements"
+  },
+  "thresholds": {
+    "trackedMediaWarningBytes": 41943040,
+    "trackedMediaHardBytes": 46137344,
+    "largeTrackedBinaryMediaBytes": 1048576,
+    "duplicatePackagedPayloadWarningBytes": 262144,
+    "artifactGrowthWarningBytes": 5242880,
+    "artifactGrowthWarningRatio": 0.05
+  },
+  "pathRules": [
+    {
+      "pattern": "themes/**",
+      "class": "runtime-required",
+      "owner": "theme-runtime",
+      "packaged": true,
+      "retentionReason": "Built-in Orcamon theme and template runtime assets."
+    },
+    {
+      "pattern": "character/**",
+      "class": "source-of-truth",
+      "owner": "design-assets",
+      "packaged": false,
+      "retention": "permanent",
+      "retentionReason": "Canonical Orcamon character reference and generated pose sources used by scripts/build-orcamon-assets.mjs."
+    },
+    {
+      "pattern": "assets/source/**",
+      "class": "source-of-truth",
+      "owner": "design-assets",
+      "packaged": false,
+      "retentionReason": "Retained open-source agent icon and CC0 audio sources; never a packaging input."
+    },
+    {
+      "pattern": "assets/gif/**",
+      "class": "docs-marketing",
+      "owner": "docs-readme",
+      "packaged": false,
+      "retentionReason": "Reserved path rule for documentation preview GIFs."
+    },
+    {
+      "pattern": "assets/videos/**",
+      "class": "docs-marketing",
+      "owner": "docs-readme",
+      "packaged": false,
+      "retentionReason": "Reserved path rule for documentation demo videos."
+    },
+    {
+      "pattern": "test/fixtures/**",
+      "class": "tests-fixtures",
+      "owner": "test-suite",
+      "packaged": false,
+      "retentionReason": "Deterministic regression fixtures."
+    }
+  ],
+  "entries": [
+    {
+      "path": "assets/LICENSE",
+      "class": "legal",
+      "owner": "legal",
+      "packaged": false,
+      "retention": "permanent",
+      "retentionReason": "Asset license must be retained regardless of code references."
+    },
+    {
+      "path": "assets/icon.png",
+      "class": "runtime-required",
+      "owner": "build-release",
+      "packaged": true,
+      "retentionReason": "Canonical Orcamon application icon."
+    },
+    {
+      "path": "assets/icon.ico",
+      "class": "runtime-required",
+      "owner": "build-release",
+      "packaged": true,
+      "retentionReason": "Canonical Windows build and shell icon."
+    },
+    {
+      "path": "assets/dock-icon.png",
+      "class": "runtime-required",
+      "owner": "build-release",
+      "packaged": true,
+      "retentionReason": "macOS Dock icon."
+    },
+    {
+      "path": "assets/icons/256x256.png",
+      "class": "runtime-required",
+      "owner": "build-release",
+      "packaged": true,
+      "retentionReason": "256px runtime icon used by Settings and PWA."
+    },
+    {
+      "path": "assets/icons/512x512.png",
+      "class": "runtime-required",
+      "owner": "build-release",
+      "packaged": true,
+      "retentionReason": "512px runtime icon used by Linux packaging and PWA."
+    }
+  ],
+  "prHistoryAssetAllowlist": [],
+  "duplicatePayloadExemptions": []
+}
