@@ -1,5 +1,5 @@
 #!/bin/bash
-# macOS Adaptation Test Script for Clawd on Desk
+# macOS Adaptation Test Script for Orcamon
 # Run this AFTER launching the app: npm start
 # Usage: bash test-macos.sh
 

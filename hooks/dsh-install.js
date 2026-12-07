@@ -38,7 +38,7 @@ const DSH_RESTART_HINT = "DeepSeek Harness bridge verified on disk. Restart any 
 // same-name package does not hot-reload, so a plugin update (a generation
 // change) needs a desktop restart.
 const DSH_DESKTOP_RESTART_HINT = "DeepSeek Harness bridge verified on disk. The desktop app loads a newly added plugin while it runs; after a plugin update, restart the desktop app.";
-const MANAGED_OWNER = "clawd-on-desk";
+const MANAGED_OWNER = "orcamon";
 const MANIFEST_FILE = "clawd-manifest.json";
 const MANIFEST_SCHEMA_VERSION = 1;
 const BRIDGE_PROTOCOL_VERSION = 1;

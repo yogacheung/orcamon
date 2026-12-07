@@ -9,12 +9,12 @@ The source is an opt-in distribution channel for existing official `amd64` relea
 - Primary fingerprint: `B315327BEFF98206ECC682875AC75344D51B2887` (RSA 4096, certification only, expires 2036-10-28).
 - Signing subkey: `B9BC4B583AB5651BEDCA5EB91757F4700BC2A311` (RSA 4096, expires 2029-10-30). Renew it by 2029-04-30, because installed sources only learn about new keys by upgrading `clawd-apt-source`.
 - Public bundle: `distribution/apt/archive-key.asc`. The primary secret and revocation certificate are kept offline in an encrypted disk image. Only the signing subkey is in the `apt-production` environment.
-- Preview run: [41150329833](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/41150329833).
-- First production run (`publish=true`, `initial=true`, main `8b9a54bc`): [41155483770](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/41155483770). Total 53 seconds, deploy job 20 seconds.
+- Preview run: [41150329833](https://github.com/yogacheung/orcamon/actions/runs/41150329833).
+- First production run (`publish=true`, `initial=true`, main `8b9a54bc`): [41155483770](https://github.com/yogacheung/orcamon/actions/runs/41155483770). Total 53 seconds, deploy job 20 seconds.
 - Published: Clawd 1.4.0, 1.3.0, 1.2.0 and `clawd-apt-source` 1.0.0. The 112,008,612-byte 1.4.0 package is served with the same size and SHA-256 as the release asset.
-- Host: `https://apt.clawdondesk.com/`. The certificate was issued before the first deployment, HTTPS is enforced and the domain is verified. The old `rullerzhou-afk.github.io/clawd-on-desk/` address returns 301 to the new host.
+- Host: `https://apt.clawdondesk.com/`. The certificate was issued before the first deployment, HTTPS is enforced and the domain is verified. The old `rullerzhou-afk.github.io/orcamon/` address returns 301 to the new host.
 - Headers: `server: GitHub.com`, `cache-control: max-age=600`, `x-cache` HIT/MISS, HTTP/2.
-- Live acceptance: [41155929686](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/41155929686). Each system followed the guide: checksum check of the source package, `apt install`, `apt update --error-on=any`, candidate check, upgrade, later-update commands, `apt remove` keeps the source, `apt purge` removes source and key, and Clawd stays installed.
+- Live acceptance: [41155929686](https://github.com/yogacheung/orcamon/actions/runs/41155929686). Each system followed the guide: checksum check of the source package, `apt install`, `apt update --error-on=any`, candidate check, upgrade, later-update commands, `apt remove` keeps the source, `apt purge` removes source and key, and Clawd stays installed.
 
 | System | apt / verifier | Upgrade 1.3.0 to 1.4.0 | Profile kept | Sandbox | App answered `/state` |
 |---|---|---|---|---|---|
@@ -27,20 +27,20 @@ The source is an opt-in distribution channel for existing official `amd64` relea
 
 First app release (v1.5.0):
 
-- Second publication, rehearsed before tagging (`publish=true`, `initial=false`, main `e752627d`, same packages): [41170253019](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/41170253019), 63 seconds. The acceptance above passed again: [41170380140](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/41170380140).
-- Publish request from the tag (`gh workflow run publish-apt.yml --ref v1.5.0 -f publish=true`): [41173233652](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/41173233652). Both jobs were skipped and the site did not change.
-- Release event: `Request APT publication` [41173720229](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/41173720229) started the publisher [41173727453](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/41173727453), and 1.5.0 was live about 75 seconds after the release. The source keeps 1.5.0, 1.4.0 and 1.3.0 and retired 1.2.0. The previous `Packages.gz` stayed available by hash after the index changed.
-- A 1.3.0 to 1.5.0 upgrade through the source passed on the same four systems: [41173899467](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/41173899467).
+- Second publication, rehearsed before tagging (`publish=true`, `initial=false`, main `e752627d`, same packages): [41170253019](https://github.com/yogacheung/orcamon/actions/runs/41170253019), 63 seconds. The acceptance above passed again: [41170380140](https://github.com/yogacheung/orcamon/actions/runs/41170380140).
+- Publish request from the tag (`gh workflow run publish-apt.yml --ref v1.5.0 -f publish=true`): [41173233652](https://github.com/yogacheung/orcamon/actions/runs/41173233652). Both jobs were skipped and the site did not change.
+- Release event: `Request APT publication` [41173720229](https://github.com/yogacheung/orcamon/actions/runs/41173720229) started the publisher [41173727453](https://github.com/yogacheung/orcamon/actions/runs/41173727453), and 1.5.0 was live about 75 seconds after the release. The source keeps 1.5.0, 1.4.0 and 1.3.0 and retired 1.2.0. The previous `Packages.gz` stayed available by hash after the index changed.
+- A 1.3.0 to 1.5.0 upgrade through the source passed on the same four systems: [41173899467](https://github.com/yogacheung/orcamon/actions/runs/41173899467).
 
 v1.6.0:
 
-- Second publication, rehearsed before tagging (`publish=true`, `initial=false`, main `e1bc1bf4`, same packages): [42438436616](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/42438436616), 54 seconds. `InRelease` got a new date, the package index was unchanged, and `verify-live` passed on a Raspberry Pi 5 (Debian 13).
-- Release event: `Request APT publication` [42442419574](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/42442419574) started the publisher [42442425294](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/42442425294) (58 seconds), and 1.6.0 was live about 30 seconds after the release. The source keeps 1.6.0, 1.5.0 and 1.4.0 and retired 1.3.0. The previous `Packages.gz` stayed available by hash, and `verify-live` reported version 1.6.0. The four-system upgrade acceptance was not rerun for this release.
+- Second publication, rehearsed before tagging (`publish=true`, `initial=false`, main `e1bc1bf4`, same packages): [42438436616](https://github.com/yogacheung/orcamon/actions/runs/42438436616), 54 seconds. `InRelease` got a new date, the package index was unchanged, and `verify-live` passed on a Raspberry Pi 5 (Debian 13).
+- Release event: `Request APT publication` [42442419574](https://github.com/yogacheung/orcamon/actions/runs/42442419574) started the publisher [42442425294](https://github.com/yogacheung/orcamon/actions/runs/42442425294) (58 seconds), and 1.6.0 was live about 30 seconds after the release. The source keeps 1.6.0, 1.5.0 and 1.4.0 and retired 1.3.0. The previous `Packages.gz` stayed available by hash, and `verify-live` reported version 1.6.0. The four-system upgrade acceptance was not rerun for this release.
 
 v1.7.0:
 
-- Second publication, rehearsed before tagging (`publish=true`, `initial=false`, main `5054fdf0`, same packages): [44879857715](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/44879857715), 74 seconds. `InRelease` got a new date, the package index was unchanged, and `verify-live` passed on a Raspberry Pi 5 (Debian 13).
-- Release event: `Request APT publication` [44885592121](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/44885592121) started the publisher [44885598204](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/44885598204) (61 seconds), and 1.7.0 was live about 35 seconds after the release. The source keeps 1.7.0, 1.6.0 and 1.5.0 and retired 1.4.0. The previous `Packages.gz` stayed available by hash, and `verify-live` reported version 1.7.0. The four-system upgrade acceptance was not rerun for this release.
+- Second publication, rehearsed before tagging (`publish=true`, `initial=false`, main `5054fdf0`, same packages): [44879857715](https://github.com/yogacheung/orcamon/actions/runs/44879857715), 74 seconds. `InRelease` got a new date, the package index was unchanged, and `verify-live` passed on a Raspberry Pi 5 (Debian 13).
+- Release event: `Request APT publication` [44885592121](https://github.com/yogacheung/orcamon/actions/runs/44885592121) started the publisher [44885598204](https://github.com/yogacheung/orcamon/actions/runs/44885598204) (61 seconds), and 1.7.0 was live about 35 seconds after the release. The source keeps 1.7.0, 1.6.0 and 1.5.0 and retired 1.4.0. The previous `Packages.gz` stayed available by hash, and `verify-live` reported version 1.7.0. The four-system upgrade acceptance was not rerun for this release.
 
 **Still to verify** (not yet done):
 
@@ -86,9 +86,9 @@ No short `Valid-Until` is used: infrequent application releases should not expir
 
 `clawd-apt-source` has no maintainer scripts and owns exactly these conffiles:
 
-- `/etc/apt/keyrings/clawd-on-desk.asc`
-- `/etc/apt/sources.list.d/clawd-on-desk.sources`
-- `/etc/apt/preferences.d/clawd-on-desk.pref`
+- `/etc/apt/keyrings/orcamon.asc`
+- `/etc/apt/sources.list.d/orcamon.sources`
+- `/etc/apt/preferences.d/orcamon.pref`
 
 The `/etc` key location intentionally differs from the usual package-owned `/usr/share/keyrings`: plain dpkg remove must retain key and source together. `apt remove` leaves the source active in rc state and stops bootstrap key updates; `apt purge` is the documented removal operation. Keep the source and preference templates unchanged unless a migration is necessary. Normal dpkg semantics preserve edits, `Enabled: no`, and deleted files. A user-edited keyring may require manual conffile resolution during key updates; never force replacement.
 

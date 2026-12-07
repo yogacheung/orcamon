@@ -72,7 +72,7 @@ async function main() {
       try { parsed = JSON.parse(body); } catch { parsed = null; }
       requests.push({ method: req.method, path: req.url, event: parsed && parsed.event, agentId: parsed && parsed.agent_id });
       if (mode === "normal") {
-        res.writeHead(200, { "x-clawd-server": "clawd-on-desk", "content-type": "application/json" });
+        res.writeHead(200, { "x-clawd-server": "orcamon", "content-type": "application/json" });
         res.end('{"ok":true}');
       } else {
         // Real HTTP, no monkeypatch: 30 ms chunks keep the 100 ms inactivity
@@ -93,7 +93,7 @@ async function main() {
       for (const event of events) {
         const home = path.join(root, `${iteration}-${event}`);
         for (const dir of [home, path.join(home, ".clawd"), path.join(home, "reasonix"), path.join(home, "AppData", "Roaming"), path.join(home, "AppData", "Local"), path.join(home, "tmp")]) fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(path.join(home, ".clawd", "runtime.json"), JSON.stringify({ app: "clawd-on-desk", port, ownerPid: process.pid }));
+        fs.writeFileSync(path.join(home, ".clawd", "runtime.json"), JSON.stringify({ app: "orcamon", port, ownerPid: process.pid }));
         const isolatedEnv = {
           HOME: home, USERPROFILE: home,
           APPDATA: path.join(home, "AppData", "Roaming"), LOCALAPPDATA: path.join(home, "AppData", "Local"),

@@ -144,7 +144,7 @@ function Test-ClawdPermissionUrl {
   if ([string]::IsNullOrWhiteSpace($Url)) { return $false }
 
   # Exact raw marker, before Uri normalizes dot segments or backslashes.
-  if ($Url -cmatch '^http://127\.0\.0\.1:([1-9][0-9]{0,4})/permission/clawd-on-desk\z') {
+  if ($Url -cmatch '^http://127\.0\.0\.1:([1-9][0-9]{0,4})/permission/orcamon\z') {
     return [int]$Matches[1] -le 65535
   }
   try {

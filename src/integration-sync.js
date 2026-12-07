@@ -574,7 +574,7 @@ function createIntegrationSyncRuntime(options = {}) {
         return asSkipped(
           result,
           "standalone-bridge-present",
-          "clawd-on-desk-omp.ts already bridges OMP; skipped extension sync"
+          "orcamon-omp.ts already bridges OMP; skipped extension sync"
         );
       }
       return normalizeInstalledFlagResult(result, "OMP", "omp-not-found");

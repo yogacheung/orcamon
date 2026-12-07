@@ -13,7 +13,7 @@ const { readJsonFile, writeJsonAtomic, asarUnpackedPath, formatNodeHookCommand }
 const { parseKiroCrewCommand } = require("./kirocrew-command");
 
 const DEFAULT_PARENT_DIR = path.join(os.homedir(), ".kiro");
-const DEFAULT_CONFIG_PATH = path.join(DEFAULT_PARENT_DIR, "hooks", "clawd-on-desk.json");
+const DEFAULT_CONFIG_PATH = path.join(DEFAULT_PARENT_DIR, "hooks", "orcamon.json");
 const MARKER = "kiro-desktop-hook.js";
 const KIRO_DESKTOP_HOOK_EVENTS = ["SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse", "Stop"];
 
@@ -41,7 +41,7 @@ function validateDocument(settings, hooksPath) {
 }
 
 function configPath(options) {
-  return path.join(options.homeDir || os.homedir(), ".kiro", "hooks", "clawd-on-desk.json");
+  return path.join(options.homeDir || os.homedir(), ".kiro", "hooks", "orcamon.json");
 }
 
 function registerKiroDesktopHooks(options = {}) {

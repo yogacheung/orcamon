@@ -22,9 +22,9 @@ A Clawd theme is a folder whose top level contains `theme.json`. The folder name
    If unzipping creates `pixel-cat/pixel-cat/theme.json`, move the inner folder into the themes directory.
 
 3. Put the theme folder in your Clawd user themes directory:
-   - Windows: `%APPDATA%/clawd-on-desk/themes/pixel-cat/`
-   - macOS: `~/Library/Application Support/clawd-on-desk/themes/pixel-cat/`
-   - Linux: `~/.config/clawd-on-desk/themes/pixel-cat/`
+   - Windows: `%APPDATA%/orcamon/themes/pixel-cat/`
+   - macOS: `~/Library/Application Support/orcamon/themes/pixel-cat/`
+   - Linux: `~/.config/orcamon/themes/pixel-cat/`
 
 4. Open `Settings...` -> `Theme` and select the theme. If Clawd was already open and the theme does not appear, restart Clawd.
 
@@ -37,9 +37,9 @@ Avoid using a folder id that matches a built-in theme (`clawd`, `calico`, or `cl
    node scripts/create-theme.js my-theme
    ```
    The script writes to your Clawd user themes directory by default:
-   - Windows: `%APPDATA%/clawd-on-desk/themes/my-theme/`
-   - macOS: `~/Library/Application Support/clawd-on-desk/themes/my-theme/`
-   - Linux: `~/.config/clawd-on-desk/themes/my-theme/`
+   - Windows: `%APPDATA%/orcamon/themes/my-theme/`
+   - macOS: `~/Library/Application Support/orcamon/themes/my-theme/`
+   - Linux: `~/.config/orcamon/themes/my-theme/`
    - No argument also works: it creates the next available `my-theme` scaffold automatically
 
 2. (Optional) Customize the generated metadata:
@@ -55,7 +55,7 @@ Avoid using a folder id that matches a built-in theme (`clawd`, `calico`, or `cl
 
 6. (Optional) Validate:
    ```bash
-   node scripts/validate-theme.js ~/.config/clawd-on-desk/themes/my-theme
+   node scripts/validate-theme.js ~/.config/orcamon/themes/my-theme
    ```
 
 If you prefer the manual route, copying `themes/template/` yourself still works. The scaffold script just automates the same starting point and patches `name` / `author` for you.
@@ -806,7 +806,7 @@ The validator checks:
 
 ## Distribution
 
-To submit your theme for the downloadable catalog, follow [Contributing external themes](contributing-themes.md) ([中文版](contributing-themes.zh-CN.md)). Proposals and reviews start in the `clawd-on-desk` application repository; accepted packages are published separately through `clawd-themes`. You can also distribute independently using the options below.
+To submit your theme for the downloadable catalog, follow [Contributing external themes](contributing-themes.md) ([中文版](contributing-themes.zh-CN.md)). Proposals and reviews start in the `orcamon` application repository; accepted packages are published separately through `clawd-themes`. You can also distribute independently using the options below.
 
 ### As a GitHub repository
 1. Create a repo with your theme folder structure
@@ -816,9 +816,9 @@ To submit your theme for the downloadable catalog, follow [Contributing external
 ### As a zip file
 1. Zip the theme folder (the folder containing `theme.json`)
 2. Users extract to `{userData}/themes/`
-   - Windows: `%APPDATA%/clawd-on-desk/themes/`
-   - macOS: `~/Library/Application Support/clawd-on-desk/themes/`
-   - Linux: `~/.config/clawd-on-desk/themes/`
+   - Windows: `%APPDATA%/orcamon/themes/`
+   - macOS: `~/Library/Application Support/orcamon/themes/`
+   - Linux: `~/.config/orcamon/themes/`
 
 ## Theme Installation (User Side)
 

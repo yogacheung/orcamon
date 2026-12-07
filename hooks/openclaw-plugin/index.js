@@ -3,7 +3,7 @@ import { request } from "http";
 import { homedir } from "os";
 import { join } from "path";
 
-export const PLUGIN_ID = "clawd-on-desk";
+export const PLUGIN_ID = "orcamon";
 export const AGENT_ID = "openclaw";
 export const STOP_DEBOUNCE_MS = 1500;
 
@@ -362,7 +362,7 @@ function postJsonToPort(port, payload) {
       },
       timeout: POST_TIMEOUT_MS,
     }, (res) => {
-      const isClawd = res.headers["x-clawd-server"] === "clawd-on-desk";
+      const isClawd = res.headers["x-clawd-server"] === "orcamon";
       res.resume();
       res.on("end", () => finish(isClawd));
     });
@@ -380,7 +380,7 @@ let defaultRuntime = null;
 
 export default {
   id: PLUGIN_ID,
-  name: "Clawd on Desk",
+  name: "Orcamon",
   register(api) {
     if (!defaultRuntime) defaultRuntime = createOpenClawRuntime();
     defaultRuntime.register(api);

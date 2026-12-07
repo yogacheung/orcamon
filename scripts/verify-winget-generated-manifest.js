@@ -13,8 +13,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const yaml = require("js-yaml");
 
-const PACKAGE_IDENTIFIER = "rullerzhou-afk.clawd-on-desk";
-const PUBLISHER_PATH = ["r", "rullerzhou-afk", "clawd-on-desk"];
+const PACKAGE_IDENTIFIER = "rullerzhou-afk.orcamon";
+const PUBLISHER_PATH = ["r", "rullerzhou-afk", "orcamon"];
 const PRODUCT_CODE = "3e932233-a8b2-5530-b285-e0ceb08488f2";
 const MANIFEST_VERSION = "1.12.0";
 const LICENSE = "AGPL-3.0-only";
@@ -244,9 +244,9 @@ function normalizeLocale(document, releaseTag) {
   if (!document) return;
   document.value.License = LICENSE;
   document.value.LicenseUrl =
-    `https://github.com/rullerzhou-afk/clawd-on-desk/blob/${releaseTag}/LICENSE`;
+    `https://github.com/yogacheung/orcamon/blob/${releaseTag}/LICENSE`;
   document.value.ReleaseNotesUrl =
-    `https://github.com/rullerzhou-afk/clawd-on-desk/releases/tag/${releaseTag}`;
+    `https://github.com/yogacheung/orcamon/releases/tag/${releaseTag}`;
 }
 
 function validateArchitectureContract(contract, releaseTag, version, errors) {
@@ -291,7 +291,7 @@ function validateArchitectureContract(contract, releaseTag, version, errors) {
       errors.push(`architecture contract ${architecture} filename does not identify its architecture.`);
     }
     const expectedUrl =
-      `https://github.com/rullerzhou-afk/clawd-on-desk/releases/download/` +
+      `https://github.com/yogacheung/orcamon/releases/download/` +
       `${releaseTag}/${installer.filename}`;
     pushEqual(errors, installer.url, expectedUrl, `architecture contract ${architecture} URL`);
     if (typeof installer.digest !== "string" ||
@@ -341,7 +341,7 @@ function validateInstallerManifest(document, contractInstallers, version, errors
       ALLOWED_KEYS.appsAndFeatures,
       "installer.AppsAndFeaturesEntries[0]",
     );
-    pushEqual(errors, entry?.DisplayName, `Clawd on Desk ${version}`, "AppsAndFeatures DisplayName");
+    pushEqual(errors, entry?.DisplayName, `Orcamon ${version}`, "AppsAndFeatures DisplayName");
     pushEqual(errors, entry?.ProductCode, PRODUCT_CODE, "AppsAndFeatures ProductCode");
   }
 
@@ -400,16 +400,16 @@ function validateInstallerManifest(document, contractInstallers, version, errors
 
 function validateLocales(documents, releaseTag, errors) {
   const expectedLicenseUrl =
-    `https://github.com/rullerzhou-afk/clawd-on-desk/blob/${releaseTag}/LICENSE`;
+    `https://github.com/yogacheung/orcamon/blob/${releaseTag}/LICENSE`;
   const expectedReleaseNotesUrl =
-    `https://github.com/rullerzhou-afk/clawd-on-desk/releases/tag/${releaseTag}`;
+    `https://github.com/yogacheung/orcamon/releases/tag/${releaseTag}`;
 
   const defaultLocale = documents.defaultLocale?.value;
   if (defaultLocale) {
     validateExactKeys(errors, defaultLocale, ALLOWED_KEYS.defaultLocale, "defaultLocale");
     pushEqual(errors, defaultLocale.PackageLocale, "en-US", "defaultLocale.PackageLocale");
     pushEqual(errors, defaultLocale.Publisher, "rullerzhou-afk", "defaultLocale.Publisher");
-    pushEqual(errors, defaultLocale.PackageName, "Clawd on Desk", "defaultLocale.PackageName");
+    pushEqual(errors, defaultLocale.PackageName, "Orcamon", "defaultLocale.PackageName");
     pushEqual(errors, defaultLocale.License, LICENSE, "defaultLocale.License");
     pushEqual(errors, defaultLocale.LicenseUrl, expectedLicenseUrl, "defaultLocale.LicenseUrl");
     pushEqual(
@@ -449,7 +449,7 @@ function validateLocales(documents, releaseTag, errors) {
 
 function serializeManifest(document, expectedType) {
   const createdWith = document.source.match(/^# Created with [^\r\n]+/m)?.[0] ||
-    "# Created with Clawd on Desk release automation";
+    "# Created with Orcamon release automation";
   const body = yaml.dump(document.value, {
     schema: yaml.JSON_SCHEMA,
     lineWidth: -1,

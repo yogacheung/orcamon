@@ -1,7 +1,7 @@
 {
-  "name": "Clawd Mobile",
-  "short_name": "Clawd",
-  "description": "Monitor Claude Code sessions from your phone",
+  "name": "Orcamon Mobile",
+  "short_name": "Orcamon",
+  "description": "Monitor AI coding agent sessions from your phone",
   "start_url": "/mobile/",
   "display": "standalone",
   "background_color": "#111318",

@@ -1,8 +1,8 @@
 # Linux APT setup and migration
 
-Clawd's official APT source supports **Debian 12/13 and Ubuntu 22.04/24.04, amd64**. It is optional. AppImage retains its in-app download/restart updater; Homebrew-managed installations should use `brew upgrade --cask clawd-on-desk`.
+Clawd's official APT source supports **Debian 12/13 and Ubuntu 22.04/24.04, amd64**. It is optional. AppImage retains its in-app download/restart updater; Homebrew-managed installations should use `brew upgrade --cask orcamon`.
 
-The [APT setup page](https://apt.clawdondesk.com/) supplies the current source package, checksum and public-key fingerprint. If the source has not been activated or is temporarily unavailable, use the [official release `.deb`](https://github.com/rullerzhou-afk/clawd-on-desk/releases/latest) manually.
+The [APT setup page](https://apt.clawdondesk.com/) supplies the current source package, checksum and public-key fingerprint. If the source has not been activated or is temporarily unavailable, use the [official release `.deb`](https://github.com/yogacheung/orcamon/releases/latest) manually.
 
 ## Existing `.deb` users, including 1.3 and 1.4
 
@@ -16,7 +16,7 @@ You can adopt APT directly; a successful update through the old app is **not** r
 ```sh
 sudo apt install ./clawd-apt-source_<version>_all.deb
 sudo apt update
-sudo apt install clawd-on-desk
+sudo apt install orcamon
 ```
 
 5. Reopen Clawd. The same instructions install Clawd on a new machine.
@@ -29,14 +29,14 @@ Quit Clawd, update, then reopen:
 
 ```sh
 sudo apt update
-sudo apt install --only-upgrade clawd-on-desk clawd-apt-source
+sudo apt install --only-upgrade orcamon clawd-apt-source
 ```
 
-The `.deb` app shows release notifications and opens the APT guide; it does not run a privileged installer or install updates on exit. A notification can precede source publication. Inspect `apt-cache policy clawd-on-desk` and retry `apt update` after a few minutes. APT may replace files while an app runs, so always quit first.
+The `.deb` app shows release notifications and opens the APT guide; it does not run a privileged installer or install updates on exit. A notification can precede source publication. Inspect `apt-cache policy orcamon` and retry `apt update` after a few minutes. APT may replace files while an app runs, so always quit first.
 
 ## Disable or remove the source
 
-To pause, add `Enabled: no` to `/etc/apt/sources.list.d/clawd-on-desk.sources`. Updates preserve administrator edits and deliberate deletion of conffiles.
+To pause, add `Enabled: no` to `/etc/apt/sources.list.d/orcamon.sources`. Updates preserve administrator edits and deliberate deletion of conffiles.
 
 To remove the source and its trust key while keeping Clawd installed:
 
@@ -47,12 +47,12 @@ sudo apt update
 
 Use **purge**. Plain `apt remove` keeps the configuration, key and pin: the source remains active, but the removed source package no longer receives key updates. All three files are conffiles, so removal never leaves an enabled source referring to a missing key.
 
-The pin permits only `clawd-on-desk` and `clawd-apt-source` from `apt.clawdondesk.com`. This is a hostname-wide restriction, including other paths on the same host. The public key is scoped through `Signed-By`, never installed as a globally trusted APT key.
+The pin permits only `orcamon` and `clawd-apt-source` from `apt.clawdondesk.com`. This is a hostname-wide restriction, including other paths on the same host. The public key is scoped through `Signed-By`, never installed as a globally trusted APT key.
 
 ## Recovery
 
 - **Old index or missing retained package:** run `sudo apt update`. The source retains three app releases, not the full historical archive.
 - **Signature error or expired key:** stop and check the official setup page/repository. Before expiry, a normal source-package upgrade can deliver overlapping keys. After expiry, verify and install the newly versioned source package from the HTTPS page. Never disable authentication or use `trusted=yes`.
-- **Unavailable source:** keep the current app or temporarily disable the source. Manual `.deb` installation remains supported: quit Clawd and run `sudo apt install ./Clawd-on-Desk-VERSION-amd64.deb` using the matching official release file.
+- **Unavailable source:** keep the current app or temporarily disable the source. Manual `.deb` installation remains supported: quit Clawd and run `sudo apt install ./Orcamon-VERSION-amd64.deb` using the matching official release file.
 
 [中文指南](apt-setup.zh-CN.md) · [Maintenance and release automation](apt-maintenance.md)

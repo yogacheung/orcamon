@@ -175,7 +175,7 @@ keeps Clawd's local server running when its default ports are unavailable.
   sessions that were already running may need a new session or a hook reload. A
   WSL distribution with its own Linux home cannot discover a port outside
   23333–23337, and Pair says so. See
-  [known limitations](https://github.com/rullerzhou-afk/clawd-on-desk/blob/main/docs/guides/known-limitations.md).
+  [known limitations](https://github.com/yogacheung/orcamon/blob/main/docs/guides/known-limitations.md).
   Thanks to @dferrandizmont for the report.
 - **Curly quotes in Windows paths** (#1289) — PowerShell also reads ‘ ’ ‚ ‛ as
   single quotes, so a folder or install path containing one could end a quoted

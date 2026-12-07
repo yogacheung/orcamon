@@ -2,7 +2,7 @@
 set -euo pipefail
 
 INTERVAL="2"
-PATTERN="Clawd on Desk|clawd-on-desk|src/main.js"
+PATTERN="Orcamon|orcamon|src/main.js"
 TARGET_PID=""
 OUTFILE=""
 ONCE=0
@@ -10,7 +10,7 @@ QUIET=0
 
 usage() {
   cat <<'EOF'
-Monitor Clawd on Desk CPU and memory usage and write CSV samples.
+Monitor Orcamon CPU and memory usage and write CSV samples.
 
 Usage:
   bash scripts/monitor-clawd-resources.sh [options]

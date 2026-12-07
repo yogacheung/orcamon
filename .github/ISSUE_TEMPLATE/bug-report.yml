@@ -1,5 +1,5 @@
 name: "🐛 Bug report (English)"
-description: "Report a problem with Clawd on Desk"
+description: "Report a problem with Orcamon"
 title: "[Bug] "
 labels:
   - bug
@@ -14,7 +14,7 @@ body:
   - type: input
     id: clawd-version
     attributes:
-      label: "Clawd on Desk version"
+      label: "Orcamon version"
       description: "Find the installed version in Settings → About, or use the commit SHA when running from source. If you cannot determine it, enter unknown."
       placeholder: "Version or commit SHA"
     validations:

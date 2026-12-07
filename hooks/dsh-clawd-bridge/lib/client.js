@@ -1,5 +1,5 @@
 /**
- * Clawd on Desk — DeepSeek Harness browser half.
+ * Orcamon — DeepSeek Harness browser half.
  *
  * Only code inside the page can call `uiWorkspace.openSession`. Clawd raises
  * the desktop window with `dsh://open` and sends the selected session here.

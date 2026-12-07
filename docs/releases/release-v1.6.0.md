@@ -35,7 +35,7 @@ Clawd v1.6.0 adds Windows computers as Remote SSH hosts, supports the Kiro IDE, 
 
 ### Windows
 
-- **Update no longer says Clawd cannot be closed** (#1341; issue #882) — the installer sometimes missed a single remaining Clawd process, so it did not close it and could not move the old files, and a "Clawd on Desk cannot be closed" message appeared although Clawd had already quit. It now closes that process and goes on. This takes effect on the upgrade from v1.5.0 to this version. The original ARM64 report in #882 has another cause that is still being looked into. Thanks to @moc033702-svg and @PeterShanxin for the reports.
+- **Update no longer says Clawd cannot be closed** (#1341; issue #882) — the installer sometimes missed a single remaining Clawd process, so it did not close it and could not move the old files, and a "Orcamon cannot be closed" message appeared although Clawd had already quit. It now closes that process and goes on. This takes effect on the upgrade from v1.5.0 to this version. The original ARM64 report in #882 has another cause that is still being looked into. Thanks to @moc033702-svg and @PeterShanxin for the reports.
 - **Faster Claude Code hooks** (#1297; issue #1293) — when Clawd detects Claude Code 2.1.160 or later and an absolute Node `.exe` path, Claude Code hooks start Node directly instead of going through PowerShell: an event arrives in about 84 ms instead of about 287 ms, and in hosts without a terminal (simulating Claude Desktop) in about 85 ms instead of about 890 ms. Older Claude Code versions and computers with Grok Build keep the PowerShell path, an unknown version keeps the existing hook form, and Claude hooks imported into Cursor no longer report; enable the Cursor integration to follow Cursor. Thanks to @trvny.
 - **Upgrades keep your hooks** (#1298; issue #1293) — upgrading Clawd no longer removes the hooks of your AI tools; only a real uninstall does. See Upgrade Notes for this one-time upgrade.
 - **Pet windows can no longer be closed from outside** (#1340; issue #1335) — if another program (for example a window manager) closed the pet window, it could not be brought back and starting Clawd again showed a main-process error. The two pet windows now ignore outside close requests; use Hide or Quit from the tray or the right-click menu. Thanks to @huiya07.
@@ -62,7 +62,7 @@ Clawd v1.6.0 adds Windows computers as Remote SSH hosts, supports the Kiro IDE, 
 
 ### Documentation and maintenance
 
-- **Docs** — the mobile protocol note mentions the QR code, and the known-limitations guides ([English](https://github.com/rullerzhou-afk/clawd-on-desk/blob/main/docs/guides/known-limitations.md), [中文](https://github.com/rullerzhou-afk/clawd-on-desk/blob/main/docs/guides/known-limitations.zh-CN.md)) list the Remote SSH limit below. The Windows installer check, the Wayland smoke setup and the Windows test portability also got fixes and tests (#1243, #1313, #1346, #1347). Thanks to @sunfleeting-debug for #1243. #1291 records the v1.5.0 release results.
+- **Docs** — the mobile protocol note mentions the QR code, and the known-limitations guides ([English](https://github.com/yogacheung/orcamon/blob/main/docs/guides/known-limitations.md), [中文](https://github.com/yogacheung/orcamon/blob/main/docs/guides/known-limitations.zh-CN.md)) list the Remote SSH limit below. The Windows installer check, the Wayland smoke setup and the Windows test portability also got fixes and tests (#1243, #1313, #1346, #1347). Thanks to @sunfleeting-debug for #1243. #1291 records the v1.5.0 release results.
 - **Third-party notices** — `NOTICE.md` now lists `qrcode-generator` (MIT, Kazuhiko Arase), which draws the pairing QR code.
 - **Contributor credits** — adds newly verified contributors to the README and Settings lists.
 
@@ -79,7 +79,7 @@ Clawd v1.6.0 adds Windows computers as Remote SSH hosts, supports the Kiro IDE, 
 
 ### Known limitations
 
-- **Remote SSH, third-party approval hooks:** if the remote Claude Code settings contain another local HTTP approval hook (pointing at `127.0.0.1`) listed before Clawd's own, Deploy / Repair Hooks reports a verification failure. Your other hook is not changed. Move it after Clawd's entry or remove it, then deploy again; a later version will fix the check. See [known limitations](https://github.com/rullerzhou-afk/clawd-on-desk/blob/main/docs/guides/known-limitations.md).
+- **Remote SSH, third-party approval hooks:** if the remote Claude Code settings contain another local HTTP approval hook (pointing at `127.0.0.1`) listed before Clawd's own, Deploy / Repair Hooks reports a verification failure. Your other hook is not changed. Move it after Clawd's entry or remove it, then deploy again; a later version will fix the check. See [known limitations](https://github.com/yogacheung/orcamon/blob/main/docs/guides/known-limitations.md).
 - **Platforms tested:** the Claude Desktop question card and Kiro IDE were tested only on macOS. Windows screenshot support covers only the system snipping tool.
 
 ### Contributors

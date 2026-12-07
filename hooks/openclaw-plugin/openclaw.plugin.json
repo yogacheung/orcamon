@@ -1,7 +1,7 @@
 {
-  "id": "clawd-on-desk",
-  "name": "Clawd on Desk",
-  "description": "Forward OpenClaw lifecycle and tool-state events to Clawd on Desk.",
+  "id": "orcamon",
+  "name": "Orcamon",
+  "description": "Forward OpenClaw lifecycle and tool-state events to Orcamon.",
   "activation": {
     "onStartup": true
   },

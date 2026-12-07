@@ -1,7 +1,7 @@
 {
   "uri": "https://apt.clawdondesk.com",
-  "origin": "Clawd-on-Desk",
-  "label": "Clawd-on-Desk",
+  "origin": "Orcamon",
+  "label": "Orcamon",
   "suite": "stable",
   "codename": "stable",
   "architecture": "amd64",

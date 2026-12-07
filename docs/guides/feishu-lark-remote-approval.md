@@ -156,7 +156,7 @@ Lark card, never as a Feishu card.
 - **Card sends, but pressing a button does nothing.** The `card.action.trigger`
   callback is almost certainly not subscribed, or `_v1` was subscribed instead.
   Re-check the subscription guide. This was the original report in
-  [#493](https://github.com/rullerzhou-afk/clawd-on-desk/issues/493).
+  [#493](https://github.com/yogacheung/orcamon/issues/493).
 - **Long connection never establishes.** Check that the platform row matches
   where your app actually lives, then the App ID / App Secret, then your network.
 - **Sending the test card fails.** Check the approver user id and that its id

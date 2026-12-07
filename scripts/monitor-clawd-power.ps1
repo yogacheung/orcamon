@@ -1,7 +1,7 @@
 param(
   [int]$DurationSeconds = 600,
   [double]$IntervalSeconds = 2,
-  [string]$Pattern = 'Clawd on Desk|clawd-on-desk|src[\\/]+main\.js',
+  [string]$Pattern = 'Orcamon|orcamon|src[\\/]+main\.js',
   [int[]]$RootPid,
   [string]$OutputPath,
   [switch]$Once,
@@ -36,7 +36,7 @@ function Get-AllProcessRows {
 function Get-CandidateProcessRows {
   $rows = Get-AllProcessRows |
     Where-Object {
-      $_.Name -eq "Clawd on Desk.exe" -or
+      $_.Name -eq "Orcamon.exe" -or
       (
         ($_.Name -eq "electron.exe" -or $_.Name -eq "node.exe") -and
         $_.CommandLine -and
@@ -92,7 +92,7 @@ function Get-TargetPids {
   }
 
   $rows = Get-CandidateProcessRows | Where-Object {
-    $_.Name -eq "Clawd on Desk.exe" -or
+    $_.Name -eq "Orcamon.exe" -or
     ($_.CommandLine -and $_.CommandLine -match $Pattern)
   }
 

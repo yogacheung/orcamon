@@ -151,13 +151,13 @@ function resolveClawdUserDataDir(homeDir, env, options = {}) {
   }
   const platform = options.platform || process.platform;
   if (platform === "win32") {
-    return path.join(env.APPDATA || path.join(homeDir, "AppData", "Roaming"), "clawd-on-desk");
+    return path.join(env.APPDATA || path.join(homeDir, "AppData", "Roaming"), "orcamon");
   }
-  if (platform === "darwin") return path.join(homeDir, "Library", "Application Support", "clawd-on-desk");
+  if (platform === "darwin") return path.join(homeDir, "Library", "Application Support", "orcamon");
   const xdg = typeof env.XDG_CONFIG_HOME === "string" && env.XDG_CONFIG_HOME.trim()
     ? env.XDG_CONFIG_HOME.trim()
     : path.join(homeDir, ".config");
-  return path.join(xdg, "clawd-on-desk");
+  return path.join(xdg, "orcamon");
 }
 
 // Extra Claude config folders the user added in Settings. The in-app cleanup

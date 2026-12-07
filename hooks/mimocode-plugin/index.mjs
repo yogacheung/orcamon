@@ -1,4 +1,4 @@
-// Clawd on Desk — mimocode plugin (thin family entry)
+// Orcamon — mimocode plugin (thin family entry)
 //
 // All runtime logic lives in the shared family core; this entry only binds
 // the mimocode identity. The four params MUST match the "mimocode" entry in

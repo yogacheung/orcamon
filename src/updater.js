@@ -6,7 +6,7 @@ const electron = require("electron");
 const { redactSecrets } = require("./secret-redact");
 const { getUpdateInstallFormat } = require("./update-install-format");
 
-const RELEASES_LATEST_URL = "https://github.com/rullerzhou-afk/clawd-on-desk/releases/latest";
+const RELEASES_LATEST_URL = "https://github.com/yogacheung/orcamon/releases/latest";
 const APT_GUIDE_URL = "https://apt.clawdondesk.com/";
 const DEPENDENCY_INSTALL_TIMEOUT_MS = 10 * 60 * 1000;
 const UPDATE_ERROR_DETAIL_MAX_LENGTH = 8 * 1024;
@@ -775,9 +775,9 @@ function initUpdater(ctx, deps = {}) {
     return new Promise((resolve, reject) => {
       const req = httpsGet({
         hostname: "github.com",
-        path: "/rullerzhou-afk/clawd-on-desk/releases/latest",
+        path: "/yogacheung/orcamon/releases/latest",
         headers: {
-          "User-Agent": "Clawd-on-Desk",
+          "User-Agent": "Orcamon",
           Accept: "text/html,*/*",
         },
       }, (res) => {
@@ -810,11 +810,11 @@ function initUpdater(ctx, deps = {}) {
 
   function fetchLatestReleaseFromApi() {
     return new Promise((resolve, reject) => {
-      const headers = { "User-Agent": "Clawd-on-Desk" };
+      const headers = { "User-Agent": "Orcamon" };
       if (lastReleaseEtag) headers["If-None-Match"] = lastReleaseEtag;
       const req = httpsGet({
         hostname: "api.github.com",
-        path: "/repos/rullerzhou-afk/clawd-on-desk/releases/latest",
+        path: "/repos/yogacheung/orcamon/releases/latest",
         headers,
       }, (res) => {
         // 304 Not Modified — drain and serve the cached release.

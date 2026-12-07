@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Forward public DeepSeek Harness session and approval events to Clawd on Desk",
+  "description": "Forward public DeepSeek Harness session and approval events to Orcamon",
   "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",

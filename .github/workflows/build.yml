@@ -59,7 +59,7 @@ jobs:
           node scripts/audit-packaged-native.js --app-root dist/win-unpacked --target windows-x64 --output dist/native-package-manifests/windows-x64.json
           node scripts/audit-packaged-native.js --app-root dist/win-arm64-unpacked --target windows-arm64 --output dist/native-package-manifests/windows-arm64.json
       - name: Run native-host packaged Koffi smoke
-        run: node scripts/run-packaged-koffi-smoke.js --executable "dist/win-unpacked/Clawd on Desk.exe" --target windows-x64 --output dist/koffi-smoke/windows-x64.json
+        run: node scripts/run-packaged-koffi-smoke.js --executable "dist/win-unpacked/Orcamon.exe" --target windows-x64 --output dist/koffi-smoke/windows-x64.json
       - name: Verify Windows updater metadata
         run: node scripts/verify-updater-metadata.js --metadata dist/latest.yml --artifact-root dist --contract windows --package-json package.json --output dist/updater-metadata-manifests/windows.json
       - uses: actions/upload-artifact@v4
@@ -248,8 +248,8 @@ jobs:
             rm -f -- "$entitlements_file"
           }
 
-          verify_signed_app "dist/mac/Clawd on Desk.app"
-          verify_signed_app "dist/mac-arm64/Clawd on Desk.app"
+          verify_signed_app "dist/mac/Orcamon.app"
+          verify_signed_app "dist/mac-arm64/Orcamon.app"
 
           active_mount=""
           cleanup_mount() {
@@ -262,7 +262,7 @@ jobs:
           shopt -s nullglob
 
           for arch in x64 arm64; do
-            dmgs=(dist/Clawd-on-Desk-*-"$arch".dmg)
+            dmgs=(dist/Orcamon-*-"$arch".dmg)
             if (( ${#dmgs[@]} != 1 )); then
               echo "Expected exactly one $arch DMG, found ${#dmgs[@]}" >&2
               exit 1
@@ -273,7 +273,7 @@ jobs:
             active_mount="$RUNNER_TEMP/clawd-dmg-$arch"
             mkdir "$active_mount"
             hdiutil attach -readonly -nobrowse -mountpoint "$active_mount" "$dmg"
-            verify_signed_app "$active_mount/Clawd on Desk.app"
+            verify_signed_app "$active_mount/Orcamon.app"
             hdiutil detach "$active_mount"
             rmdir "$active_mount"
             active_mount=""
@@ -285,8 +285,8 @@ jobs:
         run: |
           set -euo pipefail
           for app in \
-            "dist/mac/Clawd on Desk.app" \
-            "dist/mac-arm64/Clawd on Desk.app"; do
+            "dist/mac/Orcamon.app" \
+            "dist/mac-arm64/Orcamon.app"; do
             signature_details="$(codesign -dv --verbose=4 "$app" 2>&1)"
             grep -q "Signature=adhoc" <<<"$signature_details"
             grep -Eq "flags=.*\\(adhoc,runtime\\)" <<<"$signature_details"
@@ -362,7 +362,7 @@ jobs:
           trap cleanup_archive EXIT
 
           for arch in x64 arm64; do
-            zips=(dist/Clawd-on-Desk-*-"$arch".zip)
+            zips=(dist/Orcamon-*-"$arch".zip)
             if (( ${#zips[@]} != 1 )); then
               echo "Expected exactly one $arch ZIP, found ${#zips[@]}" >&2
               exit 1
@@ -370,9 +370,9 @@ jobs:
             active_archive="$(mktemp -d "$RUNNER_TEMP/clawd-zip-$arch.XXXXXX")"
             ditto -x -k "${zips[0]}" "$active_archive"
             entries=("$active_archive"/*)
-            expected_app="$active_archive/Clawd on Desk.app"
+            expected_app="$active_archive/Orcamon.app"
             if (( ${#entries[@]} != 1 )) || [[ "${entries[0]}" != "$expected_app" ]] || [[ ! -d "$expected_app" ]]; then
-              echo "ZIP must contain exactly Clawd on Desk.app at its root: ${zips[0]}" >&2
+              echo "ZIP must contain exactly Orcamon.app at its root: ${zips[0]}" >&2
               exit 1
             fi
             verify_zip_app "$expected_app"
@@ -382,14 +382,14 @@ jobs:
           done
       - name: Assert retired Telegram sidecar is absent
         run: |
-          node scripts/assert-no-retired-telegram-sidecar.js --resources-root "dist/mac/Clawd on Desk.app/Contents/Resources" --output dist/telegram-retirement-manifests/darwin-x64.json
-          node scripts/assert-no-retired-telegram-sidecar.js --resources-root "dist/mac-arm64/Clawd on Desk.app/Contents/Resources" --output dist/telegram-retirement-manifests/darwin-arm64.json
+          node scripts/assert-no-retired-telegram-sidecar.js --resources-root "dist/mac/Orcamon.app/Contents/Resources" --output dist/telegram-retirement-manifests/darwin-x64.json
+          node scripts/assert-no-retired-telegram-sidecar.js --resources-root "dist/mac-arm64/Orcamon.app/Contents/Resources" --output dist/telegram-retirement-manifests/darwin-arm64.json
       - name: Audit packaged native payloads
         run: |
-          node scripts/audit-packaged-native.js --app-root "dist/mac/Clawd on Desk.app" --target darwin-x64 --output dist/native-package-manifests/darwin-x64.json
-          node scripts/audit-packaged-native.js --app-root "dist/mac-arm64/Clawd on Desk.app" --target darwin-arm64 --output dist/native-package-manifests/darwin-arm64.json
+          node scripts/audit-packaged-native.js --app-root "dist/mac/Orcamon.app" --target darwin-x64 --output dist/native-package-manifests/darwin-x64.json
+          node scripts/audit-packaged-native.js --app-root "dist/mac-arm64/Orcamon.app" --target darwin-arm64 --output dist/native-package-manifests/darwin-arm64.json
       - name: Run native-host packaged Koffi smoke
-        run: node scripts/run-packaged-koffi-smoke.js --executable "dist/mac-arm64/Clawd on Desk.app/Contents/MacOS/Clawd on Desk" --target darwin-arm64 --output dist/koffi-smoke/darwin-arm64.json
+        run: node scripts/run-packaged-koffi-smoke.js --executable "dist/mac-arm64/Orcamon.app/Contents/MacOS/Orcamon" --target darwin-arm64 --output dist/koffi-smoke/darwin-arm64.json
       - name: Assert macOS updater release files
         shell: bash
         run: |
@@ -406,12 +406,12 @@ jobs:
             exit 1
           fi
           for filename in \
-            "Clawd-on-Desk-$version-x64.dmg" \
-            "Clawd-on-Desk-$version-arm64.dmg" \
-            "Clawd-on-Desk-$version-x64.zip" \
-            "Clawd-on-Desk-$version-arm64.zip" \
-            "Clawd-on-Desk-$version-x64.zip.blockmap" \
-            "Clawd-on-Desk-$version-arm64.zip.blockmap" \
+            "Orcamon-$version-x64.dmg" \
+            "Orcamon-$version-arm64.dmg" \
+            "Orcamon-$version-x64.zip" \
+            "Orcamon-$version-arm64.zip" \
+            "Orcamon-$version-x64.zip.blockmap" \
+            "Orcamon-$version-arm64.zip.blockmap" \
             "latest-mac.yml"; do
             if [[ ! -f "dist/$filename" ]]; then
               echo "Missing required macOS release file: dist/$filename" >&2
@@ -481,7 +481,7 @@ jobs:
           sudo chown root:root dist/linux-unpacked/chrome-sandbox
           sudo chmod 4755 dist/linux-unpacked/chrome-sandbox
       - name: Run packaged Koffi smoke
-        run: node scripts/run-packaged-koffi-smoke.js --executable dist/linux-unpacked/clawd-on-desk --target linux-x64 --output dist/koffi-smoke/linux-x64.json --xvfb
+        run: node scripts/run-packaged-koffi-smoke.js --executable dist/linux-unpacked/orcamon --target linux-x64 --output dist/koffi-smoke/linux-x64.json --xvfb
       - name: Verify Linux updater metadata
         run: node scripts/verify-updater-metadata.js --metadata dist/latest-linux.yml --artifact-root dist --contract linux --package-json package.json --output dist/updater-metadata-manifests/linux.json
       - uses: actions/upload-artifact@v4
@@ -540,12 +540,12 @@ jobs:
             exit 1
           fi
           for filename in \
-            "Clawd-on-Desk-$version-x64.dmg" \
-            "Clawd-on-Desk-$version-arm64.dmg" \
-            "Clawd-on-Desk-$version-x64.zip" \
-            "Clawd-on-Desk-$version-arm64.zip" \
-            "Clawd-on-Desk-$version-x64.zip.blockmap" \
-            "Clawd-on-Desk-$version-arm64.zip.blockmap" \
+            "Orcamon-$version-x64.dmg" \
+            "Orcamon-$version-arm64.dmg" \
+            "Orcamon-$version-x64.zip" \
+            "Orcamon-$version-arm64.zip" \
+            "Orcamon-$version-x64.zip.blockmap" \
+            "Orcamon-$version-arm64.zip.blockmap" \
             "latest-mac.yml"; do
             if [[ ! -f "artifacts/$filename" ]]; then
               echo "Missing required macOS release file: artifacts/$filename" >&2

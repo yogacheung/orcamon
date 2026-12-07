@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Clawd — Grok Build state hook (Phase 1, state-only).
-// Registered in $GROK_HOME/hooks/clawd-on-desk.json by hooks/grok-install.js.
+// Registered in $GROK_HOME/hooks/orcamon.json by hooks/grok-install.js.
 //
 // Contract pinned to the official upstream source
 // xai-org/grok-build@37949780c144e37df692e3d669051a21fec24f20

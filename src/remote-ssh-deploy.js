@@ -812,14 +812,14 @@ function buildHermesPreflightLines(layout) {
     "return marker!==null&&marker.trim()==='clawd-ssh-secure-v1'?'managed':'foreign'}",
     "const yaml=hread(hpath.join(dir,'plugin.yaml'));const init=hread(hpath.join(dir,'__init__.py'));",
     "if(yaml===null||init===null)return 'foreign';",
-    "if(!/^name:\\s*[\"']?clawd-on-desk[\"']?\\s*$/m.test(yaml))return 'foreign';",
-    "if(!init.includes('CLAWD_SERVER_ID = \"clawd-on-desk\"'))return 'foreign';",
+    "if(!/^name:\\s*[\"']?orcamon[\"']?\\s*$/m.test(yaml))return 'foreign';",
+    "if(!init.includes('CLAWD_SERVER_ID = \"orcamon\"'))return 'foreign';",
     "return 'legacy';",
     "}",
     "const hermesPresent=fs.existsSync(hpath.join(hermesHome,'config.yaml'))||fs.existsSync(hpath.join(hermesHome,'hermes-agent','venv','bin','hermes'));",
     "let hermesProfileHomes=[];",
     "try{const pdir=hpath.join(hermesHome,'profiles');hermesProfileHomes=fs.readdirSync(pdir,{withFileTypes:true}).filter(e=>e.isDirectory()&&fs.existsSync(hpath.join(pdir,e.name,'config.yaml'))).map(e=>hpath.join(pdir,e.name)).sort()}catch{}",
-    "const hermesTargets=hermesPresent?[{home:hermesHome,kind:'root',plugin:hclassify(hpath.join(hermesHome,'plugins','clawd-on-desk'))}].concat(hermesProfileHomes.map(h=>({home:h,kind:'profile',plugin:hclassify(hpath.join(h,'plugins','clawd-on-desk'))}))):[];",
+    "const hermesTargets=hermesPresent?[{home:hermesHome,kind:'root',plugin:hclassify(hpath.join(hermesHome,'plugins','orcamon'))}].concat(hermesProfileHomes.map(h=>({home:h,kind:'profile',plugin:hclassify(hpath.join(h,'plugins','orcamon'))}))):[];",
   ];
 }
 

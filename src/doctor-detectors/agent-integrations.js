@@ -2638,7 +2638,7 @@ function checkOpenClawPluginMode(descriptor, options) {
   const pluginConfig = settings
     && settings.plugins
     && settings.plugins.entries
-    && settings.plugins.entries[descriptor.pluginId || "clawd-on-desk"];
+    && settings.plugins.entries[descriptor.pluginId || "orcamon"];
   if (pluginConfig && pluginConfig.enabled === false) {
     return makeDetail(descriptor, "not-connected", {
       level: "warning",
@@ -2701,7 +2701,7 @@ function extensionIntegrationId(descriptor) {
 function isExtensionManagedMarker(value, integrationId) {
   return !!(
     value
-    && value.app === "clawd-on-desk"
+    && value.app === "orcamon"
     && value.integration === integrationId
     && value.managed === true
   );

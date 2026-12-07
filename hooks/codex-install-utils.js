@@ -78,7 +78,7 @@ function stableCodexHookPaths(codexDir, options = {}) {
     posixManifestPath,
     // Windows stable entries use a direct call-operator command; the data
     // sidecar is read by codex-hook.js itself (Defender ML false positive on
-    // the old inline dispatcher, clawd-on-desk#986). POSIX still needs a
+    // the old inline dispatcher, orcamon#986). POSIX still needs a
     // tiny /bin/sh launcher.
     launcherPath: platform === "win32" ? windowsRunPath : posixLauncherPath,
     manifestPath: platform === "win32" ? windowsManifestPath : posixManifestPath,
@@ -215,7 +215,7 @@ function readStableCodexHookManifest(manifestPath, options = {}) {
     const record = JSON.parse(fsApi.readFileSync(manifestPath, "utf8"));
     if (
       !record
-      || record.managedBy !== "clawd-on-desk"
+      || record.managedBy !== "orcamon"
       || record.version !== CODEX_STABLE_LAUNCHER_VERSION
       || !["win32", "posix"].includes(record.platform)
       || !["native", "windows-interop"].includes(record.mode)
@@ -247,7 +247,7 @@ function readLegacyStableCodexHookManifest(manifestPath, options = {}) {
     const record = JSON.parse(fsApi.readFileSync(manifestPath, "utf8"));
     if (
       !record
-      || record.managedBy !== "clawd-on-desk"
+      || record.managedBy !== "orcamon"
       || record.version !== 2
       || !["win32", "posix"].includes(record.platform)
       || !["native", "windows-interop"].includes(record.mode)
@@ -285,7 +285,7 @@ function writeStableCodexHookLauncher(launcherPath, manifestPath, spec) {
   const args = Array.isArray(spec.args) ? spec.args.map(String) : [];
   const env = Object.fromEntries(filterCommandEnvEntries(spec.env));
   const manifestBase = {
-    managedBy: "clawd-on-desk",
+    managedBy: "orcamon",
     version: CODEX_STABLE_LAUNCHER_VERSION,
     platform: spec.platform === "win32" ? "win32" : "posix",
     mode: spec.mode,
@@ -360,7 +360,7 @@ function inspectStableWindowsRunSource(source) {
 function writeStableCodexHookWindowsArtifacts(runPath, manifestPath, spec) {
   const runSource = buildStableWindowsRunSource(spec);
   const manifestBase = {
-    managedBy: "clawd-on-desk",
+    managedBy: "orcamon",
     version: CODEX_STABLE_LAUNCHER_VERSION,
     platform: "win32",
     mode: "native",
@@ -477,7 +477,7 @@ function buildStableCodexHookCommand(launcherPath, platform = process.platform) 
     // inline dispatcher — Windows Defender's ML heuristic flags the
     // "ReadAllLines + FromBase64String + SetEnvironmentVariable + & $n $t"
     // shape as Trojan:Win32/Commando.A!ml on every Codex PowerShell launch
-    // (clawd-on-desk#986). Production registers the direct call-operator form
+    // (orcamon#986). Production registers the direct call-operator form
     // (desiredCommandWindows / buildCodexHookCommand) and codex-hook.js reads
     // the sidecar itself. This branch remains only for recognizing/removing
     // legacy entries and for non-executing compatibility tests.
@@ -1539,7 +1539,7 @@ function registerCodexCommandHooks(options = {}) {
   // (node path, hook path, env) before `& $node $target`. Windows Defender's
   // ML heuristic flags that dispatcher's command line as
   // Trojan:Win32/Commando.A!ml on every Codex PowerShell launch (2026-09-03,
-  // Threat ID 2147840094, clawd-on-desk#986), so the entry is now the direct
+  // Threat ID 2147840094, orcamon#986), so the entry is now the direct
   // call-operator form — AGENTS.md requires the PowerShell call operator; a
   // bare `"node" "hook.js"` exits 1 — and codex-hook.js reads the same
   // mutable sidecar itself and applies env before any hook code runs. The

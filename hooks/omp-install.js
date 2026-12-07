@@ -2,7 +2,7 @@
 "use strict";
 
 // Installs the Clawd <-> OMP (oh-my-pi) extension into
-// ~/.omp/agent/extensions/clawd-on-desk/. Derived from hooks/pi-install.js;
+// ~/.omp/agent/extensions/orcamon/. Derived from hooks/pi-install.js;
 // OMP is a fork of the same agent and the install contract is identical.
 
 const fs = require("fs");
@@ -12,15 +12,15 @@ const childProcess = require("child_process");
 const { asarUnpackedPath, writeJsonAtomic } = require("./json-utils");
 const { resolveNodeBin } = require("./server-config");
 
-const EXTENSION_DIR_NAME = "clawd-on-desk";
+const EXTENSION_DIR_NAME = "orcamon";
 const EXTENSION_FILE = "index.ts";
 const CORE_FILE = "omp-extension-core.js";
 const MARKER_FILE = ".clawd-managed.json";
-// The community bridge (github.com/Crosery/clawd-on-desk-omp) installs as a
+// The community bridge (github.com/Crosery/orcamon-omp) installs as a
 // single sibling file in the same extensions directory and reports the same
 // lifecycle events through Clawd's custom-application channel. OMP would load
 // both and POST twice per event, so its presence blocks this installer.
-const STANDALONE_BRIDGE_FILE = "clawd-on-desk-omp.ts";
+const STANDALONE_BRIDGE_FILE = "orcamon-omp.ts";
 const OMP_CONFIG_DIR_NAME = ".omp";
 const PROFILES_DIR_NAME = "profiles";
 const AGENT_DIR_NAME = "agent";
@@ -75,7 +75,7 @@ function readJsonIfPresent(filePath, fsImpl = fs) {
 function isManagedMarker(value) {
   return !!(
     value
-    && value.app === "clawd-on-desk"
+    && value.app === "orcamon"
     && value.integration === "omp"
     && value.managed === true
   );
@@ -83,7 +83,7 @@ function isManagedMarker(value) {
 
 function buildMarker() {
   return {
-    app: "clawd-on-desk",
+    app: "orcamon",
     integration: "omp",
     managed: true,
     version: 1,

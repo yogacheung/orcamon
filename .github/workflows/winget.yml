@@ -9,7 +9,7 @@ name: Publish WinGet manifest
 # WINGET_TOKEN and copies those already-verified files into a winget-pkgs fork.
 #
 # Historical background: a third-party release-tracking bot originally owned
-# `rullerzhou-afk.clawd-on-desk` in microsoft/winget-pkgs. From v0.6.2, when the
+# `rullerzhou-afk.orcamon` in microsoft/winget-pkgs. From v0.6.2, when the
 # project first shipped -x64.exe and -arm64.exe side by side, through v0.14.0, the
 # original manifests declared two `Architecture: x64` entries that both pointed
 # at the arm64 installer. The NSIS stub is 32-bit x86 and runs anywhere, so the
@@ -49,7 +49,7 @@ concurrency:
 env:
   # Single source of truth: the gate asserts our installer filenames match this,
   # and that nothing else in the release does.
-  INSTALLERS_REGEX: '^Clawd-on-Desk-Setup-.*-(x64|arm64)\.exe$'
+  INSTALLERS_REGEX: '^Orcamon-Setup-.*-(x64|arm64)\.exe$'
   # Every architecture the package promises. Distinctness alone would still let a
   # package.json edit that drops arm64 publish a single-architecture manifest.
   REQUIRED_ARCHITECTURES: "x64,arm64"
@@ -190,7 +190,7 @@ jobs:
           mkdir -p generated
           # Each URL carries an explicit |<architecture> suffix, which komac
           # ranks above both its own filename inference and PE-header analysis.
-          komac update rullerzhou-afk.clawd-on-desk \
+          komac update rullerzhou-afk.orcamon \
             --version "${TAG#v}" \
             --urls "${urls[@]}" \
             --dry-run \

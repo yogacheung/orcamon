@@ -6,7 +6,7 @@
 
 - GitHub Pages 配置查询返回 404，主仓库未部署 Pages。
 - 已配置的 Actions secrets 只有 Apple 签名相关项；未发现 APT secret。没有读取私钥值。
-- v1.4.0 为正式非草稿发布；`Clawd-on-Desk-1.4.0-amd64.deb` 为 112,008,612 字节。
+- v1.4.0 为正式非草稿发布；`Orcamon-1.4.0-amd64.deb` 为 112,008,612 字节。
 - 独立工作树复用现有依赖，更新器和 metadata 基线测试 74/74 通过。
 
 ## 已发布真实 deb 的只读检查
@@ -14,7 +14,7 @@
 在专属临时目录下载 v1.4.0 原包，用 `dpkg-deb --field` 和 `--control` 检查后清除临时目录，未安装、未执行脚本。
 
 - SHA-256：`5cb3d2275a4112efb872a8fb9a02dd52ab19f757f194c1f6430f7c0def76787e`，与 GitHub API asset `656183875` 的 digest 完全一致。
-- Package / Version / Architecture：`clawd-on-desk` / `1.4.0` / `amd64`。
+- Package / Version / Architecture：`orcamon` / `1.4.0` / `amd64`。
 - Depends：`libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0`。
 - control archive 包含 control、md5sums、postinst、postrm。脚本维护命令入口、Chrome sandbox 权限和可选 AppArmor profile；未发现配置官方 APT 源的逻辑。
 - 真实包的维护脚本使用绝对系统路径，不能在普通用户目录配合 script-chrootless 执行；真实安装/升级验收应在隔离 amd64 CI 环境进行。

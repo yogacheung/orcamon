@@ -46,14 +46,14 @@ def main():
                 public_key=public, signing_key=fingerprint, previous_url=None, allow_initial=False))
             if args.preview_output:
                 args.preview_output.mkdir(parents=True, exist_ok=False)
-                for name in ("index.html", "clawd-on-desk.asc", "dists/stable/manifest.json"):
+                for name in ("index.html", "orcamon.asc", "dists/stable/manifest.json"):
                     source = work / "site/apt" / name
                     shutil.copyfile(source, args.preview_output / source.name)
             packages = sorted(json.loads((args.input / "manifest.json").read_text()), key=lambda p: repo.version(p["version"]))
             if len(packages) < 2:
                 raise ValueError("Real upgrade requires two published app versions")
             old, new = packages[-2:]
-            profile = Path("/home/clawd-apt-smoke/.config/Clawd on Desk")
+            profile = Path("/home/clawd-apt-smoke/.config/Orcamon")
             profile.mkdir(parents=True)
             settings = profile / "clawd-prefs.json"
             settings.write_text('{"aptSmokeSentinel":"preserve"}\n')
@@ -63,11 +63,11 @@ def main():
             bootstrap = work / "site/apt/pool/main" / f"clawd-apt-source_{cfg['bootstrap_version']}_all.deb"
             subprocess.run(["apt-get", "install", "-y", str(bootstrap)], check=True)
             subprocess.run(["apt-get", "update", "--error-on=any"], check=True)
-            subprocess.run(["apt-get", "install", "-y", "--only-upgrade", "clawd-on-desk"], check=True)
-            actual = repo.run("dpkg-query", "-W", "-f=${Version}", "clawd-on-desk").decode()
+            subprocess.run(["apt-get", "install", "-y", "--only-upgrade", "orcamon"], check=True)
+            actual = repo.run("dpkg-query", "-W", "-f=${Version}", "orcamon").decode()
             assert actual == new["version"], (actual, new["version"])
             assert settings.read_bytes() == expected
-            files = repo.run("dpkg-query", "-L", "clawd-on-desk").decode().splitlines()
+            files = repo.run("dpkg-query", "-L", "orcamon").decode().splitlines()
             sandbox = Path(next(p for p in files if p.endswith("/chrome-sandbox")))
             user_namespaces = Path("/proc/self/ns/user").is_symlink() and subprocess.run(
                 ["unshare", "--user", "true"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
@@ -76,12 +76,12 @@ def main():
             apparmor = Path(next(p for p in files if p.endswith("/resources/apparmor-profile")))
             enabled = subprocess.run(["apparmor_status", "--enabled"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
             if enabled and subprocess.run(["apparmor_parser", "--skip-kernel-load", "--debug", str(apparmor)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-                assert Path("/etc/apparmor.d/clawd-on-desk").read_bytes() == apparmor.read_bytes()
+                assert Path("/etc/apparmor.d/orcamon").read_bytes() == apparmor.read_bytes()
             print(f"Sandbox: root-owned mode {expected_mode:o}; AppArmor enabled={enabled}")
             subprocess.run(["apt-get", "remove", "-y", "clawd-apt-source"], check=True)
             subprocess.run(["apt-get", "update", "--error-on=any"], check=True)
             subprocess.run(["apt-get", "purge", "-y", "clawd-apt-source"], check=True)
-            assert not Path("/etc/apt/sources.list.d/clawd-on-desk.sources").exists()
+            assert not Path("/etc/apt/sources.list.d/orcamon.sources").exists()
             print(f"PASS actual Clawd {old['version']} -> {new['version']}; profile retained; sandbox/AppArmor payload verified; remove refresh and purge passed")
         finally:
             server.shutdown()

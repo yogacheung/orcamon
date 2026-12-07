@@ -43,9 +43,9 @@ const os = require("os");
 const path = require("path");
 
 const SCHEMA = 1;
-const TARGET_OWNER_LITERAL = "clawd-on-desk.opencode-family.target";
-const GENERATION_OWNER_LITERAL = "clawd-on-desk.opencode-family";
-const LOCK_OWNER_LITERAL = "clawd-on-desk.opencode-family.target.lock";
+const TARGET_OWNER_LITERAL = "orcamon.opencode-family.target";
+const GENERATION_OWNER_LITERAL = "orcamon.opencode-family";
+const LOCK_OWNER_LITERAL = "orcamon.opencode-family.target.lock";
 const SHARED_PLUGIN_DIR = "opencode-family-plugin";
 const MANIFEST_NAME = "manifest.json";
 const OWNER_NAME = "owner.json";

@@ -3,7 +3,7 @@
 // NTFS file IDs are 64-bit integers: a default stat can lose their precision
 // when it stores them as doubles. Keep the exact identity non-enumerable so
 // spread-and-modified copies compute an identity from their own fields.
-const IDENTITY = Symbol.for("clawd-on-desk.fileIdentity");
+const IDENTITY = Symbol.for("orcamon.fileIdentity");
 
 function msFromNs(ns) {
   // Split seconds to reproduce Node's default stat floating-point results,

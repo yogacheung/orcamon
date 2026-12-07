@@ -47,7 +47,7 @@ def state_ok():
 fds = []
 try:
     main = inspect(runtime["ownerPid"])
-    assert main and Path(main["exe"]).name == "clawd-on-desk"
+    assert main and Path(main["exe"]).name == "orcamon"
     assert "/clawd-appimage." in main["exe"], "main still runs from the FUSE payload"
     supervisor = inspect(supervisor_pid)
     assert supervisor and Path(supervisor["exe"]).name == "bash", "launch PID is not the Bash supervisor"

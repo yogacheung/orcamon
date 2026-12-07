@@ -1,11 +1,11 @@
-// Clawd on Desk <-> OMP (oh-my-pi) bridge.
+// Orcamon <-> OMP (oh-my-pi) bridge.
 //
 // OMP is a fork of the same coding agent Pi is built on, so this file is kept
 // deliberately close to hooks/pi-extension.ts: the process-tree walk, terminal
 // detection and loopback POST are identical problems and should not drift
 // apart. Everything OMP-specific lives in hooks/omp-extension-core.js.
 //
-// Installed by hooks/omp-install.js into ~/.omp/agent/extensions/clawd-on-desk/.
+// Installed by hooks/omp-install.js into ~/.omp/agent/extensions/orcamon/.
 
 import type { ExtensionAPI, ExtensionContext, ExtensionEvent } from "@oh-my-pi/pi-coding-agent";
 import * as childProcess from "node:child_process";
@@ -17,7 +17,7 @@ import coreModule from "./omp-extension-core.js";
 
 const core = ((coreModule as any).default || coreModule) as any;
 
-const CLAWD_SERVER_ID = "clawd-on-desk";
+const CLAWD_SERVER_ID = "orcamon";
 const CLAWD_SERVER_HEADER = "x-clawd-server";
 const STATE_PATH = "/state";
 const DEFAULT_SERVER_PORT = 23333;

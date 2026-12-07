@@ -77,7 +77,7 @@ runtime_port() {
     try {
       const value = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
       const port = value && value.port;
-      if (value.app !== "clawd-on-desk" || !Number.isInteger(port) || port < 1 || port > 65535) {
+      if (value.app !== "orcamon" || !Number.isInteger(port) || port < 1 || port > 65535) {
         process.exit(1);
       }
       process.stdout.write(String(port));
@@ -120,7 +120,7 @@ browser_pids() {
     exe="$(readlink "/proc/$pid/exe" 2>/dev/null || true)"
     # AppImage's shell supervisor also carries the original arguments. It is
     # not an Electron browser, even when it has --ozone-platform on its argv.
-    [ "${exe##*/}" = clawd-on-desk ] || continue
+    [ "${exe##*/}" = orcamon ] || continue
     cmd="$(tr '\0' ' ' 2>/dev/null <"/proc/$pid/cmdline")" || continue
     case "$cmd" in *"--type="*) continue ;; esac
     if [ "$want_flag" = "x11" ]; then

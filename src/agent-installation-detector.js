@@ -1077,13 +1077,13 @@ async function refreshWslDetection(options = {}) {
       for (let i = 0; i < checks.length; i++) {
         const check = checks[i];
         if (check.integrationEvidence !== "hermes-plugin-files") continue;
-        const primaryPlugin = `${check.wslParentDir.replace(/\/+$/, "")}/plugins/clawd-on-desk`;
+        const primaryPlugin = `${check.wslParentDir.replace(/\/+$/, "")}/plugins/orcamon`;
         const profilesDir = `${check.wslParentDir.replace(/\/+$/, "")}/profiles`;
         batchLines.push(
           `if { test -f ${quoteWslPath(`${primaryPlugin}/plugin.yaml`)} || `
           + `test -f ${quoteWslPath(`${primaryPlugin}/__init__.py`)} || `
           + `find ${quoteWslPath(profilesDir)} -mindepth 4 -maxdepth 4 -type f `
-          + `\\( -path '*/plugins/clawd-on-desk/plugin.yaml' -o -path '*/plugins/clawd-on-desk/__init__.py' \\) `
+          + `\\( -path '*/plugins/orcamon/plugin.yaml' -o -path '*/plugins/orcamon/__init__.py' \\) `
           + `-print -quit 2>/dev/null | grep -q .; }; then echo "INTFILE ${i} 1"; else echo "INTFILE ${i} 0"; fi`
         );
       }

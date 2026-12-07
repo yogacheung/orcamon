@@ -274,7 +274,7 @@ const AGENT_DESCRIPTORS = Object.freeze([
     configPath: codewhale.resolveCodewhaleConfigPath(),
     configMode: "codewhale-hooks-toml",
     autoInstall: true,
-    marker: "managed by clawd-on-desk",
+    marker: "managed by orcamon",
     commandMarker: "codewhale-hook.js",
     nested: true,
     hookEvents: codewhale.HOOK_ENTRIES.map((entry) => entry[0]),

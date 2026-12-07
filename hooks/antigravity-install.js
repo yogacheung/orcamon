@@ -461,7 +461,7 @@ function hasAntigravityStatuslineSettings(homeDir) {
 // `Cannot find module '<cwd>\"D:\...\antigravity-statusline.js"'`. So on
 // Windows neither the interpreter token nor the script path may be
 // double-quoted. A script path with spaces (the installed app lives under
-// "Clawd on Desk") is made space-free with 8.3 short directory names instead.
+// "Orcamon") is made space-free with 8.3 short directory names instead.
 function buildAntigravityStatuslineCommand(nodeBin, scriptPath, options = {}) {
   const platform = options.platform || process.platform;
   if (platform === "win32") {

@@ -817,7 +817,7 @@ async function windowsOperation(args, deps = {}) {
       '<?xml version="1.0" encoding="UTF-16"?>',
       '<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">',
       "  <RegistrationInfo>",
-      `    <Author>${xmlEscape("Clawd on Desk")}</Author>`,
+      `    <Author>${xmlEscape("Orcamon")}</Author>`,
       `    <Description>${xmlEscape(`Clawd DeepSeek Harness installer ${operationId}`)}</Description>`,
       "  </RegistrationInfo>",
       "  <Triggers>",

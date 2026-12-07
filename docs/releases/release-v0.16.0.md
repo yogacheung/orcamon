@@ -134,7 +134,7 @@ above its 50 MiB warning budget.
 
 The final code-bearing candidate at
 `119257ebad54dbcd8b24df178397e83341cbcc9e` passed the manual
-[Build & Release workflow](https://github.com/rullerzhou-afk/clawd-on-desk/actions/runs/32621621221)
+[Build & Release workflow](https://github.com/yogacheung/orcamon/actions/runs/32621621221)
 on August 23, 2026. The run completed the release validator, Developer ID
 signing and notarization, Windows/macOS/Linux full test and packaging jobs, and
 target-native package audits for Windows x64/ARM64, macOS Intel/Apple Silicon,

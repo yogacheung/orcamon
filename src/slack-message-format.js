@@ -39,7 +39,7 @@ const SLACK_LOCALES = Object.freeze({
     agent: "Agent",
     host: "Host",
     testTitle: "Slack notifications connected",
-    testBody: "This is a test message from Clawd on Desk. If you can read this, notifications are working.",
+    testBody: "This is a test message from Orcamon. If you can read this, notifications are working.",
     wrapStatus: (status) => `(${status})`,
   },
   zh: {
@@ -61,7 +61,7 @@ const SLACK_LOCALES = Object.freeze({
     agent: "Agent",
     host: "主机",
     testTitle: "Slack 通知已连接",
-    testBody: "这是来自 Clawd on Desk 的测试消息。如果你能看到它，说明通知已正常工作。",
+    testBody: "这是来自 Orcamon 的测试消息。如果你能看到它，说明通知已正常工作。",
     wrapStatus: (status) => `（${status}）`,
   },
   "zh-TW": {
@@ -83,7 +83,7 @@ const SLACK_LOCALES = Object.freeze({
     agent: "Agent",
     host: "主機",
     testTitle: "Slack 通知已連線",
-    testBody: "這是來自 Clawd on Desk 的測試訊息。如果你能看到它，代表通知已正常運作。",
+    testBody: "這是來自 Orcamon 的測試訊息。如果你能看到它，代表通知已正常運作。",
     wrapStatus: (status) => `（${status}）`,
   },
   ko: {
@@ -105,7 +105,7 @@ const SLACK_LOCALES = Object.freeze({
     agent: "Agent",
     host: "호스트",
     testTitle: "Slack 알림 연결됨",
-    testBody: "Clawd on Desk에서 보낸 테스트 메시지입니다. 이 메시지가 보이면 알림이 정상 작동합니다.",
+    testBody: "Orcamon에서 보낸 테스트 메시지입니다. 이 메시지가 보이면 알림이 정상 작동합니다.",
     wrapStatus: (status) => `(${status})`,
   },
   ja: {
@@ -127,7 +127,7 @@ const SLACK_LOCALES = Object.freeze({
     agent: "Agent",
     host: "ホスト",
     testTitle: "Slack 通知が接続されました",
-    testBody: "Clawd on Desk からのテストメッセージです。これが表示されていれば通知は正常に動作しています。",
+    testBody: "Orcamon からのテストメッセージです。これが表示されていれば通知は正常に動作しています。",
     wrapStatus: (status) => `（${status}）`,
   },
   "pt-BR": {
@@ -149,7 +149,7 @@ const SLACK_LOCALES = Object.freeze({
     agent: "Agente",
     host: "Host",
     testTitle: "Notificações do Slack conectadas",
-    testBody: "Esta é uma mensagem de teste do Clawd on Desk. Se você consegue ler isto, as notificações estão funcionando.",
+    testBody: "Esta é uma mensagem de teste do Orcamon. Se você consegue ler isto, as notificações estão funcionando.",
     wrapStatus: (status) => `(${status})`,
   },
   es: {
@@ -171,7 +171,7 @@ const SLACK_LOCALES = Object.freeze({
     agent: "Agente",
     host: "Host",
     testTitle: "Notificaciones de Slack conectadas",
-    testBody: "Este es un mensaje de prueba de Clawd on Desk. Si puedes leerlo, las notificaciones funcionan.",
+    testBody: "Este es un mensaje de prueba de Orcamon. Si puedes leerlo, las notificaciones funcionan.",
     wrapStatus: (status) => `(${status})`,
   },
 });

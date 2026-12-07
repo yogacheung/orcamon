@@ -24,7 +24,7 @@ const {
 const MARKER = "codebuddy-hook.js";
 const DEFAULT_PARENT_DIR = path.join(os.homedir(), ".codebuddy");
 const DEFAULT_CONFIG_PATH = path.join(DEFAULT_PARENT_DIR, "settings.json");
-const CLAWD_PERMISSION_HOOK_NAME = "clawd-on-desk.permission.v1";
+const CLAWD_PERMISSION_HOOK_NAME = "orcamon.permission.v1";
 
 // CodeBuddy supported hook events (as of v1.16+)
 const CODEBUDDY_HOOK_EVENTS = [

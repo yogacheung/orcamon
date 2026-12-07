@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: >-
-        请先阅读[外部主题贡献指南](https://github.com/rullerzhou-afk/clawd-on-desk/blob/main/docs/guides/contributing-themes.zh-CN.md)。投稿与讨论在本主仓库进行，审核通过的主题包由
+        请先阅读[外部主题贡献指南](https://github.com/yogacheung/orcamon/blob/main/docs/guides/contributing-themes.zh-CN.md)。投稿与讨论在本主仓库进行，审核通过的主题包由
         clawd-themes 分发。只有想法也可以先讨论；投稿不保证收录，也不代表维护者会代为制作。社区主题进入下载列表的流程还在准备中，详见指南。
   - type: dropdown
     id: stage

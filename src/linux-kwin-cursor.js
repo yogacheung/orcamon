@@ -57,7 +57,7 @@ function buildKwinCursorScript({ port, token }) {
   return `import QtQuick
 import org.kde.kwin
 
-// Clawd-on-Desk: pushes the global cursor to Clawd's local server for eye
+// Orcamon: pushes the global cursor to Clawd's local server for eye
 // follow. Loaded and unloaded by Clawd as "${PLUGIN_NAME}".
 Item {
     id: root

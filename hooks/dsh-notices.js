@@ -9,7 +9,7 @@ const fsp = fs.promises;
 const path = require("path");
 const crypto = require("crypto");
 
-const NOTICE_OWNER = "clawd-on-desk";
+const NOTICE_OWNER = "orcamon";
 const NOTICE_SCHEMA_VERSION = 1;
 // Lower rank shows first.
 const NOTICE_PRIORITY = Object.freeze({

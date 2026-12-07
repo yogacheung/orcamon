@@ -1,18 +1,18 @@
-# Contributing to Clawd on Desk
+# Contributing to Orcamon
 
 [中文版](CONTRIBUTING.zh-CN.md)
 
-Thanks for helping out. Clawd on Desk is a community-driven project: most translations, several agent integrations, and the mobile companion all came from contributors. This page tells you where things go and what a mergeable pull request looks like.
+Thanks for helping out. Orcamon is a community-driven project: most translations, several agent integrations, and the mobile companion all came from contributors. This page tells you where things go and what a mergeable pull request looks like.
 
-If something here is unclear, open a [Discussion](https://github.com/rullerzhou-afk/clawd-on-desk/discussions). You can write in English or Chinese anywhere in this repository.
+If something here is unclear, open a [Discussion](https://github.com/yogacheung/orcamon/discussions). You can write in English or Chinese anywhere in this repository.
 
 ## Ways to contribute
 
 | You want to… | Start here |
 | --- | --- |
-| Report a bug or an agent that is not detected | [New issue](https://github.com/rullerzhou-afk/clawd-on-desk/issues/new/choose) — pick the bug or integration template |
+| Report a bug or an agent that is not detected | [New issue](https://github.com/yogacheung/orcamon/issues/new/choose) — pick the bug or integration template |
 | Suggest a feature | Feature request template, or a Discussion if it is still an idea |
-| Ask a usage question | [Discussions](https://github.com/rullerzhou-afk/clawd-on-desk/discussions), not Issues |
+| Ask a usage question | [Discussions](https://github.com/yogacheung/orcamon/discussions), not Issues |
 | Translate the UI or a README | See [Translations](#translations) |
 | Add support for another AI coding tool | See [Agent integrations](#agent-integrations) |
 | Make a theme | See [Themes](#themes) |
@@ -25,8 +25,8 @@ Before starting anything larger than a small fix, open an issue or comment on an
 Requirements: Node.js 22.12 or newer, plus git.
 
 ```bash
-git clone https://github.com/rullerzhou-afk/clawd-on-desk.git
-cd clawd-on-desk
+git clone https://github.com/yogacheung/orcamon.git
+cd orcamon
 npm install
 npm start
 ```
@@ -78,7 +78,7 @@ A new integration PR normally includes the adapter, the installer and uninstalle
 
 ## Themes
 
-See the [theme creation guide](docs/guides/guide-theme-creation.md) for the format and local validation. To submit a theme for inclusion in **Settings → Theme**, read [Contributing external themes](docs/guides/contributing-themes.md) and open a [theme submission issue in this repository](https://github.com/rullerzhou-afk/clawd-on-desk/issues/new?template=theme-submission.yml). Ideas and artwork proposals are welcome; inclusion requires review.
+See the [theme creation guide](docs/guides/guide-theme-creation.md) for the format and local validation. To submit a theme for inclusion in **Settings → Theme**, read [Contributing external themes](docs/guides/contributing-themes.md) and open a [theme submission issue in this repository](https://github.com/yogacheung/orcamon/issues/new?template=theme-submission.yml). Ideas and artwork proposals are welcome; inclusion requires review.
 
 Keep artwork in the author's repository or releases. Accepted packages are distributed through [`clawd-themes`](https://github.com/rullerzhou-afk/clawd-themes), without merging the assets into the application repository; community listing is still being prepared (see [Current status](docs/guides/contributing-themes.md#current-status)). The contribution guide covers deliverables, licenses, actual usability checks, updates, and independent sharing without catalog inclusion.
 
@@ -103,7 +103,7 @@ Commit messages follow a light conventional style, for example `fix(codex): …`
 
 ## Security
 
-Please do not open a public issue for a security problem such as a way to run code through a hook or to read another tool's credentials. Use GitHub's private vulnerability reporting instead: [Report a vulnerability](https://github.com/rullerzhou-afk/clawd-on-desk/security/advisories/new). Only the maintainers can see it until a fix is out.
+Please do not open a public issue for a security problem such as a way to run code through a hook or to read another tool's credentials. Use GitHub's private vulnerability reporting instead: [Report a vulnerability](https://github.com/yogacheung/orcamon/security/advisories/new). Only the maintainers can see it until a fix is out.
 
 ## License
 

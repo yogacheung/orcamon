@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Merge Clawd Grok Build state hooks into
-// $GROK_HOME/hooks/clawd-on-desk.json (fallback ~/.grok/hooks/clawd-on-desk.json).
+// $GROK_HOME/hooks/orcamon.json (fallback ~/.grok/hooks/orcamon.json).
 //
 // Ownership is the STRUCTURED handler marker in Grok's supported `env` map:
 //   env: { CLAWD_GROK_HOOK: "v1" }
@@ -42,7 +42,7 @@ const MANAGED_MARKER_VALUE = "v1";
 const MARKER = MANAGED_MARKER_KEY;
 
 const HOOKS_DIR_NAME = "hooks";
-const CONFIG_FILE_NAME = "clawd-on-desk.json";
+const CONFIG_FILE_NAME = "orcamon.json";
 const PREVIEW_CONFIG_FILE_NAME = "clawd.json";
 
 // Phase 1 main-session events. No SubagentStart/SubagentStop: subagent events

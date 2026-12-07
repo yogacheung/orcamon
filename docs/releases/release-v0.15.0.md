@@ -150,7 +150,7 @@ welcomes **two first-time contributors**.
 
 - **WinGet manifest self-publishing groundwork** (#861, issue #860) — a prepare-only
   workflow generates the manifest komac would submit and gates it on an architecture
-  contract. `rullerzhou-afk.clawd-on-desk` has been live in `microsoft/winget-pkgs`
+  contract. `rullerzhou-afk.orcamon` has been live in `microsoft/winget-pkgs`
   since 2026-04-20 without ever being submitted by this project: a third-party release
   tracker picked it up and, from v0.6.2 onward, produced manifests declaring two
   `Architecture: x64` entries that both pointed at the **ARM64** installer. The NSIS

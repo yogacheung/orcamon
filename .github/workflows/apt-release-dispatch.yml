@@ -11,12 +11,12 @@ permissions:
 
 jobs:
   request:
-    if: github.repository == 'rullerzhou-afk/clawd-on-desk' && !github.event.release.prerelease
+    if: github.repository == 'yogacheung/orcamon' && !github.event.release.prerelease
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Request the protected publisher on main
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publish-apt.yml --repo rullerzhou-afk/clawd-on-desk --ref main -f publish=true
+        run: gh workflow run publish-apt.yml --repo yogacheung/orcamon --ref main -f publish=true
 

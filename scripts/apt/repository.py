@@ -21,7 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-REPO = "rullerzhou-afk/clawd-on-desk"
+REPO = "yogacheung/orcamon"
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\Z")
 MAX_DEB = 180 * 1024 * 1024
@@ -84,7 +84,7 @@ def download_releases(destination):
     packages = []
     for release in releases()[:3]:
         app_version = release["tag_name"][1:]
-        expected_name = f"Clawd-on-Desk-{app_version}-amd64.deb"
+        expected_name = f"Orcamon-{app_version}-amd64.deb"
         assets = [asset for asset in release["assets"] if asset["name"] == expected_name]
         if len(assets) != 1:
             raise ValueError(f"Expected one amd64 deb for {app_version}")
@@ -209,17 +209,17 @@ def verify_live(config, public_key):
 def source_templates(cfg):
     host = urllib.parse.urlsplit(cfg["uri"]).hostname
     return {
-        "etc/apt/sources.list.d/clawd-on-desk.sources":
-            f"Types: deb\nURIs: {cfg['uri']}/\nSuites: stable\nComponents: main\nArchitectures: amd64\nSigned-By: /etc/apt/keyrings/clawd-on-desk.asc\n",
-        "etc/apt/preferences.d/clawd-on-desk.pref":
-            f'Package: clawd-on-desk clawd-apt-source\nPin: origin "{host}"\nPin-Priority: 500\n\nPackage: *\nPin: origin "{host}"\nPin-Priority: -1\n',
+        "etc/apt/sources.list.d/orcamon.sources":
+            f"Types: deb\nURIs: {cfg['uri']}/\nSuites: stable\nComponents: main\nArchitectures: amd64\nSigned-By: /etc/apt/keyrings/orcamon.asc\n",
+        "etc/apt/preferences.d/orcamon.pref":
+            f'Package: orcamon clawd-apt-source\nPin: origin "{host}"\nPin-Priority: 500\n\nPackage: *\nPin: origin "{host}"\nPin-Priority: -1\n',
     }
 
 
 def bootstrap(cfg, public_key, destination, directory):
     root = directory / "bootstrap"
     files = source_templates(cfg)
-    files["etc/apt/keyrings/clawd-on-desk.asc"] = public_key.read_text()
+    files["etc/apt/keyrings/orcamon.asc"] = public_key.read_text()
     for name, data in files.items():
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -228,9 +228,9 @@ def bootstrap(cfg, public_key, destination, directory):
     control.mkdir()
     (control / "control").write_text(
         f"Package: clawd-apt-source\nVersion: {cfg['bootstrap_version']}\nArchitecture: all\n"
-        "Maintainer: Clawd on Desk <rullerzhou-afk@users.noreply.github.com>\n"
+        "Maintainer: Orcamon <rullerzhou-afk@users.noreply.github.com>\n"
         "Section: admin\nPriority: optional\nDepends: apt (>= 2.4)\n"
-        "Description: Official Clawd on Desk APT source and scoped signing key\n"
+        "Description: Official Orcamon APT source and scoped signing key\n"
         " Use apt purge clawd-apt-source to remove this source and its trust key.\n"
     )
     (control / "conffiles").write_text("".join("/" + name + "\n" for name in sorted(files)))
@@ -242,14 +242,14 @@ def bootstrap(cfg, public_key, destination, directory):
         env={**os.environ, "SOURCE_DATE_EPOCH": str(cfg["source_date_epoch"]), "TZ": "UTC"})
     extracted = directory / "extracted"
     run("dpkg-deb", "--extract", str(package), str(extracted))
-    return package, extracted / "etc/apt/keyrings/clawd-on-desk.asc"
+    return package, extracted / "etc/apt/keyrings/orcamon.asc"
 
 
 def package_record(package, site):
     record = paragraphs(run("dpkg-deb", "--field", str(package), "Package", "Version", "Architecture"))[0]
     name, ver, arch = (record[key] for key in ("Package", "Version", "Architecture"))
     version(ver)
-    if (name, arch) not in [("clawd-on-desk", "amd64"), ("clawd-apt-source", "all")]:
+    if (name, arch) not in [("orcamon", "amd64"), ("clawd-apt-source", "all")]:
         raise ValueError("Unexpected package identity")
     data = package.read_bytes()
     return {"package": name, "version": ver, "architecture": arch, "filename": package.relative_to(site).as_posix(), "sha256": digest(data), "size": len(data)}
@@ -282,12 +282,12 @@ def build(args):
                 raise ValueError("Invalid input package file")
             if digest(source.read_bytes()) != item["sha256"]:
                 raise ValueError("Input package checksum mismatch")
-            target = pool / f"clawd-on-desk_{item['version']}_amd64.deb"
+            target = pool / f"orcamon_{item['version']}_amd64.deb"
             if target.exists():
                 raise ValueError("Duplicate app version")
             shutil.copyfile(source, target)
             record = package_record(target, site)
-            if record["package"] != "clawd-on-desk" or record["version"] != item["version"]:
+            if record["package"] != "orcamon" or record["version"] != item["version"]:
                 raise ValueError("Release and deb identity disagree")
             records.append(record)
         latest = max((r["version"] for r in records), key=version)
@@ -355,7 +355,7 @@ def build(args):
         if "{{" in template:
             raise ValueError("Unresolved guide template")
         (site / "index.html").write_text(template)
-        shutil.copyfile(extracted_key, site / "clawd-on-desk.asc")
+        shutil.copyfile(extracted_key, site / "orcamon.asc")
         total = sum(p.stat().st_size for p in args.output.rglob("*") if p.is_file())
         if total > cfg["site_limit_bytes"]:
             raise ValueError(f"Site size {total} exceeds limit")

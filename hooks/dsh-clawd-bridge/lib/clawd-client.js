@@ -4,7 +4,7 @@ import { homedir } from 'node:os'
 import { isAbsolute, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const SERVER_ID = 'clawd-on-desk'
+const SERVER_ID = 'orcamon'
 const SERVER_HEADER = 'x-clawd-server'
 const NONCE_HEADER = 'x-clawd-routing-nonce'
 const PORTS = Object.freeze([23333, 23334, 23335, 23336, 23337])

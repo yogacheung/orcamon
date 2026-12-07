@@ -75,7 +75,7 @@ function resolveMacBundleExecutable(appBundle, options = {}) {
   } catch {}
   // electron-builder's productName is the stable executable name even when a
   // user renames or copies the outer .app bundle in Finder.
-  if (!executableName) executableName = "Clawd on Desk";
+  if (!executableName) executableName = "Orcamon";
   return path.posix.join(appBundle, "Contents", "MacOS", executableName);
 }
 
@@ -215,9 +215,9 @@ function launchApp(options = {}) {
     if (isPackaged) {
       if (isWin) {
         // __dirname: <install>/resources/app.asar.unpacked/hooks
-        // exe:       <install>/Clawd on Desk.exe
+        // exe:       <install>/Orcamon.exe
         const installDir = path.resolve(hooksDir, "..", "..", "..");
-        const exe = path.join(installDir, "Clawd on Desk.exe");
+        const exe = path.join(installDir, "Orcamon.exe");
         spawnDetached(
           spawnProcess,
           exe,
@@ -246,7 +246,7 @@ function launchApp(options = {}) {
       } else {
         // Linux packaged app:
         // AppImage: process.env.APPIMAGE holds the .AppImage file path.
-        // deb/dir:  executable is <install>/clawd-on-desk, same depth as Windows.
+        // deb/dir:  executable is <install>/orcamon, same depth as Windows.
         //   __dirname: <install>/resources/app.asar.unpacked/hooks
         //   install:   3 levels up
         if (appImage) {
@@ -259,7 +259,7 @@ function launchApp(options = {}) {
           );
         } else {
           const installDir = path.posix.resolve(hooksDir, "..", "..", "..");
-          const exe = path.posix.join(installDir, "clawd-on-desk");
+          const exe = path.posix.join(installDir, "orcamon");
           spawnDetached(
             spawnProcess,
             exe,

@@ -155,7 +155,7 @@ function isEmptyDirectory(fsImpl, targetPath) {
 
 function buildOwnerMarker() {
   return {
-    app: "clawd-on-desk",
+    app: "orcamon",
     integration: "minimax",
     managed: true,
     version: OWNER_MARKER_VERSION,
@@ -164,7 +164,7 @@ function buildOwnerMarker() {
 
 function isOwnerMarker(value) {
   return isPlainObject(value)
-    && value.app === "clawd-on-desk"
+    && value.app === "orcamon"
     && value.integration === "minimax"
     && value.managed === true;
 }
@@ -395,9 +395,9 @@ function resolveHookScriptPath() {
 function desiredManifest() {
   return {
     name: PLUGIN_DIR_NAME,
-    displayName: "Clawd on Desk",
+    displayName: "Orcamon",
     version: "1.0.0",
-    description: "Reports MiniMax Code session state to the Clawd on Desk desktop pet.",
+    description: "Reports MiniMax Code session state to the Orcamon desktop pet.",
     hooks: ["hooks/hooks.json"],
   };
 }

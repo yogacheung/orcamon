@@ -96,7 +96,7 @@ ZCode uses config-file hooks under `~/.zcode/cli/config.json`:
 
 ## Grok Build Hook Events
 
-Grok Build uses config-file hooks under `<GROK_HOME or ~/.grok>/hooks/clawd-on-desk.json`:
+Grok Build uses config-file hooks under `<GROK_HOME or ~/.grok>/hooks/orcamon.json`:
 
 | Grok Hook Event | State | Notes |
 |---|---|---|
@@ -120,7 +120,7 @@ Grok never registers `/permission`; the adapter always emits `{}`. Subagent even
 
 ## Pi Extension Events
 
-Pi uses a global extension (`~/.pi/agent/extensions/clawd-on-desk`) and maps interactive-session lifecycle events to shared Clawd states:
+Pi uses a global extension (`~/.pi/agent/extensions/orcamon`) and maps interactive-session lifecycle events to shared Clawd states:
 
 | Pi Extension Event | Clawd Event | State |
 |---|---|---|
@@ -138,7 +138,7 @@ Pi is state-only in Clawd: Clawd does not intercept permissions or add confirmat
 
 ## OMP Extension Events
 
-OMP (oh-my-pi) uses a per-agent extension directory — `~/.omp/agent/extensions/clawd-on-desk` for the default environment — and maps interactive-session lifecycle events to shared Clawd states:
+OMP (oh-my-pi) uses a per-agent extension directory — `~/.omp/agent/extensions/orcamon` for the default environment — and maps interactive-session lifecycle events to shared Clawd states:
 
 | OMP Extension Event | Clawd Event | State |
 |---|---|---|

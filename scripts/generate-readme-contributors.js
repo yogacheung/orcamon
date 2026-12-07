@@ -142,7 +142,7 @@ function renderMaintainers(maintainers, imageHrefs) {
     ].join("\n");
   }).join("\n");
   const width = maintainers.length * 220;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="134" viewBox="0 0 ${width} 134" role="img" aria-label="Clawd on Desk maintainers">\n${blocks}\n</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="134" viewBox="0 0 ${width} 134" role="img" aria-label="Orcamon maintainers">\n${blocks}\n</svg>\n`;
 }
 
 function renderContributors(contributors, imageHrefs) {
@@ -165,7 +165,7 @@ function renderContributors(contributors, imageHrefs) {
     ].join("\n");
   }).join("\n");
   const height = Math.ceil(contributors.length / 10) * 96 + 6;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${height}" viewBox="0 0 900 ${height}" role="img" aria-label="Clawd on Desk contributors">\n${blocks}\n</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${height}" viewBox="0 0 900 ${height}" role="img" aria-label="Orcamon contributors">\n${blocks}\n</svg>\n`;
 }
 
 async function generate() {

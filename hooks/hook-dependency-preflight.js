@@ -68,7 +68,7 @@ function formatMissingHookDependencies(missing) {
     "For unreadable files, check their permissions; copying alone may not fix them.",
     "For a manual WSL copy, include every top-level JavaScript file:",
     "",
-    "  cp /path/to/clawd-on-desk/hooks/*.js ~/.claude/hooks/"
+    "  cp /path/to/orcamon/hooks/*.js ~/.claude/hooks/"
   );
   return lines.join("\n");
 }

@@ -110,7 +110,7 @@
 4. **Pin**：
    - 写法：`Pin: origin "rullerzhou-afk.github.io"`。wiki 要求用用户可控的标签，不能用 Release 文件里的字段。
    - 优先级：`Package: *` 设负值或 1；两个白名单包设 100 或 500，不得 ≥1000。
-   - 范围：在文档中注明 pin 作用于整个主机名，不只是 `/clawd-on-desk/apt` 这一路径。
+   - 范围：在文档中注明 pin 作用于整个主机名，不只是 `/orcamon/apt` 这一路径。
    - 测试：在测试源里放一个版本更高的发行版同名包，断言它装不上。具体优先级怎么合并，以这个测试的结果为准。
 5. **Release 元数据**：
    - 首次发布后冻结 Origin、Label、Suite、Codename。改动这些字段会要求用户显式确认，需在测试中覆盖。

@@ -4,7 +4,7 @@
 // Install Clawd's Hermes Agent plugin without mutating Hermes config.yaml.
 //
 // Hermes config is YAML and user-owned. The only supported activation path in
-// this installer is `hermes plugins enable clawd-on-desk`; if the CLI is not
+// this installer is `hermes plugins enable orcamon`; if the CLI is not
 // available, we copy the managed plugin files and report a repairable error.
 
 const fs = require("fs");
@@ -14,7 +14,7 @@ const crypto = require("crypto");
 const { spawnSync } = require("child_process");
 const { asarUnpackedPath } = require("./json-utils");
 
-const PLUGIN_ID = "clawd-on-desk";
+const PLUGIN_ID = "orcamon";
 const PLUGIN_SOURCE_DIR_NAME = "hermes-plugin";
 const MANAGED_PLUGIN_FILES = ["plugin.yaml", "__init__.py"];
 const SSH_SECURE_MARKER_FILENAME = "clawd-ssh-secure-v1";
@@ -362,8 +362,8 @@ function classifyManagedPluginDir(pluginDir) {
 
     const pluginYaml = fs.readFileSync(pluginYamlPath, "utf8");
     const initSource = fs.readFileSync(initPath, "utf8");
-    const hasPluginEvidence = /^name:\s*["']?clawd-on-desk["']?\s*$/m.test(pluginYaml);
-    const hasInitEvidence = initSource.includes('CLAWD_SERVER_ID = "clawd-on-desk"');
+    const hasPluginEvidence = /^name:\s*["']?orcamon["']?\s*$/m.test(pluginYaml);
+    const hasInitEvidence = initSource.includes('CLAWD_SERVER_ID = "orcamon"');
     return hasPluginEvidence && hasInitEvidence ? "legacy" : "foreign";
   } catch {
     return "foreign";
@@ -419,7 +419,7 @@ function configHasManagedPluginEnabled(content) {
     if (/^\S/.test(line) && line.trim()) return false;
     const inline = line.match(/^\s+enabled:\s*\[(.*)\]\s*$/);
     if (inline) {
-      return /(?:^|,)\s*["']?clawd-on-desk["']?\s*(?:,|$)/.test(inline[1]);
+      return /(?:^|,)\s*["']?orcamon["']?\s*(?:,|$)/.test(inline[1]);
     }
     const enabled = line.match(/^(\s+)enabled:\s*$/);
     if (enabled) {
@@ -428,7 +428,7 @@ function configHasManagedPluginEnabled(content) {
       continue;
     }
     if (!inEnabled) continue;
-    if (/^\s+-\s*["']?clawd-on-desk["']?\s*$/.test(line)) return true;
+    if (/^\s+-\s*["']?orcamon["']?\s*$/.test(line)) return true;
     const mapping = line.match(/^(\s+)[A-Za-z0-9_.-]+:\s*/);
     if (mapping && mapping[1].length <= enabledIndent) inEnabled = false;
   }
@@ -856,7 +856,7 @@ function registerHermesPluginRemote(options = {}) {
     for (const target of targets) {
       if (target.status !== "error") {
         target.status = "warning";
-        target.warnings.push("Hermes CLI diagnostics did not report clawd-on-desk as enabled");
+        target.warnings.push("Hermes CLI diagnostics did not report orcamon as enabled");
       }
     }
   }
@@ -972,7 +972,7 @@ function registerHermesPlugin(options = {}) {
     console.log(`Clawd Hermes plugin -> ${base.pluginDir}`);
     console.log(`  Installed: ${installed}, updated: ${updated}, skipped: ${skipped}`);
     if (results.length > 1) console.log(`  Profiles synced: ${results.length - 1}`);
-    console.log("  Enabled: clawd-on-desk");
+    console.log("  Enabled: orcamon");
   }
 
   return {

@@ -1,4 +1,4 @@
-"""Clawd on Desk plugin for Hermes Agent.
+"""Orcamon plugin for Hermes Agent.
 
 This is intentionally stdlib-only. It forwards conservative Hermes state events
 to Clawd's local /state endpoint when Clawd is running and never raises out of
@@ -29,7 +29,7 @@ except Exception:
 
 AGENT_ID = "hermes"
 CLAWD_SERVER_HEADER = "x-clawd-server"
-CLAWD_SERVER_ID = "clawd-on-desk"
+CLAWD_SERVER_ID = "orcamon"
 ROUTING_NONCE_HEADER = "x-clawd-routing-nonce"
 REMOTE_IDENTITY_VERSION = 2
 REMOTE_IDENTITY_FILENAME = "clawd-remote.json"
@@ -173,7 +173,7 @@ def _ssh_secure_marker_path() -> Path:
     try:
         return Path(__file__).resolve().parent / SSH_SECURE_MARKER_FILENAME
     except Exception:
-        return _hermes_home() / "plugins" / "clawd-on-desk" / SSH_SECURE_MARKER_FILENAME
+        return _hermes_home() / "plugins" / "orcamon" / SSH_SECURE_MARKER_FILENAME
 
 
 def _utc_now() -> str:

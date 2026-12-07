@@ -41,7 +41,7 @@ Both scripts are safe to run by hand. Neither is invoked by Clawd itself
    to create a file under your CWD). Repeat for each `mode` in the table
    below by swapping the `"capture"` argv.
 4. Read the resulting JSON lines from the configured log path (default
-   `%APPDATA%\clawd-on-desk\debug.log` on Windows, or wherever
+   `%APPDATA%\orcamon\debug.log` on Windows, or wherever
    `CLAWD_COPILOT_HOOK_DEBUG_PATH` points). Scrub any tokens / private
    paths before sharing.
 

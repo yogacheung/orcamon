@@ -27,7 +27,7 @@ remote identity. Remote SSH identities and profiles still use the five-port
 allowlist, independently of local listener ports.
 
 Dynamic Claude/CodeBuddy HTTP hooks use the exact local ownership path
-`/permission/clawd-on-desk`. Install/uninstall classifiers match the raw URL;
+`/permission/orcamon`. Install/uninstall classifiers match the raw URL;
 plain third-party dynamic `/permission` URLs remain foreign. The new local route
 shares the existing browser transport guard and permission handler. Remote
 ingress rejects it even with a valid nonce. This marker does not authenticate
@@ -343,7 +343,7 @@ tracker 实例生命周期内按启动时解析，运行时改动需重启生效
 hook 进程启动时自读 UTF-8/Base64 `clawd-hooks/codex-hook.js.windows.run`
 数据 sidecar 注入 env（2026-09-04 起由内联 PowerShell dispatcher 改为直连：
 原 dispatcher 的“解码并执行”命令行被 Windows Defender ML 判为
-Trojan:Win32/Commando.A!ml，见 clawd-on-desk#986）；不落地或二次启动 `.ps1`。
+Trojan:Win32/Commando.A!ml，见 orcamon#986）；不落地或二次启动 `.ps1`。
 旁路 JSON manifest 供安装器恢复与 Doctor 做完整性、目标健康校验。POSIX 使用
 `clawd-hooks/codex-hook.js.sh` 与对应 manifest。
 Windows 原地升级只要 Node 与安装目录不变就保持同一命令；切换正式包、开发目录、
@@ -398,7 +398,7 @@ Grok Build 状态与通知同步（Claude Code 兼容 hook，command，camelCase
   Grok 触发 SessionStart / SessionEnd / UserPromptSubmit / PreToolUse / PostToolUse / PostToolUseFailure / Stop / StopFailure / StopCancelled / Notification / PreCompact / PostCompact / PermissionDenied
     → hooks/grok-hook.js（`hook_event_name` PascalCase 或 `hookEventName` snake_case / `sessionId`；Stop 由 adapter 本地按 reason / backgroundTasks / sessionCrons / stopHookActive 判定 → agents/grok-build.js 映射 → HTTP POST）
     → src/grok-turn-fence.js bounded in-memory turn fence 仲裁后进入状态机（agent_id: grok-build）
-  Hook 注册到 <GROK_HOME 或 ~/.grok>/hooks/clawd-on-desk.json；所有权是 handler `env.CLAWD_GROK_HOOK=v1`，文件名只做告警。
+  Hook 注册到 <GROK_HOME 或 ~/.grok>/hooks/orcamon.json；所有权是 handler `env.CLAWD_GROK_HOOK=v1`，文件名只做告警。
   集成为 state + Notification only：不注册 PermissionRequest HTTP hook，adapter 恒输出 `{}`；subagentType 事件直接丢弃。
   Grok 默认扫描 ~/.claude/settings.json，因此 clawd-hook.js / cursor-hook.js / auto-start.js 只在非空 GROK_HOOK_EVENT 下直接退出，避免假会话。
   未发布的 PR preview 路径 ~/.grok/hooks/clawd.json 只产生 warning，不自动接管或删除。
@@ -550,8 +550,8 @@ opencode 托管 generation 注册（#1026）：
   默认布局（目标 home，不是 Clawd 安装目录）：
     <home>/.clawd/integrations/opencode-family/<agentId>/
       homes/<sha256(canonical-config-dir)>/
-        owner.json                  // literal clawd-on-desk.opencode-family.target
-        mutation.lock/lock.json     // 独立 literal clawd-on-desk.opencode-family.target.lock
+        owner.json                  // literal orcamon.opencode-family.target
+        mutation.lock/lock.json     // 独立 literal orcamon.opencode-family.target.lock
         generations/<bundleHash>/
           manifest.json
           <agentId>-plugin/{index.mjs,package.json}
@@ -610,7 +610,7 @@ MiMo Code 状态同步（in-process plugin，~0ms 延迟）：
 
 Pi 状态同步（global extension，state-only）：
   Pi 触发 session_start / before_agent_start / tool_call / tool_result / agent_end 等事件
-    → ~/.pi/agent/extensions/clawd-on-desk/index.ts（Pi extension runtime）
+    → ~/.pi/agent/extensions/orcamon/index.ts（Pi extension runtime）
     → hooks/pi-extension-core.js 映射为 PascalCase Clawd event 名
     → HTTP POST 127.0.0.1:23333/state
     → 同上状态机（agent_id: pi）
@@ -711,7 +711,7 @@ WSL 状态同步（本机 loopback，但 PID 属于 Linux VM）：
 
 ### Kiro IDE
 
-Kiro IDE（`kiro-desktop`）通过受信任工作区的全局 hooks 上报 SessionStart、UserPromptSubmit、PreToolUse、PostToolUse、Stop。安装器管理 `~/.kiro/hooks/clawd-on-desk.json`，仅精确两 token 的 Node + `kiro-desktop-hook.js` basename 证明条目所有权。Windows 使用 `windowsWrapper:"none"` 供宿主 shell 执行，hook stdout 始终零字节。与 Kiro CLI 和 KiroCrew 各自独立。
+Kiro IDE（`kiro-desktop`）通过受信任工作区的全局 hooks 上报 SessionStart、UserPromptSubmit、PreToolUse、PostToolUse、Stop。安装器管理 `~/.kiro/hooks/orcamon.json`，仅精确两 token 的 Node + `kiro-desktop-hook.js` basename 证明条目所有权。Windows 使用 `windowsWrapper:"none"` 供宿主 shell 执行，hook stdout 始终零字节。与 Kiro CLI 和 KiroCrew 各自独立。
 
 `agents/kiro-desktop-log-monitor.js` 每 5 秒发现最近 24 小时内变动的会话文件，最多跟踪 64 个，每秒增量读完整 JSONL 行。每文件每轮读取上限 1 MiB、单行上限 256 KiB，身份变化、缩短或已消费换行边界被改写时重设基线。首次发现只记历史基线，退役偏移用最多 500 条的 LRU 保留。只提取确认关联字段和清洗过的 200 字问题，并读取 `session.json.workspacePaths[0]` 作为聚焦后备。
 
@@ -887,7 +887,7 @@ CodeBuddy direct HTTP `PermissionRequest` 不经过 Clawd command hook，因此�
 
 Settings Agent 页的 Install 会执行对应 sync 并把 `integrationInstalled=true, enabled=true` 一起提交；Uninstall 会调用 marker-scoped 卸载器，并把 `integrationInstalled=false, enabled=false` 一起提交。单独重新启用一个未安装 agent 只打开事件入口，不会写本机配置；手动安装命令主要用于调试、重装或远程机部署。
 
-CodeBuddy 的 PermissionRequest HTTP 所有权只认严格的本机 managed URL，或版本化 marker `clawd-on-desk.permission.v1`。旧 `name:"clawd"` 只有在 URL 同时属于 managed local endpoint 时才会迁移；同名第三方/custom URL 注册和卸载均不触碰。进程内 startup、Settings install/clear/repair 显式传 `{mode:"local"}` 或 `{mode:"custom",url}`；裸 CLI 与 WSL deploy 用 `{mode:"preserve"}`，防止把 marker-owned custom URL 意外改回 localhost。
+CodeBuddy 的 PermissionRequest HTTP 所有权只认严格的本机 managed URL，或版本化 marker `orcamon.permission.v1`。旧 `name:"clawd"` 只有在 URL 同时属于 managed local endpoint 时才会迁移；同名第三方/custom URL 注册和卸载均不触碰。进程内 startup、Settings install/clear/repair 显式传 `{mode:"local"}` 或 `{mode:"custom",url}`；裸 CLI 与 WSL deploy 用 `{mode:"preserve"}`，防止把 marker-owned custom URL 意外改回 localhost。
 
 ### Claude 多配置目录（#1250）
 
@@ -975,7 +975,7 @@ opencode、MiMo Code、OpenClaw、Hermes 和 DeepSeek Harness 是 plugin 形式�
 - 打包后需要把 `app.asar/` 重写为 `app.asar.unpacked/`
 - Hermes plugin 使用同步 POST，避免短命 `hermes -z` 进程退出前丢事件；Clawd 未启动时有短 cooldown，避免反复扫端口
 - Hermes 的 `agent_pid` 当前是 plugin worker 进程 PID；`source_pid` 来自异步进程树解析，给终端聚焦使用
-- Hermes config.yaml 是用户 YAML，不做 line-oriented 编辑；安装只复制托管 plugin 文件并调用 `hermes plugins enable clawd-on-desk`
+- Hermes config.yaml 是用户 YAML，不做 line-oriented 编辑；安装只复制托管 plugin 文件并调用 `hermes plugins enable orcamon`
 - DeepSeek Harness 首发在 web profile 与桌面版（macOS / Windows；Linux 只支持 web）两个承载方上集成，并按小版本族（major.minor）放行：维护一张唯一写出具体版本/npm artifact/integrity 的已验证 artifact 清单（`0.2.0-rc.2` 优先，已做静态接口核对，并在 2026-10-04 用 Clawd 安装器装出的 generation 上完成 macOS 源码运行版真机验证：启动同步换代、会话状态、HUD 标题/上下文、Allow/Deny 与消息上的失败标记，其 `tool/result` 把失败标记放在 `message.isError` 而非内容项，bridge 新旧两种都认；`0.1.5-rc.3`、`0.1.5-rc.1`、`0.1.1-rc.2` 与 `0.1.0-rc.6` 保留，rc.3 已于 2026-09-27 在 macOS 源码运行版 Clawd + 真实 `dsh web` 与真实模型上验证启动同步安装、会话状态、HUD 标题/上下文与 Allow/Deny），以及一张族表（`0.2` 下限 `0.2.0-rc.2`、`0.1` 下限 `0.1.0-rc.6`）。host 版本经严格解析（拒绝前导零、空预发布标识与 build 元数据）通过、major.minor 命中族且不低于下限即放行；同族 host 共用一个 generation，新增小版本必须重新验证并加族。旧精确 `=<version>` marker 按原 range 核对哈希，新 generation 写族 range；Install/Repair 按 host 所在的族选择目标，Uninstall 与手动 npx 命令在 marker 版本已列入清单时钉它自己的 artifact，否则钉同族最高的已验证 artifact。未命中任何族或低于下限的版本一律禁止 mutation。安装器按 canonical `DSH_HOME` 哈希命名空间把 bridge 复制成 immutable hash generation，再用官方 `dsh plugin --profile web|desktop add/remove` mutation（桌面版走 app 自带启动器，永不用 npx 或 manual reference）；dependency、bundle row、installation-first/profile-second resolution 与 Clawd marker 必须同时验证，foreign 同名 package 永不覆盖或删除；不同 DSH_HOME 不共享可删除 generation、mutation lock 或 inspection latch。一次排队操作先 web 后 desktop、一边失败不影响另一边；安装只要一边核实健康即成功（另一边变 warning + 常驻提示），卸载要所有 Clawd 注册都确认没了才成功；启动同步会把插件加进已初始化的桌面版 profile，被 DSH 关掉的插件只报 `plugin-disabled-in-dsh`、显式修复走 per-profile 的两步 remove+add（`repair-operation-<profile>.json`，中断后续做）；`generations/` 两边共享，任一边有未处理状态（检查记录、清理残留、坏修复记录或 manual reference、读不了的 profile、符号链接 profile 目录）时清理暂停但不挡安装，卸载残留进 warnings；检查记录按 profile（web `inspection-required.json`、桌面版 `inspection-required-desktop.json`）
 - DSH mutation lock 只在 owner/schema/token/PID/timestamp/owner-recorded operation timeout 全合法、年龄超过该 owner timeout 的两倍、且 PID probe 明确返回 `ESRCH` 时通过 sibling atomic rename 接管；live PID、`EPERM`、unknown、corrupt/foreign owner 均 fail closed，错误必须暴露精确 lock path。owner write/release 只允许隔离并删除 exact owner file 与空 lock dir，禁止 recursive canonical cleanup。无全局 CLI 的手动 npx generation 通过同 namespace 的 owned reference 持久保活，直到验证或显式卸载；命令显式 pin shell-quoted canonical `DSH_HOME`，malformed/foreign/concurrent anchor 一律保留 generation 并要求人工检查
 - DSH state listener 是 fire-and-forget FIFO；approval listener 是唯一例外，必须阻塞等待决定或 `next()`。`session/created` observer 顶层 non-throwing，避免同步异常 veto DSH session 创建
@@ -984,7 +984,7 @@ opencode、MiMo Code、OpenClaw、Hermes 和 DeepSeek Harness 是 plugin 形式�
 
 ## Pi Notes
 
-- Pi 使用 global extension 目录 `~/.pi/agent/extensions/clawd-on-desk`；安装器复制 `pi-extension.ts` 和自包含的 `pi-extension-core.js`
+- Pi 使用 global extension 目录 `~/.pi/agent/extensions/orcamon`；安装器复制 `pi-extension.ts` 和自包含的 `pi-extension-core.js`
 - Extension 运行目录不在 Clawd repo 内，不能依赖 `hooks/shared-process.js`；需要的进程树和 HTTP 逻辑保持在 extension 文件内
 - 只在 `ctx.hasUI === true` 或交互式 TTY 模式上报状态，避免 print/RPC 模式污染桌宠状态
 - Pi 是 state-only：`tool_call` 只上报 `PreToolUse` 状态，不等待 Clawd `/permission`，不弹权限气泡，也不调用 `ctx.ui.confirm()`
@@ -1002,7 +1002,7 @@ opencode、MiMo Code、OpenClaw、Hermes 和 DeepSeek Harness 是 plugin 形式�
 - `session_switch` / `session_branch` 会上报，并对被离开的 session 补发合成 `SessionEnd`；否则 HUD 会留下一条再也不会更新的事件行
 - 始终发送 `session_title`：多个交互式 OMP session 会共用同一工作目录，仅靠文件夹名回退会让每一行与每个跳转目标显示成同一个名字
 - `session_shutdown` 会 drain 所有 session 的投递链尾部（`drainDeliveries`），而不只是自己那条链：切换时被离开 session 的合成 `SessionEnd` 在旧链上，若只 await 自己的链，进程可能在其投递完成前退出
-- 社区 bridge `clawd-on-desk-omp.ts` 与内置 extension 互斥：安装器发现它就 fail closed；若 Clawd 先装而 bridge 后到，只删除经 marker 验证属于 Clawd 的那份拷贝，外来目录保持不动
+- 社区 bridge `orcamon-omp.ts` 与内置 extension 互斥：安装器发现它就 fail closed；若 Clawd 先装而 bridge 后到，只删除经 marker 验证属于 Clawd 的那份拷贝，外来目录保持不动
 - OMP 是 state-only：`tool_call` 只上报 `PreToolUse`，不等待 `/permission`、不弹权限气泡、不改变 OMP 自身执行行为
 - POSIX 上裸 `omp` 进程名有歧义，启动期 keep-awake 回退靠 cmdline 中的 `@oh-my-pi/pi-coding-agent` 识别（仅弱 keep-awake，不创建 session、不发布 task 级状态）
 

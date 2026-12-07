@@ -80,7 +80,7 @@ ZCode 使用 `~/.zcode/cli/config.json` 下的 config-file hooks：
 
 ## Grok Build Hook 事件
 
-Grok Build 使用 `<GROK_HOME 或 ~/.grok>/hooks/clawd-on-desk.json` 下的 config-file hooks：
+Grok Build 使用 `<GROK_HOME 或 ~/.grok>/hooks/orcamon.json` 下的 config-file hooks：
 
 | Grok Hook Event | 状态 | 说明 |
 |---|---|---|
@@ -104,7 +104,7 @@ Grok 从不注册 `/permission`；adapter 始终输出 `{}`。Phase 1 不覆盖�
 
 ## Pi Extension 事件
 
-Pi 使用全局 extension（`~/.pi/agent/extensions/clawd-on-desk`），会把交互式会话生命周期事件映射到 Clawd 的共享状态：
+Pi 使用全局 extension（`~/.pi/agent/extensions/orcamon`），会把交互式会话生命周期事件映射到 Clawd 的共享状态：
 
 | Pi Extension Event | Clawd Event | 状态 |
 |---|---|---|
@@ -122,7 +122,7 @@ Pi 当前在 Clawd 中是 state-only 集成：Clawd 不接管权限、不新增�
 
 ## OMP Extension 事件
 
-OMP（oh-my-pi）使用按 agent 目录解析的 extension——默认环境下是 `~/.omp/agent/extensions/clawd-on-desk`——并把交互式会话生命周期事件映射到 Clawd 的共享状态：
+OMP（oh-my-pi）使用按 agent 目录解析的 extension——默认环境下是 `~/.omp/agent/extensions/orcamon`——并把交互式会话生命周期事件映射到 Clawd 的共享状态：
 
 | OMP Extension Event | Clawd Event | 状态 |
 |---|---|---|

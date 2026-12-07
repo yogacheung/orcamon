@@ -3,14 +3,14 @@ const http = require("http");
 const os = require("os");
 const path = require("path");
 
-const CLAWD_SERVER_ID = "clawd-on-desk";
+const CLAWD_SERVER_ID = "orcamon";
 const CLAWD_SERVER_HEADER = "x-clawd-server";
 const DEFAULT_SERVER_PORT = 23333;
 const SERVER_PORT_COUNT = 5;
 const SERVER_PORTS = Array.from({ length: SERVER_PORT_COUNT }, (_, i) => DEFAULT_SERVER_PORT + i);
 const STATE_PATH = "/state";
 const PERMISSION_PATH = "/permission";
-const LOCAL_PERMISSION_PATH = "/permission/clawd-on-desk";
+const LOCAL_PERMISSION_PATH = "/permission/orcamon";
 const DEFAULT_HOOK_HTTP_TIMEOUT_MS = 100;
 const REMOTE_HOOK_HTTP_TIMEOUT_MS = 5000;
 const REMOTE_IDENTITY_FILENAME = "clawd-remote.json";
@@ -613,7 +613,7 @@ function isManagedPermissionUrl(value) {
   if (typeof value !== "string") return false;
   // Match before URL normalization: dot segments, encoded paths and backslashes
   // must not turn a foreign URL into our exact ownership marker.
-  const local = /^http:\/\/127\.0\.0\.1:([1-9][0-9]{0,4})\/permission\/clawd-on-desk$/.exec(value);
+  const local = /^http:\/\/127\.0\.0\.1:([1-9][0-9]{0,4})\/permission\/orcamon$/.exec(value);
   if (local && local[0] === value) return normalizePort(local[1]) !== null;
   try {
     const parsed = new URL(value);
@@ -1155,7 +1155,7 @@ function isClawdOrElectronPath(value) {
   // a legitimate Node living under a parent folder whose name happens to
   // contain "Clawd" or "Electron".
   const base = path.win32.basename(norm);
-  return base.includes("clawd on desk") || base === "electron.exe";
+  return base.includes("orcamon") || base === "electron.exe";
 }
 
 function validateWindowsNodeCandidate(value) {
@@ -1213,7 +1213,7 @@ function resolveWindowsNodeBinSync(options = {}) {
   };
 
   // 1. process.execPath / options.execPath when it's actually node[.exe].
-  //    In packaged Clawd builds this is `Clawd on Desk.exe`, so it falls
+  //    In packaged Clawd builds this is `Orcamon.exe`, so it falls
   //    through; mostly useful for unit tests and non-Electron Node runs.
   const execHit = checkAccess(validateWindowsNodeCandidate(options.execPath || process.execPath));
   if (execHit) return execHit;

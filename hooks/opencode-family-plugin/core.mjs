@@ -1,4 +1,4 @@
-// Clawd on Desk — opencode-family plugin core
+// Orcamon — opencode-family plugin core
 //
 // Shared runtime for opencode-derived hosts (opencode, mimocode, …). Runs
 // inside the host process (Bun CLI/TUI or Node-based Desktop sidecar) and forwards session/tool events to
@@ -74,7 +74,7 @@ const RUNTIME_CONFIG_PATH = join(CLAWD_DIR, "runtime.json");
 const SERVER_PORTS = [23333, 23334, 23335, 23336, 23337];
 const STATE_PATH = "/state";
 const CLAWD_SERVER_HEADER = "x-clawd-server";
-const CLAWD_SERVER_ID = "clawd-on-desk";
+const CLAWD_SERVER_ID = "orcamon";
 const CLAWD_METADATA_ACCEPTED_HEADER = "x-clawd-metadata-accepted";
 // Provider limit lookups are in-process HTTP roundtrips to the host's own
 // server; cache positive model limits so the per-message.updated resolution
@@ -383,7 +383,7 @@ export function extractContextUsageUsed(tokens) {
 // tree is walked, the reverse bridge is started or any event handler is
 // registered. This runs inside the host-invoked initializer, so the entry
 // module still default-exports exactly one callable function (#413).
-const MANAGED_TARGET_OWNER_LITERAL = "clawd-on-desk.opencode-family.target";
+const MANAGED_TARGET_OWNER_LITERAL = "orcamon.opencode-family.target";
 const MANAGED_CORE_LAYOUT_RE = /\/generations\/([0-9a-f]{64})\/opencode-family-plugin\/core\.mjs$/i;
 const MANAGED_KNOWN_PATH_LIMIT = 16;
 
@@ -3214,7 +3214,7 @@ const V2_REGISTRATION_DISPOSE_TIMEOUT_MS = 2000;
  * @param {string} config.hookSource          e.g. "opencode-plugin-v2"
  * @param {string} config.logFileName         e.g. "opencode-plugin-v2.log"
  * @param {string} config.sessionIdPrefix     e.g. "opencode:"
- * @param {string} config.pluginId            stable v2 loader id, e.g. "clawd-on-desk-opencode"
+ * @param {string} config.pluginId            stable v2 loader id, e.g. "orcamon-opencode"
  * @param {string} config.markerPluginDirName e.g. "opencode-plugin"
  * @returns {object} `{ id, setup }` — the definition form v2's loader requires
  */

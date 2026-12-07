@@ -1,4 +1,4 @@
-// Clawd on Desk — opencode v2 plugin entry (OpenCode 2.x, `plugins` config key)
+// Orcamon — opencode v2 plugin entry (OpenCode 2.x, `plugins` config key)
 //
 // Thin per-agent entry over the shared family core, same split as the v1
 // hooks/opencode-plugin/index.mjs. The v2 host loader requires a default-
@@ -18,7 +18,7 @@ export default createOpencodeFamilyPluginV2({
   hookSource: "opencode-plugin-v2",
   logFileName: "opencode-plugin-v2.log",
   sessionIdPrefix: "opencode:",
-  pluginId: "clawd-on-desk-opencode",
+  pluginId: "orcamon-opencode",
   // Shared owner record marker (owner.json activeSourceMarker) still points at
   // the v1 entry directory — the inert gate must validate against it.
   markerPluginDirName: "opencode-plugin",

@@ -1,6 +1,6 @@
 # macOS Developer ID 签名与公证
 
-Clawd on Desk 通过 GitHub Releases 直接分发，不走 Mac App Store。正式
+Orcamon 通过 GitHub Releases 直接分发，不走 Mac App Store。正式
 macOS 版本需要用 `Developer ID Application` 证书签名，并由 Apple 公证。
 
 Apple Developer Program 会员生效只是前提，不代表证书或 CI 凭据已经生成。
@@ -97,10 +97,10 @@ APPLE_KEYCHAIN_PROFILE=clawd-notary \
 
 ```bash
 codesign --verify --deep --strict --verbose=2 \
-  "dist/mac-arm64/Clawd on Desk.app"
+  "dist/mac-arm64/Orcamon.app"
 spctl --assess --type execute --verbose=4 \
-  "dist/mac-arm64/Clawd on Desk.app"
-xcrun stapler validate "dist/mac-arm64/Clawd on Desk.app"
+  "dist/mac-arm64/Orcamon.app"
+xcrun stapler validate "dist/mac-arm64/Orcamon.app"
 ```
 
 预期 `spctl` 显示 `accepted`，来源为 `Notarized Developer ID`，`stapler`
@@ -164,8 +164,8 @@ base64 -i "/绝对路径/AuthKey_<KEY_ID>.p8" | pbcopy
 5. 确认无需在“隐私与安全”中手动放行，再执行：
 
 ```bash
-spctl --assess --type execute --verbose=4 "/Applications/Clawd on Desk.app"
-xcrun stapler validate "/Applications/Clawd on Desk.app"
+spctl --assess --type execute --verbose=4 "/Applications/Orcamon.app"
+xcrun stapler validate "/Applications/Orcamon.app"
 ```
 
 6. 旧版 DMG 没有 ZIP 更新载荷，不能自动升级到第一个 updater-capable 版本；

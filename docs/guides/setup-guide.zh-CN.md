@@ -74,15 +74,15 @@ Claude Code 只有一个用户级 statusline 槽位，因此 Clawd 绝不会静�
 
 Clawd 可以在 Node 的 SQLite 模块可用时读取 Cursor 标准桌面配置中的聊天名称（Node 22.13+、23.4+ 或 24+；Node 22.12 需开启实验性 SQLite 模块）。名称不可用时会使用经过敏感信息过滤的 prompt 首行；疑似含密钥的首行不显示。标题读取失败不影响状态追踪。使用自定义 `--user-data-dir` 的 Cursor 同样采用首行回退。
 
-**CodeBuddy** — 使用与 Claude Code 兼容的 hooks，配置写入 `~/.codebuddy/settings.json`。需要本机 CodeBuddy 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 hooks。PermissionRequest 条目使用版本化 marker `clawd-on-desk.permission.v1`；注册和卸载不会碰其他 HTTP hook，包括仅仅叫 `clawd` 的第三方条目。裸跑 `node hooks/codebuddy-install.js` 会保留已有、由该 marker 管理的自定义权限 URL；用 `--permission-url local` 可明确恢复本机 Clawd 地址，用 `--permission-url https://example/permission` 可明确设置自定义 HTTP(S) 地址。
+**CodeBuddy** — 使用与 Claude Code 兼容的 hooks，配置写入 `~/.codebuddy/settings.json`。需要本机 CodeBuddy 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 hooks。PermissionRequest 条目使用版本化 marker `orcamon.permission.v1`；注册和卸载不会碰其他 HTTP hook，包括仅仅叫 `clawd` 的第三方条目。裸跑 `node hooks/codebuddy-install.js` 会保留已有、由该 marker 管理的自定义权限 URL；用 `--permission-url local` 可明确恢复本机 Clawd 地址，用 `--permission-url https://example/permission` 可明确设置自定义 HTTP(S) 地址。
 
-**Grok Build** — 使用与 Claude Code 兼容的 hooks，写入 `~/.grok/hooks/clawd-on-desk.json`（或 `$GROK_HOME/hooks/clawd-on-desk.json`）。需要本机 Grok 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 hooks。也可以手动执行 `node hooks/grok-install.js`。集成为**仅状态 + 通知**：Grok 没有阻塞式 `PermissionRequest`，因此 Clawd 不会注册 `/permission`。允许/拒绝始终留在 Grok 终端里。权限询问仍可通过 Notification 让桌宠响铃。
+**Grok Build** — 使用与 Claude Code 兼容的 hooks，写入 `~/.grok/hooks/orcamon.json`（或 `$GROK_HOME/hooks/orcamon.json`）。需要本机 Grok 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 hooks。也可以手动执行 `node hooks/grok-install.js`。集成为**仅状态 + 通知**：Grok 没有阻塞式 `PermissionRequest`，因此 Clawd 不会注册 `/permission`。允许/拒绝始终留在 Grok 终端里。权限询问仍可通过 Notification 让桌宠响铃。
 
 **WorkBuddy** — 使用与 Claude Code 兼容的 hooks，当前 WorkBuddy AI 的配置写入 `~/.workbuddy-ai/settings.json`，旧版使用 `~/.workbuddy/settings.json`。需要本机 WorkBuddy 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 hooks。也可以手动执行 `node hooks/workbuddy-install.js`。WorkBuddy 是 macOS/Windows 的 Electron 桌面应用，没有独立的 Linux/WSL CLI；状态类动效已在 macOS 上验证可用。集成为**仅状态 + 通知**：桌面版审批始终由 WorkBuddy 原生沙箱与 GUI 确认卡片处理，因此 Clawd 不会注册 `/permission` HTTP hook。权限请求只会以「等待确认」的 Notification 形式（带 `session_id`）传给 Clawd——铃铛/提醒提示可用（已在 Windows 实测），但同意/拒绝的决定始终留在 WorkBuddy 内。
 
 **Kiro CLI** — 需要本机 Kiro 追踪时，先到 **Settings → AI 编程工具** 安装；如果你想在启动 Clawd 前先注册 hooks，也可执行 `npm run install:kiro-hooks`。Kiro 内置的 `kiro_default` 不是一个可编辑的 JSON agent，所以 Clawd 会维护一个自定义 `clawd` agent，并在集成安装后每次启动时先同步最新的 `kiro_default` 配置，再追加 hooks。需要 hooks 时，请用 `kiro-cli --agent clawd` 新开会话，或者在现有会话里执行 `/agent swap clawd`。目前在 macOS 与 Windows 上，状态类动效已验证可用；但涉及终端里 `t / y / n` 的原生权限确认，仍然只能在终端处理。
 
-**Kiro IDE** — 在设置 → AI 编程工具安装，或执行 `npm run install:kiro-desktop-hooks`。全局 hooks 位于 `~/.kiro/hooks/clawd-on-desk.json`，在受信任工作区上报活动。本机会话记录驱动「等确认」标记和确认／提问的只读提醒卡，点「去 Kiro」返回 IDE。关闭该 agent 的提醒开关后，等确认动作和标记仍保留。卸载执行 `npm run uninstall:kiro-desktop-hooks`。它与 Kiro CLI 是独立集成。
+**Kiro IDE** — 在设置 → AI 编程工具安装，或执行 `npm run install:kiro-desktop-hooks`。全局 hooks 位于 `~/.kiro/hooks/orcamon.json`，在受信任工作区上报活动。本机会话记录驱动「等确认」标记和确认／提问的只读提醒卡，点「去 Kiro」返回 IDE。关闭该 agent 的提醒开关后，等确认动作和标记仍保留。卸载执行 `npm run uninstall:kiro-desktop-hooks`。它与 Kiro CLI 是独立集成。
 
 **KiroCrew** — 可在 **Settings → AI 编程工具** 安装可选的 state-only gateway bridge，也可运行 `npm run install:kirocrew-hooks`；卸载命令为 `npm run uninstall:kirocrew-hooks`。Hooks 写入 `~/.kiro/crew/hooks.json`（或 `<KIROCREW_HOME>/hooks.json`），覆盖 AgentSpawn、UserPromptSubmit、PostToolUse 和 Stop 四个事件。安装或卸载前先停止 KiroCrew gateway，完成后再启动以加载新配置。Clawd 不注册 PreToolUse 或权限 hook，审批仍由 KiroCrew 处理；gateway payload 中的 cwd 不会用作项目路径。
 
@@ -104,13 +104,13 @@ Clawd 可以在 Node 的 SQLite 模块可用时读取 Cursor 标准桌面配置�
 
 **MiniMax Code** — 实验性的 state-only 集成，覆盖 `mcode` CLI 和 MiniMax Code 桌面端。Clawd 将本地插件安装到 `<MINIMAX_DATA_DIR 或 MAVIS_DATA_DIR 或 ~/.minimax>/plugins/clawd-state/`；可在 **Settings → AI 编程工具** 安装 / 卸载，也可手动运行 `npm run install:minimax-hooks` / `npm run uninstall:minimax-hooks`。macOS 和 Windows 桌面端通常会自动发现插件；如果 hook 未运行，可执行 `mcode plugin enable clawd-state@local` 或在应用的插件面板启用。Doctor 只能检查插件文件，不能读取应用内的启用状态。插件上报 10 个状态事件（含 `SessionEnd`），不注册 `PermissionRequest`；MiniMax 的 hook 执行上限为 1–10 秒，人工审批仍由 MiniMax 原生处理。已有非空目录需先验证 `.clawd-managed.json` 所有权；空目录可替换，卸载仅移除经验证属于 Clawd 的目录。若中断后留下 `.clawd-minimax-staging-*` / `.clawd-minimax-removing-*`，请手动删除；`plugins/` 与数据目录必须在同一文件系统。会话标题取首次 prompt 的第一行，并在同一会话中保持不变。
 
-**Pi** — 使用全局 extension 目录 `~/.pi/agent/extensions/clawd-on-desk`。需要本机 Pi 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 extension。也可以手动执行 `npm run install:pi-extension`。交互式 Pi 会话会向 Clawd 上报生命周期和工具活动，但 Pi 是 state-only：Clawd 不显示权限气泡、不调用 Pi 终端确认，并保留 Pi 默认 YOLO 执行行为。
+**Pi** — 使用全局 extension 目录 `~/.pi/agent/extensions/orcamon`。需要本机 Pi 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 extension。也可以手动执行 `npm run install:pi-extension`。交互式 Pi 会话会向 Clawd 上报生命周期和工具活动，但 Pi 是 state-only：Clawd 不显示权限气泡、不调用 Pi 终端确认，并保留 Pi 默认 YOLO 执行行为。
 
-**OMP (oh-my-pi)** — 使用按 agent 目录解析的 extension：默认环境为 `~/.omp/agent/extensions/clawd-on-desk`。需要本机 OMP 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 extension。也可以手动执行 `node hooks/omp-install.js`，用 `node hooks/omp-install.js --uninstall` 移除。Clawd 按 OMP 自身的方式解析该目录——`PI_CONFIG_DIR` 改 config root、`PI_CODING_AGENT_DIR` 改无 profile 时的默认值、`OMP_PROFILE` / `PI_PROFILE` 选中 `~/.omp/profiles/<name>/agent`——因此安装会落在**Clawd 自身环境**下 OMP 真正会加载的目录里。若 OMP 跑在与 Clawd 不同的 profile 下，它不会加载这份 extension；请在该 profile 的 shell 里手动执行安装器补装，Doctor 也会列出它未纳管的 profile。交互式 OMP 会话会向 Clawd 上报生命周期和工具活动，但 OMP 是 state-only：Clawd 不显示权限气泡，并保留 OMP 自身的执行行为。如果该 extensions 目录里已存在社区 bridge `clawd-on-desk-omp.ts`，Clawd 会跳过安装自己的 extension（并且只回收经 marker 验证属于自己、先前写入的那份拷贝），避免 OMP 同时加载两者而把每个事件上报两次。
+**OMP (oh-my-pi)** — 使用按 agent 目录解析的 extension：默认环境为 `~/.omp/agent/extensions/orcamon`。需要本机 OMP 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 extension。也可以手动执行 `node hooks/omp-install.js`，用 `node hooks/omp-install.js --uninstall` 移除。Clawd 按 OMP 自身的方式解析该目录——`PI_CONFIG_DIR` 改 config root、`PI_CODING_AGENT_DIR` 改无 profile 时的默认值、`OMP_PROFILE` / `PI_PROFILE` 选中 `~/.omp/profiles/<name>/agent`——因此安装会落在**Clawd 自身环境**下 OMP 真正会加载的目录里。若 OMP 跑在与 Clawd 不同的 profile 下，它不会加载这份 extension；请在该 profile 的 shell 里手动执行安装器补装，Doctor 也会列出它未纳管的 profile。交互式 OMP 会话会向 Clawd 上报生命周期和工具活动，但 OMP 是 state-only：Clawd 不显示权限气泡，并保留 OMP 自身的执行行为。如果该 extensions 目录里已存在社区 bridge `orcamon-omp.ts`，Clawd 会跳过安装自己的 extension（并且只回收经 marker 验证属于自己、先前写入的那份拷贝），避免 OMP 同时加载两者而把每个事件上报两次。
 
 **OpenClaw** — 使用 `~/.openclaw/openclaw.json` 里的 plugin 路径。需要本机 OpenClaw 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 plugin。也可以手动执行 `npm run install:openclaw-plugin`，由 OpenClaw CLI 处理首次安装。Phase 1 只做状态动画，面向本地 `openclaw tui --local` 会话；暂不接 OpenClaw 权限气泡，也不支持 OpenClaw 终端聚焦。
 
-**Hermes Agent** — 从 [hermes-agent.org](https://hermes-agent.org/) 或 [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) 安装 Hermes。需要本机 Hermes 追踪时，先到 **Settings → AI 编程工具** 安装 Clawd 集成；安装且 Hermes 存在后，Clawd 会把 plugin 复制到 Hermes 的托管 plugin 目录，并通过 `hermes plugins enable clawd-on-desk` 启用它。也可以手动执行 `npm run install:hermes-plugin` 强制同步，或执行 `npm run uninstall:hermes-plugin` 移除 Clawd 的 Hermes plugin。Hermes 支持状态、会话、终端聚焦和受支持的权限气泡；具体边界见 [known-limitations.zh-CN.md](known-limitations.zh-CN.md)。如果 Hermes 装在远端主机上，请改用 **Settings → 远程 SSH** 部署；Phase 1 范围和 gateway 重启规则见 [guide-remote-ssh.zh-CN.md](guide-remote-ssh.zh-CN.md)。
+**Hermes Agent** — 从 [hermes-agent.org](https://hermes-agent.org/) 或 [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) 安装 Hermes。需要本机 Hermes 追踪时，先到 **Settings → AI 编程工具** 安装 Clawd 集成；安装且 Hermes 存在后，Clawd 会把 plugin 复制到 Hermes 的托管 plugin 目录，并通过 `hermes plugins enable orcamon` 启用它。也可以手动执行 `npm run install:hermes-plugin` 强制同步，或执行 `npm run uninstall:hermes-plugin` 移除 Clawd 的 Hermes plugin。Hermes 支持状态、会话、终端聚焦和受支持的权限气泡；具体边界见 [known-limitations.zh-CN.md](known-limitations.zh-CN.md)。如果 Hermes 装在远端主机上，请改用 **Settings → 远程 SSH** 部署；Phase 1 范围和 gateway 重启规则见 [guide-remote-ssh.zh-CN.md](guide-remote-ssh.zh-CN.md)。
 
 **QwenWork（千问办公）** — agent id `qwenwork`；hooks 写入 `~/.QwenWorkCN/settings.json`（这是 QwenWork 真实的用户数据目录，不是它 hooks 文档里写的 `~/.qwenwork`）。需要本机 QwenWork 追踪时，先到 **Settings → AI 编程工具** 安装；安装且启用后，Clawd 才会在启动时继续同步 hooks。也可以手动执行 `npm run install:qwenwork-hooks`，卸载用 `npm run uninstall:qwenwork-hooks`。
 
@@ -186,7 +186,7 @@ fail closed，绝不回退端口扫描。远端 PID 不会当作本机终端身�
 不隔离整个 `HOME`、project 文件、部分 cache、同 UID 读取能力或 macOS Claude
 Keychain 登录。准确边界见专门指南。
 
-> 感谢 [@Magic-Bytes](https://github.com/Magic-Bytes) 提出 SSH 隧道方案（[#9](https://github.com/rullerzhou-afk/clawd-on-desk/issues/9)）。
+> 感谢 [@Magic-Bytes](https://github.com/Magic-Bytes) 提出 SSH 隧道方案（[#9](https://github.com/yogacheung/orcamon/issues/9)）。
 
 ## WSL（Windows Subsystem for Linux）
 
@@ -194,7 +194,7 @@ Keychain 登录。准确边界见专门指南。
 
 Pair 会分别安装集成和探测连通性。安装成功不代表能连接 Windows Clawd；探测失败或结果未知都不能视为已连接。随后启动新的 agent 会话，确认它出现在 Clawd 中。Codex 的独立 home 与共享 home 路径见 [Codex + WSL 说明](codex-wsl-clarification.zh-CN.md)。
 
-**WSL 中的 Hermes Agent：** 所选发行版必须已经安装 Hermes。Pair 会向 WSL 复制私有临时安装 payload，在主 Hermes home 和发现的 profiles 中安装并启用 `clawd-on-desk`，随后移除临时文件。**Unpair** 只禁用/移除该发行版中的 Clawd Hermes 插件，保留无关插件；当本机或其他 WSL 来源仍可能工作时，不会全局禁用 Hermes 事件。自定义 WSL `HERMES_HOME` 从发行版的登录 shell 解析。
+**WSL 中的 Hermes Agent：** 所选发行版必须已经安装 Hermes。Pair 会向 WSL 复制私有临时安装 payload，在主 Hermes home 和发现的 profiles 中安装并启用 `orcamon`，随后移除临时文件。**Unpair** 只禁用/移除该发行版中的 Clawd Hermes 插件，保留无关插件；当本机或其他 WSL 来源仍可能工作时，不会全局禁用 Hermes 事件。自定义 WSL `HERMES_HOME` 从发行版的登录 shell 解析。
 
 ### Pair 不可用时的手动安装
 
@@ -202,8 +202,8 @@ Pair 会分别安装集成和探测连通性。安装成功不代表能连接 Wi
 
 ```bash
 # 在 WSL 中执行；使用不含空格的 Linux 目标路径，并保留此仓库。
-git clone https://github.com/rullerzhou-afk/clawd-on-desk.git ~/clawd-on-desk
-cd ~/clawd-on-desk
+git clone https://github.com/yogacheung/orcamon.git ~/orcamon
+cd ~/orcamon
 node hooks/install.js
 
 # 可选：同时安装 Claude statusline，上报上下文与配额元数据。
@@ -236,7 +236,7 @@ WorkBuddy 没有经过验证的独立 Linux/WSL CLI，请使用其 macOS/Windows
 ```bash
 # 在 WSL 中执行；把引号内的来源路径替换为完整源码仓库的位置。
 mkdir -p ~/.claude/hooks
-cp "/mnt/c/path/to/clawd-on-desk/hooks/"*.js ~/.claude/hooks/
+cp "/mnt/c/path/to/orcamon/hooks/"*.js ~/.claude/hooks/
 node ~/.claude/hooks/install.js
 
 # 可选的 Claude statusline：
@@ -261,13 +261,13 @@ Windows Clawd 在回环地址上监听，通常在 `127.0.0.1:23333-23337` 范�
 
 ## Windows 说明
 
-- **安装包**：GitHub Releases 提供独立的 Windows x64 和 Windows ARM64 NSIS 安装包。Intel / AMD Windows 设备下载 `Clawd-on-Desk-Setup-<version>-x64.exe`，Windows on ARM 设备下载 `Clawd-on-Desk-Setup-<version>-arm64.exe`。
+- **安装包**：GitHub Releases 提供独立的 Windows x64 和 Windows ARM64 NSIS 安装包。Intel / AMD Windows 设备下载 `Orcamon-Setup-<version>-x64.exe`，Windows on ARM 设备下载 `Orcamon-Setup-<version>-arm64.exe`。
 - **自动更新**：Windows 安装包使用 `electron-updater`，更新时会保持当前匹配的架构。
 
 ## macOS 说明
 
 - **源码运行**（`npm start`）：Intel 和 Apple Silicon 均可直接使用。
-- **Homebrew**：`brew install --cask clawd-on-desk` 会从对应当前架构的官方 DMG 中安装已签名并公证的应用。之后可用 `brew upgrade --cask clawd-on-desk` 升级。
+- **Homebrew**：`brew install --cask orcamon` 会从对应当前架构的官方 DMG 中安装已签名并公证的应用。之后可用 `brew upgrade --cask orcamon` 升级。
 - **正式 DMG 安装包**：GitHub 正式 Release 同时提供 x64 与 arm64 DMG，其中的应用已使用 Developer ID 签名、通过 Apple 公证并附有公证票据；DMG 容器本身不单独签名。手动 `workflow_dispatch` 在没有签名凭据时可能只生成 ad-hoc 验证 artifact，不能当作正式安装包分发。
 - **自动更新桥接**：旧版 DMG 没有 ZIP 更新载荷，不能把自己自动升级到首个支持应用内更新的版本。现有用户需要从 GitHub Releases 手动安装一次首个桥接版 DMG；装上桥接版后，后续正式版本可在 Clawd 内下载，选择“立即重启”安装，或选择“稍后”并在退出、重新打开后完成。真实能力仍以同一 Developer ID 的 A→B 真机升级记录为准，不能用单元测试代替。
 - **源码自动更新**：源码运行时，“检查更新”会执行 `git pull` + `npm install`（依赖有变化时）并自动重启。
@@ -275,7 +275,7 @@ Windows Clawd 在回环地址上监听，通常在 `127.0.0.1:23333-23337` 范�
 ## Linux 说明
 
 - **源码运行**（`npm start`）：默认启用 Electron sandbox。如果你的 Linux 开发环境仍然遇到 chrome-sandbox 初始化失败，可临时使用 `CLAWD_DISABLE_SANDBOX=1 npm start` 作为兼容方案。
-- **Homebrew**：`brew install --cask clawd-on-desk` 会安装 x86_64 AppImage；目前没有 Linux ARM 的 cask 产物。之后可用 `brew upgrade --cask clawd-on-desk` 升级。
-- **安装包**：AppImage 和 `.deb` 可从 [GitHub Releases](https://github.com/rullerzhou-afk/clawd-on-desk/releases) 下载。deb 安装后应用图标会出现在 GNOME 应用菜单。
+- **Homebrew**：`brew install --cask orcamon` 会安装 x86_64 AppImage；目前没有 Linux ARM 的 cask 产物。之后可用 `brew upgrade --cask orcamon` 升级。
+- **安装包**：AppImage 和 `.deb` 可从 [GitHub Releases](https://github.com/yogacheung/orcamon/releases) 下载。deb 安装后应用图标会出现在 GNOME 应用菜单。
 - **终端聚焦**：依赖 `wmctrl` 或 `xdotool`（有一个就行）。安装：`sudo apt install wmctrl` 或 `sudo apt install xdotool`。
-- **更新**：AppImage 保留应用内下载、重启或退出安装。`.deb` 更新提示打开 [APT 接入与迁移指南](apt-setup.zh-CN.md)；首次添加软件源，之后退出 Clawd 再用 APT 更新，完成后重新打开。1.3/1.4 等旧用户无需先让旧版应用内更新成功，也可继续手动安装 `.deb`。Homebrew 管理的安装使用 `brew upgrade --cask clawd-on-desk`；源码运行保留应用内 Git 更新。
+- **更新**：AppImage 保留应用内下载、重启或退出安装。`.deb` 更新提示打开 [APT 接入与迁移指南](apt-setup.zh-CN.md)；首次添加软件源，之后退出 Clawd 再用 APT 更新，完成后重新打开。1.3/1.4 等旧用户无需先让旧版应用内更新成功，也可继续手动安装 `.deb`。Homebrew 管理的安装使用 `brew upgrade --cask orcamon`；源码运行保留应用内 Git 更新。

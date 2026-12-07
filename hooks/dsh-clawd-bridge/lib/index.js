@@ -1,4 +1,4 @@
-// Clawd on Desk bridge for DeepSeek Harness.
+// Orcamon bridge for DeepSeek Harness.
 //
 // Public seams only:
 //   - session/created, session/event, session/disposed for state
