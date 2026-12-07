@@ -100,8 +100,8 @@ describe("validate-theme.js CLI (real process, spawnSync)", () => {
     const raw = JSON.parse(fs.readFileSync(path.join(CALICO, "theme.json"), "utf8"));
     raw.workingTiers[0] = {
       minSessions: raw.workingTiers[0].minSessions,
-      file: "orcamon-working-typing.svg",
-      files: ["orcamon-working-building.svg", "orcamon-working-juggling.svg"],
+      file: "orcamon-working-typing.apng",
+      files: ["orcamon-working-building.apng", "orcamon-working-juggling.apng"],
     };
     fs.writeFileSync(path.join(dir, "theme.json"), JSON.stringify(raw), "utf8");
     fs.cpSync(path.join(CALICO, "assets"), path.join(dir, "assets"), { recursive: true });
@@ -451,10 +451,10 @@ describe("issue #1323: dark appearance validation", () => {
 
   it("issue #1323: rejects a dark directory missing a mirrored file", () => {
     const dir = copyCalicoWithDark();
-    fs.rmSync(path.join(dir, "assets-dark", "orcamon-idle-pulse.svg"), { force: true });
+    fs.rmSync(path.join(dir, "assets-dark", "orcamon-idle-pulse.apng"), { force: true });
     const result = runValidateTheme([dir]);
     assert.strictEqual(result.status, 1, result.stderr || result.stdout);
-    assert.match(result.stdout, /dark assets: assets-dark\/ is missing orcamon-idle-pulse\.svg/);
+    assert.match(result.stdout, /dark assets: assets-dark\/ is missing orcamon-idle-pulse\.apng/);
   });
 
   it("issue #1323: rejects a dark SVG that references a missing raster", () => {

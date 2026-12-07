@@ -4,13 +4,13 @@
  * character-builder.js
  *
  * Converts any single character image (PNG/JPG/WebP) — plus optional pose
- * variants in a sibling `poses/` folder — into a complete, schema-validated
- * 31-state animated desktop pet theme (eye-tracking idle, thinking, typing,
- * building, juggling, conducting, happy, notification, error, full sleep cycle,
- * sweeping, carrying, roam, click/drag reactions, and 9-state Mini Mode).
+ * variants in a sibling `<name>-poses/` folder — into a complete,
+ * schema-validated 31-state animated APNG desktop pet theme.
  *
- * Works both inside Electron (using nativeImage cross-platform) and from Node
- * CLI (using macOS sips or direct PNG decoding).
+ * Because APNGs are native raster animations with full 24-bit RGBA alpha,
+ * they render 100% crisply in Settings Theme preview cards, Animation Preview,
+ * and the live desktop pet window without Chromium SVG-in-<img> restrictions
+ * or external-theme SVG sanitizer stripping.
  */
 
 const fs = require("node:fs");
@@ -19,8 +19,8 @@ const path = require("node:path");
 const zlib = require("node:zlib");
 const { execFileSync } = require("node:child_process");
 
-const SPRITE_W = 532;
-const SPRITE_H = 400;
+const FRAME_W = 266;
+const FRAME_H = 200;
 const RESERVED_IDS = new Set([
   "orcamon",
   "clawd",
@@ -52,8 +52,8 @@ function makeChunk(type, data) {
   const typeBuf = Buffer.from(type, "ascii");
   const lenBuf = Buffer.alloc(4);
   lenBuf.writeUInt32BE(data.length, 0);
-  const crcBuf = Buffer.alloc(4);
   const combined = Buffer.concat([typeBuf, data]);
+  const crcBuf = Buffer.alloc(4);
   crcBuf.writeUInt32BE(crc32(combined), 0);
   return Buffer.concat([lenBuf, combined, crcBuf]);
 }
@@ -69,16 +69,13 @@ function paeth(a, b, c) {
 }
 
 function readPngBuffer(buf) {
-  if (!buf.subarray(0, 8).equals(PNG_SIG)) {
-    throw new Error("Input buffer is not a valid PNG");
-  }
+  if (!buf.subarray(0, 8).equals(PNG_SIG)) throw new Error("Input buffer is not a valid PNG");
   let pos = 8;
   let width = 0;
   let height = 0;
   let bitDepth = 8;
   let colorType = 6;
   const idatChunks = [];
-
   while (pos < buf.length) {
     const len = buf.readUInt32BE(pos);
     const type = buf.subarray(pos + 4, pos + 8).toString("ascii");
@@ -91,20 +88,15 @@ function readPngBuffer(buf) {
       colorType = data[9];
     } else if (type === "IDAT") {
       idatChunks.push(data);
-    } else if (type === "IEND") {
-      break;
-    }
+    } else if (type === "IEND") break;
   }
-
   if (bitDepth !== 8 || (colorType !== 2 && colorType !== 6)) {
     throw new Error(`Unsupported PNG format (depth=${bitDepth}, colorType=${colorType})`);
   }
-
   const bpp = colorType === 6 ? 4 : 3;
   const stride = width * bpp;
   const raw = zlib.inflateSync(Buffer.concat(idatChunks));
   const recon = Buffer.alloc(height * stride);
-
   for (let y = 0; y < height; y++) {
     const filter = raw[y * (stride + 1)];
     const srcRow = y * (stride + 1) + 1;
@@ -124,11 +116,9 @@ function readPngBuffer(buf) {
       recon[dstRow + x] = out;
     }
   }
-
   const rgba = new Uint8Array(width * height * 4);
-  if (bpp === 4) {
-    rgba.set(recon);
-  } else {
+  if (bpp === 4) rgba.set(recon);
+  else {
     for (let i = 0, j = 0; i < recon.length; i += 3, j += 4) {
       rgba[j] = recon[i];
       rgba[j + 1] = recon[i + 1];
@@ -139,12 +129,7 @@ function readPngBuffer(buf) {
   return { width, height, data: rgba };
 }
 
-function encodePng(width, height, rgba) {
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(width, 0);
-  ihdr.writeUInt32BE(height, 4);
-  ihdr[8] = 8;
-  ihdr[9] = 6;
+function deflateRgba(width, height, rgba) {
   const stride = width * 4;
   const raw = Buffer.alloc(height * (stride + 1));
   for (let y = 0; y < height; y++) {
@@ -152,29 +137,52 @@ function encodePng(width, height, rgba) {
     Buffer.from(rgba.buffer, rgba.byteOffset + y * stride, stride)
       .copy(raw, y * (stride + 1) + 1);
   }
-  const compressed = zlib.deflateSync(raw, { level: 9 });
-  return Buffer.concat([
-    PNG_SIG,
-    makeChunk("IHDR", ihdr),
-    makeChunk("IDAT", compressed),
-    makeChunk("IEND", Buffer.alloc(0)),
-  ]);
+  return zlib.deflateSync(raw, { level: 6 });
+}
+
+function encodeApng(width, height, frames, { numPlays = 0 } = {}) {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 6;
+  const actl = Buffer.alloc(8);
+  actl.writeUInt32BE(frames.length, 0);
+  actl.writeUInt32BE(numPlays, 4);
+
+  const chunks = [PNG_SIG, makeChunk("IHDR", ihdr), makeChunk("acTL", actl)];
+  let seq = 0;
+  for (let i = 0; i < frames.length; i++) {
+    const { data, delayMs = 130 } = frames[i];
+    const fctl = Buffer.alloc(26);
+    fctl.writeUInt32BE(seq++, 0);
+    fctl.writeUInt32BE(width, 4);
+    fctl.writeUInt32BE(height, 8);
+    fctl.writeUInt16BE(Math.max(10, Math.round(delayMs)), 20);
+    fctl.writeUInt16BE(1000, 22);
+    fctl[24] = 1;
+    fctl[25] = 0;
+    chunks.push(makeChunk("fcTL", fctl));
+    const compressed = deflateRgba(width, height, data);
+    if (i === 0) chunks.push(makeChunk("IDAT", compressed));
+    else {
+      const seqBuf = Buffer.alloc(4);
+      seqBuf.writeUInt32BE(seq++, 0);
+      chunks.push(makeChunk("fdAT", Buffer.concat([seqBuf, compressed])));
+    }
+  }
+  chunks.push(makeChunk("IEND", Buffer.alloc(0)));
+  return Buffer.concat(chunks);
 }
 
 function decodeImageFile(filePath, { nativeImage } = {}) {
   const rawBuf = fs.readFileSync(filePath);
   if (rawBuf.length >= 8 && rawBuf.subarray(0, 8).equals(PNG_SIG)) {
-    try {
-      return readPngBuffer(rawBuf);
-    } catch {
-      // Fall through to nativeImage/sips for indexed/grayscale PNGs
-    }
+    try { return readPngBuffer(rawBuf); } catch {}
   }
   if (nativeImage && typeof nativeImage.createFromPath === "function") {
     const img = nativeImage.createFromPath(filePath);
-    if (!img.isEmpty()) {
-      return readPngBuffer(img.toPNG());
-    }
+    if (!img.isEmpty()) return readPngBuffer(img.toPNG());
   }
   if (process.platform === "darwin") {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "orcamon-char-"));
@@ -186,22 +194,13 @@ function decodeImageFile(filePath, { nativeImage } = {}) {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   }
-  throw new Error(`Could not decode image "${path.basename(filePath)}". Please supply a standard 8-bit RGB/RGBA PNG.`);
+  throw new Error(`Could not decode image "${path.basename(filePath)}". Please supply a standard PNG/JPG.`);
 }
 
 function hasExistingTransparency(img) {
   const { width, height, data } = img;
-  let transparentCorners = 0;
-  const corners = [
-    0,
-    width - 1,
-    (height - 1) * width,
-    height * width - 1,
-  ];
-  for (const idx of corners) {
-    if (data[idx * 4 + 3] < 20) transparentCorners++;
-  }
-  return transparentCorners >= 3;
+  const corners = [0, width - 1, (height - 1) * width, height * width - 1];
+  return corners.filter((idx) => data[idx * 4 + 3] < 20).length >= 3;
 }
 
 function removeWhiteBackground(img) {
@@ -212,8 +211,7 @@ function removeWhiteBackground(img) {
   const queue = new Int32Array(n);
   let head = 0;
   let tail = 0;
-
-  const isBgCandidate = (idx) => {
+  const isBg = (idx) => {
     const p = idx * 4;
     const r = data[p];
     const g = data[p + 1];
@@ -221,17 +219,14 @@ function removeWhiteBackground(img) {
     const sat = Math.max(r, g, b) - Math.min(r, g, b);
     return (r > 236 && g > 238 && b > 238 && sat < 24) || (r > 246 && g > 246 && b > 246);
   };
-
   const enqueue = (x, y) => {
     const idx = y * width + x;
-    if (bg[idx] || !isBgCandidate(idx)) return;
+    if (bg[idx] || !isBg(idx)) return;
     bg[idx] = 1;
     queue[tail++] = idx;
   };
-
   for (let x = 0; x < width; x++) { enqueue(x, 0); enqueue(x, height - 1); }
   for (let y = 0; y < height; y++) { enqueue(0, y); enqueue(width - 1, y); }
-
   while (head < tail) {
     const idx = queue[head++];
     const x = idx % width;
@@ -241,41 +236,12 @@ function removeWhiteBackground(img) {
     if (y > 0) enqueue(x, y - 1);
     if (y < height - 1) enqueue(x, y + 1);
   }
-
-  for (let i = 0; i < n; i++) {
-    if (bg[i]) data[i * 4 + 3] = 0;
-  }
-
-  for (let pass = 0; pass < 2; pass++) {
-    const alphaCopy = new Uint8Array(n);
-    for (let i = 0; i < n; i++) alphaCopy[i] = data[i * 4 + 3];
-    for (let y = 1; y < height - 1; y++) {
-      for (let x = 1; x < width - 1; x++) {
-        const idx = y * width + x;
-        if (alphaCopy[idx] === 0) continue;
-        if (
-          alphaCopy[idx - 1] !== 0
-          && alphaCopy[idx + 1] !== 0
-          && alphaCopy[idx - width] !== 0
-          && alphaCopy[idx + width] !== 0
-        ) continue;
-        const p = idx * 4;
-        const r = data[p];
-        const g = data[p + 1];
-        const b = data[p + 2];
-        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        if (lum > 210 && (b - r) < 22) {
-          const factor = Math.max(0, Math.min(1, (245 - lum) / 45));
-          data[p + 3] = Math.round(data[p + 3] * factor);
-        }
-      }
-    }
-  }
+  for (let i = 0; i < n; i++) if (bg[i]) data[i * 4 + 3] = 0;
   return img;
 }
 
-function getOpaqueBounds(img) {
-  const { width, height, data } = img;
+function fitOntoCanvas(src, canvasW, canvasH, { padX = 16, padTop = 16, padBottom = 18 } = {}) {
+  const { width, height, data } = src;
   let minX = width;
   let minY = height;
   let maxX = -1;
@@ -290,85 +256,65 @@ function getOpaqueBounds(img) {
       }
     }
   }
-  if (maxX < minX) return { x: 0, y: 0, w: width, h: height };
-  return { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
-}
+  const bx = maxX < minX ? 0 : minX;
+  const by = maxX < minX ? 0 : minY;
+  const bw = maxX < minX ? width : maxX - minX + 1;
+  const bh = maxX < minX ? height : maxY - minY + 1;
 
-function resizeBilinear(src, dstW, dstH) {
-  const dst = new Uint8Array(dstW * dstH * 4);
-  const scaleX = src.width / dstW;
-  const scaleY = src.height / dstH;
-  for (let y = 0; y < dstH; y++) {
-    const sy = (y + 0.5) * scaleY - 0.5;
-    const y0 = Math.max(0, Math.min(src.height - 1, Math.floor(sy)));
-    const y1 = Math.max(0, Math.min(src.height - 1, y0 + 1));
-    const fy = Math.max(0, Math.min(1, sy - y0));
-    for (let x = 0; x < dstW; x++) {
-      const sx = (x + 0.5) * scaleX - 0.5;
-      const x0 = Math.max(0, Math.min(src.width - 1, Math.floor(sx)));
-      const x1 = Math.max(0, Math.min(src.width - 1, x0 + 1));
-      const fx = Math.max(0, Math.min(1, sx - x0));
-      const i00 = (y0 * src.width + x0) * 4;
-      const i10 = (y0 * src.width + x1) * 4;
-      const i01 = (y1 * src.width + x0) * 4;
-      const i11 = (y1 * src.width + x1) * 4;
-      const w00 = (1 - fx) * (1 - fy);
-      const w10 = fx * (1 - fy);
-      const w01 = (1 - fx) * fy;
-      const w11 = fx * fy;
-      const a00 = src.data[i00 + 3];
-      const a10 = src.data[i10 + 3];
-      const a01 = src.data[i01 + 3];
-      const a11 = src.data[i11 + 3];
-      const aOut = a00 * w00 + a10 * w10 + a01 * w01 + a11 * w11;
-      const outIdx = (y * dstW + x) * 4;
-      if (aOut < 0.5) continue;
-      for (let c = 0; c < 3; c++) {
-        const premul =
-          src.data[i00 + c] * a00 * w00
-          + src.data[i10 + c] * a10 * w10
-          + src.data[i01 + c] * a01 * w01
-          + src.data[i11 + c] * a11 * w11;
-        dst[outIdx + c] = Math.max(0, Math.min(255, Math.round(premul / aOut)));
-      }
-      dst[outIdx + 3] = Math.max(0, Math.min(255, Math.round(aOut)));
-    }
-  }
-  return { width: dstW, height: dstH, data: dst };
-}
-
-function fitOntoCanvas(src, canvasW, canvasH, { padX = 30, padTop = 28, padBottom = 28 } = {}) {
-  const box = getOpaqueBounds(src);
-  const cropped = new Uint8Array(box.w * box.h * 4);
-  for (let y = 0; y < box.h; y++) {
-    const srcStart = ((box.y + y) * src.width + box.x) * 4;
-    cropped.set(src.data.subarray(srcStart, srcStart + box.w * 4), y * box.w * 4);
-  }
   const availW = canvasW - padX * 2;
   const availH = canvasH - padTop - padBottom;
-  const scale = Math.min(availW / box.w, availH / box.h);
-  const targetW = Math.max(1, Math.round(box.w * scale));
-  const targetH = Math.max(1, Math.round(box.h * scale));
-  const resized = resizeBilinear({ width: box.w, height: box.h, data: cropped }, targetW, targetH);
+  const scale = Math.min(availW / bw, availH / bh);
+  const dstW = Math.max(1, Math.round(bw * scale));
+  const dstH = Math.max(1, Math.round(bh * scale));
+  const ox = Math.round((canvasW - dstW) / 2);
+  const oy = Math.round(padTop + (availH - dstH) / 2);
 
   const canvas = new Uint8Array(canvasW * canvasH * 4);
-  const offsetX = Math.round((canvasW - targetW) / 2);
-  const offsetY = Math.round(padTop + (availH - targetH) / 2);
-  for (let y = 0; y < targetH; y++) {
-    const dy = offsetY + y;
+  for (let y = 0; y < dstH; y++) {
+    const sy = by + Math.min(bh - 1, Math.floor((y + 0.5) * (bh / dstH)));
+    const dy = oy + y;
     if (dy < 0 || dy >= canvasH) continue;
-    for (let x = 0; x < targetW; x++) {
-      const dx = offsetX + x;
+    for (let x = 0; x < dstW; x++) {
+      const sx = bx + Math.min(bw - 1, Math.floor((x + 0.5) * (bw / dstW)));
+      const dx = ox + x;
       if (dx < 0 || dx >= canvasW) continue;
-      const si = (y * targetW + x) * 4;
+      const si = (sy * width + sx) * 4;
       const di = (dy * canvasW + dx) * 4;
-      canvas[di] = resized.data[si];
-      canvas[di + 1] = resized.data[si + 1];
-      canvas[di + 2] = resized.data[si + 2];
-      canvas[di + 3] = resized.data[si + 3];
+      canvas[di] = data[si];
+      canvas[di + 1] = data[si + 1];
+      canvas[di + 2] = data[si + 2];
+      canvas[di + 3] = data[si + 3];
     }
   }
   return { width: canvasW, height: canvasH, data: canvas };
+}
+
+function buildMotionApng(sprite, { frameCount = 6, delayMs = 140, numPlays = 0, motion }) {
+  const { width, height, data } = sprite;
+  const frames = [];
+  for (let i = 0; i < frameCount; i++) {
+    const phase = (i / frameCount) * Math.PI * 2;
+    const { dx = 0, dy = 0 } = motion ? motion(phase, i, frameCount) : {};
+    const out = new Uint8Array(width * height * 4);
+    const ix = Math.round(dx);
+    const iy = Math.round(dy);
+    for (let y = 0; y < height; y++) {
+      const sy = y - iy;
+      if (sy < 0 || sy >= height) continue;
+      for (let x = 0; x < width; x++) {
+        const sx = x - ix;
+        if (sx < 0 || sx >= width) continue;
+        const si = (sy * width + sx) * 4;
+        const di = (y * width + x) * 4;
+        out[di] = data[si];
+        out[di + 1] = data[si + 1];
+        out[di + 2] = data[si + 2];
+        out[di + 3] = data[si + 3];
+      }
+    }
+    frames.push({ data: out, delayMs });
+  }
+  return encodeApng(width, height, frames, { numPlays });
 }
 
 function sanitizeCharacterId(raw) {
@@ -419,46 +365,6 @@ function getCharacterPromptTemplate({ name = "MyCharacter", style = "cyberpunk b
   ].join("\n");
 }
 
-function wrapSvg({ spriteFile, css = "", underLayer = "", bodyClass = "pet-float", overLayer = "", includeEyeTrackIds = false, imgY = 0 }) {
-  const shadow = includeEyeTrackIds
-    ? `<g id="shadow-js"><ellipse cx="133" cy="182" rx="64" ry="8.5" fill="#00e5ff" opacity="0.18"/></g>`
-    : `<ellipse class="pet-shadow" cx="133" cy="182" rx="62" ry="8" fill="#00e5ff" opacity="0.16"/>`;
-  const eyes = includeEyeTrackIds
-    ? `<g id="eyes-js"><circle cx="190" cy="94" r="3" fill="#00f0ff" opacity="0.75"/></g>`
-    : "";
-  const bodyOpen = includeEyeTrackIds ? `<g id="body-js"><g class="${bodyClass}">` : `<g class="${bodyClass}">`;
-  const bodyClose = includeEyeTrackIds ? `</g></g>` : `</g>`;
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 200" width="266" height="200">
-  <defs>
-    <radialGradient id="petGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#009dff" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="warnGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ff5733" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#ff5733" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <style>
-    .pet-float { transform-origin: 133px 104px; animation: petFloat 3.2s ease-in-out infinite; }
-    .pet-shadow { transform-origin: 133px 182px; animation: petShadow 3.2s ease-in-out infinite; }
-    @keyframes petFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-    @keyframes petShadow { 0%, 100% { transform: scaleX(1); opacity: 0.18; } 50% { transform: scaleX(0.9); opacity: 0.11; } }
-    ${css}
-  </style>
-  ${shadow}
-  ${underLayer}
-  ${bodyOpen}
-    <image href="${spriteFile}" x="0" y="${imgY}" width="266" height="200" preserveAspectRatio="xMidYMid meet"/>
-    ${eyes}
-  ${bodyClose}
-  ${overLayer}
-</svg>
-`;
-}
-
 function buildCharacterTheme({
   imagePath,
   name,
@@ -471,136 +377,72 @@ function buildCharacterTheme({
   if (!imagePath || !fs.existsSync(imagePath)) {
     throw new Error(`Character image not found: ${imagePath}`);
   }
-  if (!targetThemesDir) {
-    throw new Error("targetThemesDir is required");
-  }
+  if (!targetThemesDir) throw new Error("targetThemesDir is required");
 
   const baseName = path.basename(imagePath, path.extname(imagePath));
   const themeId = sanitizeCharacterId(id || name || baseName);
   const displayName = toDisplayName(name || baseName);
   const themeDir = path.join(targetThemesDir, themeId);
   const assetsDir = path.join(themeDir, "assets");
+  fs.rmSync(assetsDir, { recursive: true, force: true });
   fs.mkdirSync(assetsDir, { recursive: true });
 
-  // Decode and normalize base sprite
-  const baseImg = removeWhiteBackground(decodeImageFile(imagePath, { nativeImage }));
-  const baseFitted = fitOntoCanvas(baseImg, SPRITE_W, SPRITE_H);
-  fs.writeFileSync(path.join(assetsDir, "sprite-base.png"), encodePng(SPRITE_W, SPRITE_H, baseFitted.data));
-
-  // Optional pose variants (if posesDir exists or sibling `<name>-poses/` exists)
+  const sBase = fitOntoCanvas(removeWhiteBackground(decodeImageFile(imagePath, { nativeImage })), FRAME_W, FRAME_H);
   const resolvedPosesDir = posesDir
     || (fs.existsSync(path.join(path.dirname(imagePath), `${baseName}-poses`))
       ? path.join(path.dirname(imagePath), `${baseName}-poses`)
       : null);
 
-  const poseMap = {};
-  const optionalPoses = ["building", "juggling", "sleeping", "yawning", "sweeping", "carrying", "drag", "mini-sleep"];
+  const poseSprites = {};
   let spriteCount = 1;
-
   if (resolvedPosesDir && fs.existsSync(resolvedPosesDir)) {
-    for (const pose of optionalPoses) {
-      const candidates = [
-        `${pose}.png`, `${pose}.jpg`, `${pose}.jpeg`, `${pose}.webp`,
-        `${baseName}-${pose}.png`, `${baseName}-${pose}.jpg`,
-      ];
+    for (const pose of ["building", "juggling", "sleeping", "yawning", "sweeping", "carrying", "drag", "mini-sleep"]) {
+      const candidates = [`${pose}.png`, `${pose}.jpg`, `${pose}.jpeg`, `${pose}.webp`, `${baseName}-${pose}.png`, `${baseName}-${pose}.jpg`];
       const found = candidates.map((c) => path.join(resolvedPosesDir, c)).find((p) => fs.existsSync(p));
       if (!found) continue;
-      const poseImg = removeWhiteBackground(decodeImageFile(found, { nativeImage }));
-      const poseFitted = fitOntoCanvas(poseImg, SPRITE_W, SPRITE_H);
-      const outName = `sprite-${pose}.png`;
-      fs.writeFileSync(path.join(assetsDir, outName), encodePng(SPRITE_W, SPRITE_H, poseFitted.data));
-      poseMap[pose] = outName;
+      poseSprites[pose] = fitOntoCanvas(removeWhiteBackground(decodeImageFile(found, { nativeImage })), FRAME_W, FRAME_H);
       spriteCount++;
     }
   }
-
-  const spriteFor = (pose) => poseMap[pose] || "sprite-base.png";
+  const sp = (pose) => poseSprites[pose] || sBase;
   const p = themeId;
 
-  const svgs = {
-    [`${p}-idle-follow.svg`]: wrapSvg({ spriteFile: "sprite-base.png", includeEyeTrackIds: true, underLayer: `<ellipse cx="133" cy="108" rx="90" ry="52" fill="url(#petGlow)"/>` }),
-    [`${p}-idle-pulse.svg`]: wrapSvg({ spriteFile: "sprite-base.png", underLayer: `<ellipse cx="133" cy="108" rx="94" ry="54" fill="url(#petGlow)"/>` }),
-    [`${p}-thinking.svg`]: wrapSvg({
-      spriteFile: "sprite-base.png",
-      bodyClass: "pet-think",
-      overLayer: `<g class="ring"><circle cx="196" cy="34" r="15" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-dasharray="10 5"/><circle cx="196" cy="34" r="3" fill="#00f0ff"/></g>`,
-      css: `.pet-think { transform-origin: 133px 104px; animation: tBob 2.4s ease-in-out infinite; } .ring { transform-origin: 196px 34px; animation: spin 4s linear infinite; } @keyframes tBob { 0%,100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(-4deg); } } @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`,
-    }),
-    [`${p}-working-typing.svg`]: wrapSvg({
-      spriteFile: "sprite-base.png",
-      bodyClass: "pet-type",
-      overLayer: `<polygon points="154,158 232,146 244,166 164,178" fill="#00e5ff" fill-opacity="0.18" stroke="#00e5ff" stroke-width="1.5"/>`,
-      css: `.pet-type { transform-origin: 133px 110px; animation: typ 0.65s ease-in-out infinite; } @keyframes typ { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }`,
-    }),
-    [`${p}-working-building.svg`]: wrapSvg({ spriteFile: spriteFor("building") }),
-    [`${p}-working-juggling.svg`]: wrapSvg({ spriteFile: spriteFor("juggling") }),
-    [`${p}-working-conducting.svg`]: wrapSvg({
-      spriteFile: spriteFor("juggling"),
-      underLayer: `<g class="orb"><ellipse cx="140" cy="96" rx="92" ry="34" fill="none" stroke="#00e5ff" stroke-width="1.4" stroke-dasharray="12 8"/></g>`,
-      css: `.orb { transform-origin: 140px 96px; animation: orbSpin 5s linear infinite; } @keyframes orbSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`,
-    }),
-    [`${p}-working-sweeping.svg`]: wrapSvg({ spriteFile: spriteFor("sweeping") }),
-    [`${p}-working-carrying.svg`]: wrapSvg({ spriteFile: spriteFor("carrying") }),
-    [`${p}-happy.svg`]: wrapSvg({
-      spriteFile: "sprite-base.png",
-      bodyClass: "pet-hop",
-      overLayer: `<path d="M210,28 L213,36 L221,39 L213,42 L210,50 L207,42 L199,39 L207,36 Z" fill="#00f0ff"/>`,
-      css: `.pet-hop { transform-origin: 133px 115px; animation: hop 1.1s ease-in-out infinite; } @keyframes hop { 0%,100% { transform: translateY(2px); } 50% { transform: translateY(-14px); } }`,
-    }),
-    [`${p}-notification.svg`]: wrapSvg({
-      spriteFile: "sprite-base.png",
-      overLayer: `<circle cx="204" cy="36" r="13" fill="#06192e" stroke="#00f0ff" stroke-width="2"/><rect x="202" y="28" width="4" height="10" rx="2" fill="#00f0ff"/><circle cx="204" cy="42.5" r="2.2" fill="#00f0ff"/>`,
-    }),
-    [`${p}-error.svg`]: wrapSvg({
-      spriteFile: spriteFor("drag"),
-      bodyClass: "pet-err",
-      underLayer: `<ellipse cx="133" cy="108" rx="88" ry="50" fill="url(#warnGlow)"/>`,
-      css: `.pet-err { transform-origin: 133px 104px; animation: shk 0.45s ease-in-out infinite; } @keyframes shk { 0%,100% { transform: translateX(0px); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }`,
-    }),
-    [`${p}-yawning.svg`]: wrapSvg({ spriteFile: spriteFor("yawning") }),
-    [`${p}-dozing.svg`]: wrapSvg({ spriteFile: spriteFor("sleeping") }),
-    [`${p}-collapsing.svg`]: wrapSvg({ spriteFile: spriteFor("sleeping") }),
-    [`${p}-sleeping.svg`]: wrapSvg({
-      spriteFile: spriteFor("sleeping"),
-      overLayer: `<g fill="#6bf0ff" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700"><text x="200" y="52" font-size="12">z</text><text x="214" y="38" font-size="16">Z</text></g>`,
-    }),
-    [`${p}-waking.svg`]: wrapSvg({ spriteFile: "sprite-base.png" }),
-    [`${p}-roam.svg`]: wrapSvg({ spriteFile: "sprite-base.png" }),
-    [`${p}-react-drag.svg`]: wrapSvg({
-      spriteFile: spriteFor("drag"),
-      bodyClass: "pet-drag",
-      css: `.pet-drag { transform-origin: 133px 82px; animation: drg 0.55s ease-in-out infinite; } @keyframes drg { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }`,
-    }),
-    [`${p}-react-left.svg`]: wrapSvg({ spriteFile: "sprite-base.png" }),
-    [`${p}-react-right.svg`]: wrapSvg({ spriteFile: "sprite-base.png" }),
-    [`${p}-react-double.svg`]: wrapSvg({
-      spriteFile: "sprite-base.png",
-      bodyClass: "pet-spin",
-      css: `.pet-spin { transform-origin: 133px 104px; animation: spn 1.1s ease-in-out infinite; } @keyframes spn { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }`,
-    }),
-    [`${p}-mini-idle.svg`]: wrapSvg({ spriteFile: "sprite-base.png", imgY: 22 }),
-    [`${p}-mini-peek.svg`]: wrapSvg({ spriteFile: "sprite-base.png", imgY: 30 }),
-    [`${p}-mini-typing.svg`]: wrapSvg({ spriteFile: "sprite-base.png", imgY: 18 }),
-    [`${p}-mini-alert.svg`]: wrapSvg({ spriteFile: "sprite-base.png", imgY: 20 }),
-    [`${p}-mini-happy.svg`]: wrapSvg({ spriteFile: "sprite-base.png", imgY: 18 }),
-    [`${p}-mini-sleep.svg`]: wrapSvg({ spriteFile: spriteFor("mini-sleep"), imgY: 18 }),
-    [`${p}-mini-enter.svg`]: wrapSvg({
-      spriteFile: "sprite-base.png",
-      imgY: 22,
-      bodyClass: "m-ent",
-      css: `.m-ent { animation: mEnt 0.8s ease-out 1 forwards; } @keyframes mEnt { 0% { transform: translateY(26px); } 100% { transform: translateY(0px); } }`,
-    }),
-    [`${p}-mini-enter-sleep.svg`]: wrapSvg({
-      spriteFile: spriteFor("mini-sleep"),
-      imgY: 18,
-      bodyClass: "m-ent-s",
-      css: `.m-ent-s { animation: mEntS 0.9s ease-out 1 forwards; } @keyframes mEntS { 0% { transform: translateY(26px); } 100% { transform: translateY(2px); } }`,
-    }),
-    [`${p}-mini-swim.svg`]: wrapSvg({ spriteFile: "sprite-base.png", imgY: 16 }),
+  const files = {
+    [`${p}-idle.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 200, motion: (ph) => ({ dy: Math.sin(ph) * 4 }) }),
+    [`${p}-idle-pulse.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 180, motion: (ph) => ({ dy: Math.sin(ph) * 5 }) }),
+    [`${p}-thinking.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 160, motion: (ph) => ({ dy: Math.sin(ph) * 5 }) }),
+    [`${p}-working-typing.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 110, motion: (ph) => ({ dy: Math.sin(ph) * 3.5 }) }),
+    [`${p}-working-building.apng`]: buildMotionApng(sp("building"), { frameCount: 6, delayMs: 140, motion: (ph) => ({ dy: Math.sin(ph) * 4 }) }),
+    [`${p}-working-juggling.apng`]: buildMotionApng(sp("juggling"), { frameCount: 6, delayMs: 120, motion: (ph) => ({ dx: Math.cos(ph) * 2, dy: Math.sin(ph) * 5 }) }),
+    [`${p}-working-conducting.apng`]: buildMotionApng(sp("juggling"), { frameCount: 6, delayMs: 130, motion: (ph) => ({ dy: Math.sin(ph) * 6 }) }),
+    [`${p}-working-sweeping.apng`]: buildMotionApng(sp("sweeping"), { frameCount: 6, delayMs: 130, motion: (ph) => ({ dx: Math.sin(ph) * 5 }) }),
+    [`${p}-working-carrying.apng`]: buildMotionApng(sp("carrying"), { frameCount: 6, delayMs: 150, motion: (ph) => ({ dy: Math.sin(ph) * 4 }) }),
+    [`${p}-happy.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 110, motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 12 }) }),
+    [`${p}-notification.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 120, motion: (ph) => ({ dy: -Math.max(0, Math.sin(ph)) * 6 }) }),
+    [`${p}-error.apng`]: buildMotionApng(sp("drag"), { frameCount: 6, delayMs: 90, motion: (ph) => ({ dx: Math.sin(ph * 2) * 4 }) }),
+    [`${p}-yawning.apng`]: buildMotionApng(sp("yawning"), { frameCount: 6, delayMs: 220, motion: (ph) => ({ dy: Math.sin(ph) * 3 }) }),
+    [`${p}-dozing.apng`]: buildMotionApng(sp("sleeping"), { frameCount: 6, delayMs: 260, motion: (ph) => ({ dy: 3 + Math.sin(ph) * 2 }) }),
+    [`${p}-collapsing.apng`]: buildMotionApng(sp("sleeping"), { frameCount: 6, delayMs: 180, motion: (_ph, i, n) => ({ dy: -3 + (i / (n - 1)) * 10 }) }),
+    [`${p}-sleeping.apng`]: buildMotionApng(sp("sleeping"), { frameCount: 6, delayMs: 260, motion: (ph) => ({ dy: 5 + Math.sin(ph) * 2 }) }),
+    [`${p}-waking.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 140, motion: (_ph, i, n) => ({ dy: 8 - (i / (n - 1)) * 10 }) }),
+    [`${p}-roam.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 120, motion: (ph) => ({ dy: Math.sin(ph) * 6 }) }),
+    [`${p}-react-drag.apng`]: buildMotionApng(sp("drag"), { frameCount: 6, delayMs: 95, motion: (ph) => ({ dx: Math.sin(ph) * 5, dy: Math.cos(ph) * 3 }) }),
+    [`${p}-react-left.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 110, motion: (ph) => ({ dx: -Math.abs(Math.sin(ph)) * 9 }) }),
+    [`${p}-react-right.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 110, motion: (ph) => ({ dx: Math.abs(Math.sin(ph)) * 9 }) }),
+    [`${p}-react-double.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 100, motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 16 }) }),
+    [`${p}-mini-idle.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 220, motion: (ph) => ({ dy: 20 + Math.sin(ph) * 4 }) }),
+    [`${p}-mini-peek.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 180, motion: (ph) => ({ dy: 28 - Math.abs(Math.sin(ph)) * 14 }) }),
+    [`${p}-mini-typing.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 110, motion: (ph) => ({ dy: 18 + Math.sin(ph) * 3.5 }) }),
+    [`${p}-mini-alert.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 130, motion: (ph) => ({ dy: 18 - Math.abs(Math.sin(ph)) * 8 }) }),
+    [`${p}-mini-happy.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 130, motion: (ph) => ({ dy: 18 - Math.abs(Math.sin(ph)) * 10 }) }),
+    [`${p}-mini-sleep.apng`]: buildMotionApng(sp("mini-sleep"), { frameCount: 6, delayMs: 260, motion: (ph) => ({ dy: 10 + Math.sin(ph) * 2.5 }) }),
+    [`${p}-mini-enter.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 130, numPlays: 1, motion: (_ph, i, n) => ({ dy: 44 - (i / (n - 1)) * 24 }) }),
+    [`${p}-mini-enter-sleep.apng`]: buildMotionApng(sp("mini-sleep"), { frameCount: 6, delayMs: 140, numPlays: 1, motion: (_ph, i, n) => ({ dy: 34 - (i / (n - 1)) * 24 }) }),
+    [`${p}-mini-swim.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 140, motion: (ph) => ({ dy: 16 + Math.sin(ph) * 5 }) }),
   };
 
-  for (const [filename, content] of Object.entries(svgs)) {
-    fs.writeFileSync(path.join(assetsDir, filename), content, "utf8");
+  for (const [filename, buf] of Object.entries(files)) {
+    fs.writeFileSync(path.join(assetsDir, filename), buf);
   }
 
   const themeJson = {
@@ -618,70 +460,59 @@ function buildCharacterTheme({
       visibleHeightRatio: 0.42,
       baselineBottomRatio: 0.05,
     },
-    eyeTracking: {
-      enabled: true,
-      states: ["idle"],
-      eyeRatioX: 0.72,
-      eyeRatioY: 0.47,
-      maxOffset: 6,
-      bodyScale: 0.35,
-      shadowStretch: 0.14,
-      shadowShift: 0.28,
-      ids: { eyes: "eyes-js", body: "body-js", shadow: "shadow-js" },
-      shadowOrigin: "133px 182px",
-    },
+    eyeTracking: { enabled: false, states: [] },
     states: {
-      idle: [`${p}-idle-follow.svg`],
-      roam: [`${p}-roam.svg`],
-      yawning: [`${p}-yawning.svg`],
-      dozing: [`${p}-dozing.svg`],
-      collapsing: [`${p}-collapsing.svg`],
-      thinking: [`${p}-thinking.svg`],
-      working: [`${p}-working-typing.svg`],
-      juggling: [`${p}-working-juggling.svg`],
-      sweeping: [`${p}-working-sweeping.svg`],
-      error: [`${p}-error.svg`],
-      attention: [`${p}-happy.svg`],
-      notification: [`${p}-notification.svg`],
-      carrying: [`${p}-working-carrying.svg`],
-      sleeping: [`${p}-sleeping.svg`],
-      waking: [`${p}-waking.svg`],
+      idle: [`${p}-idle.apng`],
+      roam: [`${p}-roam.apng`],
+      yawning: [`${p}-yawning.apng`],
+      dozing: [`${p}-dozing.apng`],
+      collapsing: [`${p}-collapsing.apng`],
+      thinking: [`${p}-thinking.apng`],
+      working: [`${p}-working-typing.apng`],
+      juggling: [`${p}-working-juggling.apng`],
+      sweeping: [`${p}-working-sweeping.apng`],
+      error: [`${p}-error.apng`],
+      attention: [`${p}-happy.apng`],
+      notification: [`${p}-notification.apng`],
+      carrying: [`${p}-working-carrying.apng`],
+      sleeping: [`${p}-sleeping.apng`],
+      waking: [`${p}-waking.apng`],
     },
     sleepSequence: { mode: "full" },
     workingTiers: [
-      { minSessions: 3, file: `${p}-working-building.svg` },
-      { minSessions: 2, file: `${p}-working-juggling.svg` },
-      { minSessions: 1, file: `${p}-working-typing.svg` },
+      { minSessions: 3, file: `${p}-working-building.apng` },
+      { minSessions: 2, file: `${p}-working-juggling.apng` },
+      { minSessions: 1, file: `${p}-working-typing.apng` },
     ],
     jugglingTiers: [
-      { minSessions: 2, file: `${p}-working-conducting.svg` },
-      { minSessions: 1, file: `${p}-working-juggling.svg` },
+      { minSessions: 2, file: `${p}-working-conducting.apng` },
+      { minSessions: 1, file: `${p}-working-juggling.apng` },
     ],
-    idleAnimations: [{ file: `${p}-idle-pulse.svg`, duration: 5400 }],
+    idleAnimations: [{ file: `${p}-idle-pulse.apng`, duration: 4800 }],
     hitBoxes: {
       default: { x: 24, y: 18, w: 218, h: 164 },
       sleeping: { x: 24, y: 34, w: 218, h: 148 },
     },
-    sleepingHitboxFiles: [`${p}-sleeping.svg`, `${p}-dozing.svg`, `${p}-collapsing.svg`],
+    sleepingHitboxFiles: [`${p}-sleeping.apng`, `${p}-dozing.apng`, `${p}-collapsing.apng`],
     reactions: {
-      drag: { file: `${p}-react-drag.svg` },
-      clickLeft: { file: `${p}-react-left.svg`, duration: 1800 },
-      clickRight: { file: `${p}-react-right.svg`, duration: 1800 },
-      double: { files: [`${p}-react-double.svg`], duration: 2200 },
+      drag: { file: `${p}-react-drag.apng` },
+      clickLeft: { file: `${p}-react-left.apng`, duration: 1800 },
+      clickRight: { file: `${p}-react-right.apng`, duration: 1800 },
+      double: { files: [`${p}-react-double.apng`], duration: 2200 },
     },
     miniMode: {
       supported: true,
       offsetRatio: 0.486,
       states: {
-        "mini-idle": [`${p}-mini-idle.svg`],
-        "mini-peek": [`${p}-mini-peek.svg`],
-        "mini-working": [`${p}-mini-typing.svg`],
-        "mini-alert": [`${p}-mini-alert.svg`],
-        "mini-happy": [`${p}-mini-happy.svg`],
-        "mini-sleep": [`${p}-mini-sleep.svg`],
-        "mini-enter": [`${p}-mini-enter.svg`],
-        "mini-enter-sleep": [`${p}-mini-enter-sleep.svg`],
-        "mini-crabwalk": [`${p}-mini-swim.svg`],
+        "mini-idle": [`${p}-mini-idle.apng`],
+        "mini-peek": [`${p}-mini-peek.apng`],
+        "mini-working": [`${p}-mini-typing.apng`],
+        "mini-alert": [`${p}-mini-alert.apng`],
+        "mini-happy": [`${p}-mini-happy.apng`],
+        "mini-sleep": [`${p}-mini-sleep.apng`],
+        "mini-enter": [`${p}-mini-enter.apng`],
+        "mini-enter-sleep": [`${p}-mini-enter-sleep.apng`],
+        "mini-crabwalk": [`${p}-mini-swim.apng`],
       },
       timings: {
         minDisplay: { "mini-alert": 4000, "mini-happy": 4000 },
@@ -699,7 +530,7 @@ function buildCharacterTheme({
     name: displayName,
     themeDir,
     spriteCount,
-    svgCount: Object.keys(svgs).length,
+    svgCount: Object.keys(files).length,
   };
 }
 

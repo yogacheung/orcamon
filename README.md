@@ -10,7 +10,7 @@
 </div>
 
 <p align="center">
-  <img src="themes/orcamon/assets/sprite-base.png" width="320" alt="Orcamon cyber-orca desktop companion">
+  <img src="themes/orcamon/assets/orcamon-idle-pulse.apng" width="266" alt="Orcamon cyber-orca desktop companion">
 </p>
 
 Orcamon sits on your desktop and reflects what your AI coding agents are doing in real time: hovering when idle with cursor eye-tracking, spinning a holographic circuit ring while thinking, typing on a cyan holo-keyboard when tools run, juggling data orbs for subagents, flashing a sonar ping when a tool needs approval, and powering down into sleep when you step away.
@@ -27,16 +27,16 @@ Orcamon sits on your desktop and reflects what your AI coding agents are doing i
 
 <table>
   <tr>
-    <td align="center"><img src="themes/orcamon/assets/sprite-base.png" width="120"><br><sub>Idle / Eye-Tracking</sub></td>
-    <td align="center"><img src="themes/orcamon/assets/sprite-building.png" width="120"><br><sub>Building (3+ Sessions)</sub></td>
-    <td align="center"><img src="themes/orcamon/assets/sprite-juggling.png" width="120"><br><sub>Juggling (Subagents)</sub></td>
-    <td align="center"><img src="themes/orcamon/assets/sprite-carrying.png" width="120"><br><sub>Carrying (Worktree)</sub></td>
+    <td align="center"><img src="themes/orcamon/assets/orcamon-idle-pulse.apng" width="120"><br><sub>Idle / Eye-Tracking</sub></td>
+    <td align="center"><img src="themes/orcamon/assets/orcamon-working-building.apng" width="120"><br><sub>Building (3+ Sessions)</sub></td>
+    <td align="center"><img src="themes/orcamon/assets/orcamon-working-juggling.apng" width="120"><br><sub>Juggling (Subagents)</sub></td>
+    <td align="center"><img src="themes/orcamon/assets/orcamon-working-carrying.apng" width="120"><br><sub>Carrying (Worktree)</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="themes/orcamon/assets/sprite-sweeping.png" width="120"><br><sub>Sweeping (Compacting)</sub></td>
-    <td align="center"><img src="themes/orcamon/assets/sprite-yawning.png" width="120"><br><sub>Yawning</sub></td>
-    <td align="center"><img src="themes/orcamon/assets/sprite-sleeping.png" width="120"><br><sub>Sleeping</sub></td>
-    <td align="center"><img src="themes/orcamon/assets/sprite-mini-sleep.png" width="120"><br><sub>Mini Mode Sleep</sub></td>
+    <td align="center"><img src="themes/orcamon/assets/orcamon-working-sweeping.apng" width="120"><br><sub>Sweeping (Compacting)</sub></td>
+    <td align="center"><img src="themes/orcamon/assets/orcamon-yawning.apng" width="120"><br><sub>Yawning</sub></td>
+    <td align="center"><img src="themes/orcamon/assets/orcamon-sleeping.apng" width="120"><br><sub>Sleeping</sub></td>
+    <td align="center"><img src="themes/orcamon/assets/orcamon-mini-sleep.apng" width="120"><br><sub>Mini Mode Sleep</sub></td>
   </tr>
 </table>
 

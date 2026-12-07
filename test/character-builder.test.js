@@ -45,15 +45,15 @@ test("buildCharacterTheme creates a valid switchable 31-state user theme", () =>
     assert.equal(result.name, "Cyber Fox");
     assert.equal(result.svgCount, 31);
     assert.ok(fs.existsSync(path.join(result.themeDir, "theme.json")));
-    assert.ok(fs.existsSync(path.join(result.themeDir, "assets", "sprite-base.png")));
+    assert.ok(fs.existsSync(path.join(result.themeDir, "assets", "cyber-fox-idle.apng")));
 
-    // Must pass validate-theme.js with 0 errors
+    // Must pass validate-theme.js with 0 errors and 0 warnings
     const valOutput = execFileSync(
       process.execPath,
       [path.join(ROOT, "scripts", "validate-theme.js"), result.themeDir],
       { encoding: "utf8" }
     );
-    assert.match(valOutput, /Theme "Cyber Fox" is usable/);
+    assert.match(valOutput, /All checks passed!.*Theme "Cyber Fox" is ready\./);
 
     // Must be discoverable & switchable alongside built-in orcamon
     themeLoader.init(path.join(ROOT, "src"), tmpUserData);
@@ -64,7 +64,7 @@ test("buildCharacterTheme creates a valid switchable 31-state user theme", () =>
     const loaded = themeLoader.loadTheme("cyber-fox", { strict: true });
     assert.equal(loaded._id, "cyber-fox");
     assert.equal(loaded._builtin, false);
-    assert.equal(loaded._capabilities.eyeTracking, true);
+    assert.equal(loaded._capabilities.eyeTracking, false);
     assert.equal(loaded._capabilities.miniMode, true);
   } finally {
     fs.rmSync(tmpUserData, { recursive: true, force: true });

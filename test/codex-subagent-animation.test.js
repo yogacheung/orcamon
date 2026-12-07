@@ -49,14 +49,14 @@ describe("Codex delegated child presentation", () => {
     const parent = state.sessions.get(key("parent"));
     const original = structuredClone(parent);
     child(state, "a"); child(state, "b"); child(state, "a");
-    assert.equal(svg(state), "orcamon-working-conducting.svg");
+    assert.equal(svg(state), "orcamon-working-conducting.apng");
     assert.deepEqual(parent, original);
     update(state, "UserPromptSubmit", "thinking");
     assert.equal(state.resolveDisplayState(), "juggling");
     child(state, "a", "stop");
-    assert.equal(svg(state), "orcamon-working-juggling.svg");
+    assert.equal(svg(state), "orcamon-working-juggling.apng");
     child(state, "a", "stop"); child(state, "unknown", "stop");
-    assert.equal(svg(state), "orcamon-working-juggling.svg");
+    assert.equal(svg(state), "orcamon-working-juggling.apng");
     child(state, "b", "stop");
     assert.equal(state.resolveDisplayState(), "thinking");
   });
@@ -143,7 +143,7 @@ describe("Codex delegated child presentation", () => {
     assert.equal(state.updateCodexSubagentActivity(key("a"), {
       childId: raw("grandchild"), turnId: "turn", phase: "start", occurredAt: Date.now(),
     }), false);
-    assert.equal(svg(state), "orcamon-working-juggling.svg");
+    assert.equal(svg(state), "orcamon-working-juggling.apng");
     state.updateSession(key("other"), "working", "PreToolUse", { agentId: "codex", profileId: "remote-profile" });
     assert.equal(state.updateCodexSubagentActivity(key("other"), {
       childId: raw("a"), turnId: "turn", phase: "start", occurredAt: Date.now(),
@@ -663,7 +663,7 @@ it("real rollout polling joins bare UUID thread_spawn metadata to a hook→route
     monitor._poll();
     const count = () => state.buildSessionSnapshot().sessions.find(e => e.id === parentKey).activeSubagentCount;
     assert.equal(count(), 2);
-    assert.equal(state.getSvgOverride(state.resolveDisplayState()), "orcamon-working-conducting.svg");
+    assert.equal(state.getSvgOverride(state.resolveDisplayState()), "orcamon-working-conducting.apng");
     assert.equal(state.buildSessionSnapshot().sessions.filter(e => !e.headless).length, 1);
     monitor._retireTrackedFile(rollout(childA), monitor._tracked.get(rollout(childA)));
     assert.equal(count(), 1);

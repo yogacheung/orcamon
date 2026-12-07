@@ -25,25 +25,27 @@ test("built-in orcamon theme loads cleanly as default and fallback", () => {
   assert.equal(fallback._id, "orcamon");
 });
 
-test("validate-theme.js passes on themes/orcamon with zero errors", () => {
+test("validate-theme.js passes on themes/orcamon with zero errors and zero warnings", () => {
   const output = execFileSync(
     process.execPath,
     [path.join(ROOT, "scripts", "validate-theme.js"), path.join(ROOT, "themes", "orcamon")],
     { encoding: "utf8" }
   );
-  assert.match(output, /Theme "Orcamon" is usable/);
+  assert.match(output, /All checks passed!.*Theme "Orcamon" is ready\./);
 });
 
-test("all orcamon SVG assets pass sanitizer without stripping animations or raster refs", () => {
+test("orcamon ships self-contained idle SVG plus 30 transparent APNG states", () => {
   const assetsDir = path.join(ROOT, "themes", "orcamon", "assets");
-  const svgFiles = fs.readdirSync(assetsDir).filter((f) => f.endsWith(".svg"));
-  assert.ok(svgFiles.length >= 30, `Expected at least 30 SVGs, got ${svgFiles.length}`);
+  const idleSvg = fs.readFileSync(path.join(assetsDir, "orcamon-idle-follow.svg"), "utf8");
+  assert.ok(idleSvg.includes("data:image/png;base64,"), "idle SVG must embed sprite so <img> previews render");
+  assert.ok(idleSvg.includes('id="eyes-js"'), "idle SVG must include #eyes-js");
+  assert.ok(!idleSvg.includes("<script"), "idle SVG must not contain <script>");
 
-  for (const file of svgFiles) {
-    const raw = fs.readFileSync(path.join(assetsDir, file), "utf8");
-    const sanitized = sanitizeSvg(raw);
-    assert.ok(sanitized.includes("<image"), `${file} lost <image> during sanitization`);
-    assert.ok(!sanitized.includes("<script"), `${file} must not contain <script>`);
+  const apngFiles = fs.readdirSync(assetsDir).filter((f) => f.endsWith(".apng"));
+  assert.equal(apngFiles.length, 30, `Expected 30 APNG files, got ${apngFiles.length}`);
+  for (const file of apngFiles) {
+    const buf = fs.readFileSync(path.join(assetsDir, file));
+    assert.ok(buf.includes(Buffer.from("acTL")), `${file} must contain APNG acTL chunk`);
   }
 });
 

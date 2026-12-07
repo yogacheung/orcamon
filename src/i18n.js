@@ -288,7 +288,7 @@ const i18n = {
     theme: "Theme",
     openThemeDir: "Open Theme Folder…",
     settings: "Settings…",
-    settingsWindowTitle: "Clawd Settings",
+    settingsWindowTitle: "Orcamon Settings",
     toggleShortcut: "Toggle Shortcut: {shortcut}",
     settingsTabShortcuts: "Shortcuts",
     shortcutsTitle: "Shortcuts",

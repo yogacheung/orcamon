@@ -44,14 +44,14 @@ describe("Codex verified-child visual priority", () => {
     const before = structuredClone(state.sessions.get(key(1)));
     child(3); child(4);
     assert.equal(state.resolveDisplayState(), "juggling");
-    assert.equal(svg(), "orcamon-working-conducting.svg");
+    assert.equal(svg(), "orcamon-working-conducting.apng");
     assert.equal(row().activeSubagentCount, 2);
     assert.equal(row().hiddenFromHud, false);
     assert.equal(row().canFocus, false);
     assert.equal(row().focusTarget, null);
     assert.deepEqual(state.sessions.get(key(1)), before);
     child(3, "stop");
-    assert.equal(svg(), "orcamon-working-juggling.svg");
+    assert.equal(svg(), "orcamon-working-juggling.apng");
     child(4, "stop");
     assert.equal(state.resolveDisplayState(), "thinking");
     assert.equal(row().hiddenFromHud, true);
@@ -63,7 +63,7 @@ describe("Codex verified-child visual priority", () => {
     const { state, child, svg } = setup(t, "codex_work_desktop");
     assert.equal(state.resolveDisplayState(), "working");
     child(3); child(4);
-    assert.equal(svg(), "orcamon-working-conducting.svg");
+    assert.equal(svg(), "orcamon-working-conducting.apng");
     child(3, "stop"); child(4, "stop");
     assert.equal(state.resolveDisplayState(), "working", "Desktop threads remain independent");
   });

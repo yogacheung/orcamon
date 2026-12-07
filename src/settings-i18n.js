@@ -44,7 +44,7 @@
       sessionsSubtitle: "The session HUD and quota rings under the pet, plus the session dashboard.",
       permissionsTitle: "Permissions & approval",
       permissionsSubtitle: "Permissions start on this machine first; then decide whether to send them to IM or your phone as well.",
-      settingsWindowTitle: "Clawd Settings",
+      settingsWindowTitle: "Orcamon Settings",
       settingsTutorialReplayLink: "Show getting started guide",
       settingsTutorialReplayFailed: "Couldn't open the guide",
       sidebarGeneral: "General",

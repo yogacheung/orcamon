@@ -561,7 +561,7 @@ describe("restoreSessionFromLease()", () => {
     assert.strictEqual(api.restoreSessionFromLease(lease({ state: "juggling" })), true);
     const sessionId = makeSessionKey({ profileId: "local", rawSessionId: "claude-real-session" });
     assert.strictEqual(api.sessions.get(sessionId).subagentTracker.recoveredFloor, true);
-    assert.strictEqual(api.getSvgOverride("juggling"), "orcamon-working-juggling.svg");
+    assert.strictEqual(api.getSvgOverride("juggling"), "orcamon-working-juggling.apng");
 
     update(api, {
       id: sessionId,
@@ -577,7 +577,7 @@ describe("restoreSessionFromLease()", () => {
     const tracker = api.sessions.get(sessionId).subagentTracker;
     assert.strictEqual(tracker.recoveredFloor, false);
     assert.deepStrictEqual([...tracker.confirmedIds], ["child-a"]);
-    assert.strictEqual(api.getSvgOverride("juggling"), "orcamon-working-juggling.svg");
+    assert.strictEqual(api.getSvgOverride("juggling"), "orcamon-working-juggling.apng");
   });
 
   it("never overwrites a session that arrived from a real hook first", () => {
@@ -649,7 +649,7 @@ describe("resolveDisplayState()", () => {
 
     api.setUpdateVisualState("checking");
     assert.strictEqual(api.resolveDisplayState(), "thinking");
-    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.svg");
+    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.apng");
 
     api.setUpdateVisualState("available");
     assert.strictEqual(api.resolveDisplayState(), "notification");
@@ -665,7 +665,7 @@ describe("resolveDisplayState()", () => {
 
     api.setUpdateVisualState("checking");
     assert.strictEqual(api.resolveDisplayState(), "thinking");
-    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.svg");
+    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.apng");
 
     api.setUpdateVisualState("available");
     assert.strictEqual(api.resolveDisplayState(), "notification");
@@ -681,15 +681,15 @@ describe("resolveDisplayState()", () => {
     api = require("../src/state")(ctx);
 
     api.setUpdateVisualState("checking");
-    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.svg");
+    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.apng");
 
     ctx.theme = _calicoTheme;
     api.refreshTheme();
-    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.svg");
+    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.apng");
 
     ctx.theme = _defaultTheme;
     api.refreshTheme();
-    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.svg");
+    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.apng");
   });
 
   it("update overlay does not override higher-priority agent states", () => {
@@ -737,7 +737,7 @@ describe("resolveDisplayState()", () => {
   it("update overlay wins when no sessions exist", () => {
     api.setUpdateVisualState("checking");
     assert.strictEqual(api.resolveDisplayState(), "thinking");
-    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.svg");
+    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.apng");
     api.setUpdateVisualState("available");
     assert.strictEqual(api.resolveDisplayState(), "notification");
     api.setUpdateVisualState(null);
@@ -883,31 +883,31 @@ describe("working sub-animations", () => {
 
   it("1 working session → typing SVG", () => {
     api.sessions.set("s1", rawSession("working"));
-    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-typing.svg");
+    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-typing.apng");
   });
 
   it("2 working sessions → headphones groove SVG", () => {
     api.sessions.set("s1", rawSession("working"));
     api.sessions.set("s2", rawSession("working"));
-    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-juggling.svg");
+    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-juggling.apng");
   });
 
   it("3+ working sessions → building SVG", () => {
     api.sessions.set("s1", rawSession("working"));
     api.sessions.set("s2", rawSession("thinking"));
     api.sessions.set("s3", rawSession("working"));
-    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-building.svg");
+    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-building.apng");
   });
 
   it("1 juggling session → headphones groove SVG", () => {
     api.sessions.set("s1", rawSession("juggling"));
-    assert.strictEqual(api.getSvgOverride("juggling"), "orcamon-working-juggling.svg");
+    assert.strictEqual(api.getSvgOverride("juggling"), "orcamon-working-juggling.apng");
   });
 
   it("2+ juggling sessions → three-ball juggling SVG", () => {
     api.sessions.set("s1", rawSession("juggling"));
     api.sessions.set("s2", rawSession("juggling"));
-    assert.strictEqual(api.getSvgOverride("juggling"), "orcamon-working-conducting.svg");
+    assert.strictEqual(api.getSvgOverride("juggling"), "orcamon-working-conducting.apng");
   });
 
   it("idle → follow SVG", () => {
@@ -924,9 +924,9 @@ describe("#862 juggling tier counts subagents, not sessions", () => {
   beforeEach(() => { api = require("../src/state")(makeCtx()); });
   afterEach(() => { api.cleanup(); });
 
-  const GROOVE = "orcamon-working-juggling.svg";
-  const JUGGLE = "orcamon-working-conducting.svg";
-  const TYPING = "orcamon-working-typing.svg";
+  const GROOVE = "orcamon-working-juggling.apng";
+  const JUGGLE = "orcamon-working-conducting.apng";
+  const TYPING = "orcamon-working-typing.apng";
 
   function start(id = "s1", child = "child-1") {
     update(api, {
@@ -1290,7 +1290,7 @@ describe("#862 renderer tier timing", () => {
         if (channel === "state-change") changes.push([state, svg]);
       },
     }));
-    api.applyState("working", "orcamon-working-typing.svg");
+    api.applyState("working", "orcamon-working-typing.apng");
     changes.length = 0;
     update(api, { id: "s1", state: "working", event: "PreToolUse" });
   });
@@ -1317,7 +1317,7 @@ describe("#862 renderer tier timing", () => {
     assert.deepStrictEqual(changes, [], "working should remain visible for its minimum duration");
 
     mock.timers.tick(1000);
-    assert.deepStrictEqual(changes, [["juggling", "orcamon-working-juggling.svg"]],
+    assert.deepStrictEqual(changes, [["juggling", "orcamon-working-juggling.apng"]],
       "the delayed paint must use the live 1-child tier, not a stale queued 2+ asset");
   });
 
@@ -1325,13 +1325,13 @@ describe("#862 renderer tier timing", () => {
     native("SubagentStart", "child-a", "juggling");
     native("SubagentStart", "child-b", "juggling");
     mock.timers.tick(1000);
-    assert.deepStrictEqual(changes.at(-1), ["juggling", "orcamon-working-conducting.svg"]);
+    assert.deepStrictEqual(changes.at(-1), ["juggling", "orcamon-working-conducting.apng"]);
 
     native("SubagentStop", "child-a", "working");
-    assert.deepStrictEqual(changes.at(-1), ["juggling", "orcamon-working-juggling.svg"]);
+    assert.deepStrictEqual(changes.at(-1), ["juggling", "orcamon-working-juggling.apng"]);
 
     native("SubagentStop", "child-b", "working");
-    assert.deepStrictEqual(changes.at(-1), ["working", "orcamon-working-typing.svg"]);
+    assert.deepStrictEqual(changes.at(-1), ["working", "orcamon-working-typing.apng"]);
   });
 
   it("returns from a one-shot error to the live juggling tier", () => {
@@ -1340,11 +1340,11 @@ describe("#862 renderer tier timing", () => {
     changes.length = 0;
 
     update(api, { id: "s1", state: "error", event: "PostToolUseFailure" });
-    assert.deepStrictEqual(changes.at(-1), ["error", "orcamon-error.svg"]);
+    assert.deepStrictEqual(changes.at(-1), ["error", "orcamon-error.apng"]);
     assert.strictEqual(api.sessions.get("s1").state, "juggling");
 
     mock.timers.tick(5000);
-    assert.deepStrictEqual(changes.at(-1), ["juggling", "orcamon-working-juggling.svg"]);
+    assert.deepStrictEqual(changes.at(-1), ["juggling", "orcamon-working-juggling.apng"]);
   });
 });
 
@@ -1356,10 +1356,10 @@ describe("hitbox selection", () => {
   it("uses a file-specific hitbox for the displayed SVG", () => {
     const theme = cloneTheme(_defaultTheme);
     const fileBox = { x: 10, y: 11, w: 12, h: 13 };
-    theme.fileHitBoxes = { "orcamon-working-typing.svg": fileBox };
+    theme.fileHitBoxes = { "orcamon-working-typing.apng": fileBox };
     api = require("../src/state")(makeCtx({ theme }));
 
-    api.applyState("working", "orcamon-working-typing.svg");
+    api.applyState("working", "orcamon-working-typing.apng");
 
     assert.deepStrictEqual(api.getCurrentHitBox(), fileBox);
   });
@@ -1367,13 +1367,13 @@ describe("hitbox selection", () => {
   it("keeps wide/default fallback when no file-specific hitbox exists", () => {
     const theme = cloneTheme(_defaultTheme);
     theme.fileHitBoxes = {};
-    theme.wideHitboxFiles = ["orcamon-error.svg"];
+    theme.wideHitboxFiles = ["orcamon-error.apng"];
     api = require("../src/state")(makeCtx({ theme }));
 
-    api.applyState("error", "orcamon-error.svg");
+    api.applyState("error", "orcamon-error.apng");
     assert.deepStrictEqual(api.getCurrentHitBox(), theme.hitBoxes.wide);
 
-    api.applyState("working", "orcamon-working-typing.svg");
+    api.applyState("working", "orcamon-working-typing.apng");
     assert.deepStrictEqual(api.getCurrentHitBox(), theme.hitBoxes.default);
   });
 });
@@ -1397,7 +1397,7 @@ describe("visual fallback resolution", () => {
   it("keeps the logical state while resolving visuals through fallbackTo", () => {
     api.applyState("error");
     assert.strictEqual(api.getCurrentState(), "error");
-    assert.strictEqual(api.getCurrentSvg(), "orcamon-happy.svg");
+    assert.strictEqual(api.getCurrentSvg(), "orcamon-happy.apng");
 
     mock.timers.tick(5000);
     assert.strictEqual(api.getCurrentState(), "idle");

@@ -3,7 +3,7 @@
   "name": "Orcamon",
   "author": "yogacheung",
   "version": "1.0.0",
-  "description": "Biomechanical cyber-orca desktop companion with glowing cyan circuits and animated SVG states",
+  "description": "Biomechanical cyber-orca desktop companion with glowing cyan circuits and smooth APNG animations",
   "customization": {
     "petTint": true
   },
@@ -48,46 +48,46 @@
       "orcamon-idle-follow.svg"
     ],
     "roam": [
-      "orcamon-roam.svg"
+      "orcamon-roam.apng"
     ],
     "yawning": [
-      "orcamon-yawning.svg"
+      "orcamon-yawning.apng"
     ],
     "dozing": [
-      "orcamon-dozing.svg"
+      "orcamon-dozing.apng"
     ],
     "collapsing": [
-      "orcamon-collapsing.svg"
+      "orcamon-collapsing.apng"
     ],
     "thinking": [
-      "orcamon-thinking.svg"
+      "orcamon-thinking.apng"
     ],
     "working": [
-      "orcamon-working-typing.svg"
+      "orcamon-working-typing.apng"
     ],
     "juggling": [
-      "orcamon-working-juggling.svg"
+      "orcamon-working-juggling.apng"
     ],
     "sweeping": [
-      "orcamon-working-sweeping.svg"
+      "orcamon-working-sweeping.apng"
     ],
     "error": [
-      "orcamon-error.svg"
+      "orcamon-error.apng"
     ],
     "attention": [
-      "orcamon-happy.svg"
+      "orcamon-happy.apng"
     ],
     "notification": [
-      "orcamon-notification.svg"
+      "orcamon-notification.apng"
     ],
     "carrying": [
-      "orcamon-working-carrying.svg"
+      "orcamon-working-carrying.apng"
     ],
     "sleeping": [
-      "orcamon-sleeping.svg"
+      "orcamon-sleeping.apng"
     ],
     "waking": [
-      "orcamon-waking.svg"
+      "orcamon-waking.apng"
     ]
   },
   "sleepSequence": {
@@ -96,45 +96,45 @@
   "workingTiers": [
     {
       "minSessions": 3,
-      "file": "orcamon-working-building.svg"
+      "file": "orcamon-working-building.apng"
     },
     {
       "minSessions": 2,
-      "file": "orcamon-working-juggling.svg"
+      "file": "orcamon-working-juggling.apng"
     },
     {
       "minSessions": 1,
-      "file": "orcamon-working-typing.svg"
+      "file": "orcamon-working-typing.apng"
     }
   ],
   "jugglingTiers": [
     {
       "minSessions": 2,
-      "file": "orcamon-working-conducting.svg"
+      "file": "orcamon-working-conducting.apng"
     },
     {
       "minSessions": 1,
-      "file": "orcamon-working-juggling.svg"
+      "file": "orcamon-working-juggling.apng"
     }
   ],
   "idleAnimations": [
     {
-      "file": "orcamon-idle-pulse.svg",
-      "duration": 5400
+      "file": "orcamon-idle-pulse.apng",
+      "duration": 4800
     }
   ],
   "displayHintMap": {
-    "clawd-working-building.svg": "orcamon-working-building.svg",
-    "clawd-working-typing.svg": "orcamon-working-typing.svg",
-    "clawd-headphones-groove.svg": "orcamon-working-juggling.svg",
-    "clawd-working-juggling.svg": "orcamon-working-juggling.svg",
-    "clawd-working-conducting.svg": "orcamon-working-conducting.svg",
-    "clawd-working-thinking.svg": "orcamon-thinking.svg",
-    "clawd-working-sweeping.svg": "orcamon-working-sweeping.svg",
-    "clawd-working-carrying.svg": "orcamon-working-carrying.svg",
-    "clawd-happy.svg": "orcamon-happy.svg",
-    "clawd-notification.svg": "orcamon-notification.svg",
-    "clawd-error.svg": "orcamon-error.svg"
+    "clawd-working-building.svg": "orcamon-working-building.apng",
+    "clawd-working-typing.svg": "orcamon-working-typing.apng",
+    "clawd-headphones-groove.svg": "orcamon-working-juggling.apng",
+    "clawd-working-juggling.svg": "orcamon-working-juggling.apng",
+    "clawd-working-conducting.svg": "orcamon-working-conducting.apng",
+    "clawd-working-thinking.svg": "orcamon-thinking.apng",
+    "clawd-working-sweeping.svg": "orcamon-working-sweeping.apng",
+    "clawd-working-carrying.svg": "orcamon-working-carrying.apng",
+    "clawd-happy.svg": "orcamon-happy.apng",
+    "clawd-notification.svg": "orcamon-notification.apng",
+    "clawd-error.svg": "orcamon-error.apng"
   },
   "hitBoxes": {
     "default": {
@@ -151,25 +151,25 @@
     }
   },
   "sleepingHitboxFiles": [
-    "orcamon-sleeping.svg",
-    "orcamon-dozing.svg",
-    "orcamon-collapsing.svg"
+    "orcamon-sleeping.apng",
+    "orcamon-dozing.apng",
+    "orcamon-collapsing.apng"
   ],
   "reactions": {
     "drag": {
-      "file": "orcamon-react-drag.svg"
+      "file": "orcamon-react-drag.apng"
     },
     "clickLeft": {
-      "file": "orcamon-react-left.svg",
+      "file": "orcamon-react-left.apng",
       "duration": 1800
     },
     "clickRight": {
-      "file": "orcamon-react-right.svg",
+      "file": "orcamon-react-right.apng",
       "duration": 1800
     },
     "double": {
       "files": [
-        "orcamon-react-double.svg"
+        "orcamon-react-double.apng"
       ],
       "duration": 2200
     }
@@ -179,31 +179,31 @@
     "offsetRatio": 0.486,
     "states": {
       "mini-idle": [
-        "orcamon-mini-idle.svg"
+        "orcamon-mini-idle.apng"
       ],
       "mini-peek": [
-        "orcamon-mini-peek.svg"
+        "orcamon-mini-peek.apng"
       ],
       "mini-working": [
-        "orcamon-mini-typing.svg"
+        "orcamon-mini-typing.apng"
       ],
       "mini-alert": [
-        "orcamon-mini-alert.svg"
+        "orcamon-mini-alert.apng"
       ],
       "mini-happy": [
-        "orcamon-mini-happy.svg"
+        "orcamon-mini-happy.apng"
       ],
       "mini-sleep": [
-        "orcamon-mini-sleep.svg"
+        "orcamon-mini-sleep.apng"
       ],
       "mini-enter": [
-        "orcamon-mini-enter.svg"
+        "orcamon-mini-enter.apng"
       ],
       "mini-enter-sleep": [
-        "orcamon-mini-enter-sleep.svg"
+        "orcamon-mini-enter-sleep.apng"
       ],
       "mini-crabwalk": [
-        "orcamon-mini-swim.svg"
+        "orcamon-mini-swim.apng"
       ]
     },
     "timings": {

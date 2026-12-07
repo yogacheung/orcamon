@@ -792,7 +792,7 @@ describe("tick adaptive polling", () => {
 
     ctx = makeCtx(theme, statesSeen);
     ctx.currentState = "mini-idle";
-    ctx.currentSvg = "orcamon-mini-idle.svg";
+    ctx.currentSvg = "orcamon-mini-idle.apng";
     ctx.miniMode = true;
     ctx.lowPowerIdlePaused = true;
     tickApi = loader.initTick(ctx);
@@ -809,7 +809,7 @@ describe("tick adaptive polling", () => {
 
     ctx = makeCtx(theme, statesSeen);
     ctx.currentState = "mini-peek";
-    ctx.currentSvg = "orcamon-mini-idle.svg";
+    ctx.currentSvg = "orcamon-mini-idle.apng";
     ctx.miniMode = true;
     ctx.lowPowerIdlePaused = true;
     tickApi = loader.initTick(ctx);

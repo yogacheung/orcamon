@@ -51,37 +51,37 @@ describe("display_svg session hints (updateSession path)", () => {
   }
 
   it("uses allowlisted display_svg for working state", () => {
-    api.updateSession("c1", "working", "PreToolUse", baseOpts({ displayHint: "orcamon-working-building.svg" }));
-    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-building.svg");
+    api.updateSession("c1", "working", "PreToolUse", baseOpts({ displayHint: "orcamon-working-building.apng" }));
+    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-building.apng");
   });
 
   it("falls back to getWorkingSvg when no hint", () => {
     api.updateSession("c1", "working", "PreToolUse", baseOpts());
-    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-typing.svg");
+    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-typing.apng");
   });
 
   it("ignores non-allowlisted svg and falls back", () => {
     api.updateSession("c1", "working", "PreToolUse", baseOpts({ displayHint: "evil.svg" }));
-    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-typing.svg");
+    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-typing.apng");
   });
 
   it("picks the most recently updated session among working sessions", async () => {
-    api.updateSession("a", "working", "PreToolUse", baseOpts({ cwd: "/a", displayHint: "orcamon-working-building.svg" }));
+    api.updateSession("a", "working", "PreToolUse", baseOpts({ cwd: "/a", displayHint: "orcamon-working-building.apng" }));
     await new Promise((r) => setTimeout(r, 5));
     api.updateSession("b", "working", "PostToolUse", baseOpts({ cwd: "/b", displayHint: "clawd-idle-reading.svg" }));
     assert.strictEqual(api.getSvgOverride("working"), "clawd-idle-reading.svg");
   });
 
   it("clears hint when display_svg is null", () => {
-    api.updateSession("c1", "working", "PreToolUse", baseOpts({ displayHint: "orcamon-working-building.svg" }));
-    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-building.svg");
+    api.updateSession("c1", "working", "PreToolUse", baseOpts({ displayHint: "orcamon-working-building.apng" }));
+    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-building.apng");
     api.updateSession("c1", "working", "PostToolUse", baseOpts({ displayHint: null }));
-    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-typing.svg");
+    assert.strictEqual(api.getSvgOverride("working"), "orcamon-working-typing.apng");
   });
 
   it("applies thinking hint for thinking state", () => {
-    api.updateSession("c1", "thinking", "AfterAgentThought", baseOpts({ displayHint: "orcamon-thinking.svg" }));
-    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.svg");
+    api.updateSession("c1", "thinking", "AfterAgentThought", baseOpts({ displayHint: "orcamon-thinking.apng" }));
+    assert.strictEqual(api.getSvgOverride("thinking"), "orcamon-thinking.apng");
   });
 
   it("shows painting for /design and heart eyes at its Claude Stop", async () => {
@@ -257,7 +257,7 @@ describe("Claude design turn continuity", () => {
       assert.notStrictEqual(api.getCurrentSvg(), "clawd-heart-eyes.svg");
       api.updateSession("design", "working", "PreToolUse", claude);
       api.updateSession("design", "attention", "Stop", claude);
-      assert.strictEqual(api.getCurrentSvg(), "orcamon-happy.svg");
+      assert.strictEqual(api.getCurrentSvg(), "orcamon-happy.apng");
     });
   }
 
@@ -266,7 +266,7 @@ describe("Claude design turn continuity", () => {
     api.updateSession("design", "notification", "Notification", claude);
     api.updateSession("design", "thinking", "UserPromptSubmit", { ...claude, displayHint: null });
     assert.strictEqual(api.sessions.get("design").displayHint, null);
-    assert.strictEqual(api.getCurrentSvg(), "orcamon-thinking.svg");
+    assert.strictEqual(api.getCurrentSvg(), "orcamon-thinking.apng");
     startDesign();
     api.updateSession("design", "notification", "Notification", { ...claude, displayHint: null });
     assert.strictEqual(api.sessions.get("design").displayHint, null);
@@ -291,7 +291,7 @@ describe("Claude design turn continuity", () => {
 
   it("does not retain an ordinary per-tool visual hint across a notification", () => {
     api.updateSession("tool", "working", "PreToolUse", {
-      ...claude, displayHint: "orcamon-working-building.svg",
+      ...claude, displayHint: "orcamon-working-building.apng",
     });
     api.updateSession("tool", "notification", "Notification", claude);
     assert.strictEqual(api.sessions.get("tool").displayHint, null);
@@ -302,9 +302,9 @@ describe("multi-file thinking / working pools", () => {
   let api;
   let random;
   const opts = { cwd: "/tmp", editor: "cursor", agentPid: process.pid, agentId: "cursor-agent" };
-  const THINKING = ["orcamon-thinking.svg", "clawd-idle-reading.svg", "clawd-working-debugger.svg"];
-  const ONE_SESSION = ["orcamon-working-typing.svg", "orcamon-working-building.svg"];
-  const TWO_SESSIONS = ["orcamon-working-juggling.svg", "orcamon-working-conducting.svg"];
+  const THINKING = ["orcamon-thinking.apng", "clawd-idle-reading.svg", "clawd-working-debugger.svg"];
+  const ONE_SESSION = ["orcamon-working-typing.apng", "orcamon-working-building.apng"];
+  const TWO_SESSIONS = ["orcamon-working-juggling.apng", "orcamon-working-conducting.apng"];
 
   function poolTheme() {
     const theme = structuredClone(_defaultTheme);
@@ -388,9 +388,9 @@ describe("multi-file thinking / working pools", () => {
     );
     api = require("../src/state")(ctx);
     api.updateSession("s1", "thinking", "UserPromptSubmit", opts);
-    assert.strictEqual(api.getCurrentSvg(), "orcamon-thinking.svg");
+    assert.strictEqual(api.getCurrentSvg(), "orcamon-thinking.apng");
     api.updateSession("s1", "working", "PreToolUse", opts);
-    assert.strictEqual(api.getCurrentSvg(), "orcamon-working-typing.svg");
+    assert.strictEqual(api.getCurrentSvg(), "orcamon-working-typing.apng");
     assert.strictEqual(random.mock.callCount(), 0);
   });
 });

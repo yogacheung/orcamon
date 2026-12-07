@@ -54,13 +54,13 @@ describe("Codex delegated children x temporary-chat collapse", () => {
     assert.equal(isHudSession(row()), true);
     assert.equal(state.resolveDisplayState(), "juggling");
     assert.equal(state.getCurrentState(), "juggling");
-    assert.equal(state.getSvgOverride("juggling"), "orcamon-working-conducting.svg");
+    assert.equal(state.getSvgOverride("juggling"), "orcamon-working-conducting.apng");
 
     assert.equal(child("stop", rawSecondChild), true);
     assert.equal(row().activeSubagentCount, 1);
     assert.equal(isHudSession(row()), true);
     assert.equal(state.resolveDisplayState(), "juggling");
-    assert.equal(state.getSvgOverride("juggling"), "orcamon-working-juggling.svg");
+    assert.equal(state.getSvgOverride("juggling"), "orcamon-working-juggling.apng");
 
     assert.equal(child("stop"), true);
     assert.equal(row().activeSubagentCount, 0);

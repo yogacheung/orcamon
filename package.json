@@ -1,6 +1,6 @@
 {
   "name": "orcamon",
-  "version": "1.0.0",
+  "version": "1.7.0",
   "description": "Orcamon — a biomechanical cyber-orca desktop pet that reacts to your AI coding agents in real time.",
   "main": "src/main.js",
   "scripts": {
