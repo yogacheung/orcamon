@@ -294,7 +294,7 @@ function registerOmpExtension(options = {}) {
   const parentExists = dirExists(parentDir, fsImpl);
   if (!parentExists && !hasOmpCommand(options)) {
     if (!options.silent) {
-      console.log("Clawd: OMP not found - skipping OMP extension registration");
+      console.log("Orcamon: OMP not found - skipping OMP extension registration");
     }
     return { installed: false, skipped: true, updated: false, reason: "omp-not-found", extensionDir };
   }
@@ -313,11 +313,11 @@ function registerOmpExtension(options = {}) {
       removedOwnCopy = true;
     }
     if (!options.silent) {
-      console.log(`Clawd: ${standaloneBridge} already bridges OMP - skipping`);
+      console.log(`Orcamon: ${standaloneBridge} already bridges OMP - skipping`);
       if (removedOwnCopy) {
-        console.log(`  Removed Clawd's own copy at ${extensionDir} so OMP does not report every event twice`);
+        console.log(`  Removed Orcamon's own copy at ${extensionDir} so OMP does not report every event twice`);
       }
-      console.log("  Remove it first if you want Clawd to manage the integration instead.");
+      console.log("  Remove it first if you want Orcamon to manage the integration instead.");
     }
     return {
       installed: false,
@@ -333,7 +333,7 @@ function registerOmpExtension(options = {}) {
   const extensionExists = dirExists(extensionDir, fsImpl);
   if (extensionExists && !isManagedMarker(readJsonIfPresent(markerPath, fsImpl))) {
     if (!options.silent) {
-      console.log(`Clawd: ${extensionDir} exists but is not Clawd-managed - skipping`);
+      console.log(`Orcamon: ${extensionDir} exists but is not Orcamon-managed - skipping`);
     }
     return { installed: false, skipped: true, updated: false, reason: "unmanaged-existing-extension", extensionDir };
   }
@@ -349,7 +349,7 @@ function registerOmpExtension(options = {}) {
   writeJsonAtomic(markerPath, buildMarker());
 
   if (!options.silent) {
-    console.log(`Clawd OMP extension -> ${extensionDir}`);
+    console.log(`Orcamon OMP extension -> ${extensionDir}`);
     console.log(updated ? "  Installed or updated" : "  Already up to date");
   }
 
@@ -362,15 +362,15 @@ function unregisterOmpExtension(options = {}) {
   const markerPath = path.join(extensionDir, MARKER_FILE);
   const marker = readJsonIfPresent(markerPath, fsImpl);
   if (!dirExists(extensionDir, fsImpl)) {
-    if (!options.silent) console.log("Clawd: OMP extension is not installed");
+    if (!options.silent) console.log("Orcamon: OMP extension is not installed");
     return { removed: false, skipped: true, reason: "missing", extensionDir };
   }
   if (!isManagedMarker(marker)) {
-    if (!options.silent) console.log(`Clawd: ${extensionDir} is not Clawd-managed - skipping uninstall`);
+    if (!options.silent) console.log(`Orcamon: ${extensionDir} is not Orcamon-managed - skipping uninstall`);
     return { removed: false, skipped: true, reason: "unmanaged-existing-extension", extensionDir };
   }
   fsImpl.rmSync(extensionDir, { recursive: true, force: true });
-  if (!options.silent) console.log(`Clawd: removed OMP extension from ${extensionDir}`);
+  if (!options.silent) console.log(`Orcamon: removed OMP extension from ${extensionDir}`);
   return { removed: true, skipped: false, extensionDir };
 }
 

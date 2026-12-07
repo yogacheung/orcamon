@@ -99,7 +99,7 @@ function createShortcutRuntime(options = {}) {
       }
       if (!ok) {
         reportFailure(actionId, "system conflict");
-        console.warn(`Clawd: failed to register shortcut ${actionId}: ${accelerator}`);
+        console.warn(`Orcamon: failed to register shortcut ${actionId}: ${accelerator}`);
         continue;
       }
       clearFailure(actionId);

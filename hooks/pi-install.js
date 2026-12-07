@@ -160,7 +160,7 @@ function registerPiExtension(options = {}) {
   const parentExists = dirExists(parentDir, fsImpl);
   if (!parentExists && !hasPiCommand(options)) {
     if (!options.silent) {
-      console.log("Clawd: Pi not found - skipping Pi extension registration");
+      console.log("Orcamon: Pi not found - skipping Pi extension registration");
     }
     return { installed: false, skipped: true, updated: false, reason: "pi-not-found", extensionDir };
   }
@@ -168,7 +168,7 @@ function registerPiExtension(options = {}) {
   const extensionExists = dirExists(extensionDir, fsImpl);
   if (extensionExists && !isManagedMarker(readJsonIfPresent(markerPath, fsImpl))) {
     if (!options.silent) {
-      console.log(`Clawd: ${extensionDir} exists but is not Clawd-managed - skipping`);
+      console.log(`Orcamon: ${extensionDir} exists but is not Orcamon-managed - skipping`);
     }
     return { installed: false, skipped: true, updated: false, reason: "unmanaged-existing-extension", extensionDir };
   }
@@ -184,7 +184,7 @@ function registerPiExtension(options = {}) {
   writeJsonAtomic(markerPath, buildMarker());
 
   if (!options.silent) {
-    console.log(`Clawd Pi extension -> ${extensionDir}`);
+    console.log(`Orcamon Pi extension -> ${extensionDir}`);
     console.log(updated ? "  Installed or updated" : "  Already up to date");
   }
 
@@ -197,15 +197,15 @@ function unregisterPiExtension(options = {}) {
   const markerPath = path.join(extensionDir, MARKER_FILE);
   const marker = readJsonIfPresent(markerPath, fsImpl);
   if (!dirExists(extensionDir, fsImpl)) {
-    if (!options.silent) console.log("Clawd: Pi extension is not installed");
+    if (!options.silent) console.log("Orcamon: Pi extension is not installed");
     return { removed: false, skipped: true, reason: "missing", extensionDir };
   }
   if (!isManagedMarker(marker)) {
-    if (!options.silent) console.log(`Clawd: ${extensionDir} is not Clawd-managed - skipping uninstall`);
+    if (!options.silent) console.log(`Orcamon: ${extensionDir} is not Orcamon-managed - skipping uninstall`);
     return { removed: false, skipped: true, reason: "unmanaged-existing-extension", extensionDir };
   }
   fsImpl.rmSync(extensionDir, { recursive: true, force: true });
-  if (!options.silent) console.log(`Clawd: removed Pi extension from ${extensionDir}`);
+  if (!options.silent) console.log(`Orcamon: removed Pi extension from ${extensionDir}`);
   return { removed: true, skipped: false, extensionDir };
 }
 

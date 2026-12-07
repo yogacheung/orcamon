@@ -450,7 +450,7 @@ function registerCursorHooks(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd Cursor hooks → ${hooksPath}`);
+    console.log(`Orcamon Cursor hooks → ${hooksPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
   }
 
@@ -531,7 +531,7 @@ function unregisterCursorHooks(options = {}) {
     }
     backupPath = writeJsonAtomicWithBackup(hooksPath, settings, options);
   }
-  if (!options.silent) console.log(`Clawd Cursor hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon Cursor hooks removed: ${removed}`);
   const result = { removed, changed, hooksPath };
   if (options.backup === true) result.backupPath = backupPath;
   return result;

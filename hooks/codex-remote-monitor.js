@@ -1465,7 +1465,7 @@ function poll(options = {}) {
 }
 
 function main() {
-  console.log(`Clawd Codex remote monitor started`);
+  console.log(`Orcamon Codex remote monitor started`);
   console.log(`  Session dir: ${resolveCodexSessionDir()}`);
   console.log(`  Poll interval: ${POLL_INTERVAL_MS}ms`);
   if (preferredPort) console.log(`  Preferred port: ${preferredPort}`);

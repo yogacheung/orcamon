@@ -226,7 +226,7 @@ function registerQwenWorkHooks(options = {}) {
   // Skip if ~/.QwenWorkCN/ doesn't exist (QwenWork not installed / not initialized).
   const qwenworkDir = path.dirname(settingsPath);
   if (!options.settingsPath && !fs.existsSync(qwenworkDir)) {
-    if (!options.silent) console.log("Clawd: ~/.QwenWorkCN/ not found — skipping QwenWork hook registration");
+    if (!options.silent) console.log("Orcamon: ~/.QwenWorkCN/ not found — skipping QwenWork hook registration");
     return { added: 0, skipped: 0, updated: 0 };
   }
 
@@ -280,7 +280,7 @@ function registerQwenWorkHooks(options = {}) {
   if (changed) writeJsonAtomic(settingsPath, settings);
 
   if (!options.silent) {
-    console.log(`Clawd QwenWork hooks → ${settingsPath}`);
+    console.log(`Orcamon QwenWork hooks → ${settingsPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
   }
 
@@ -359,7 +359,7 @@ function unregisterQwenWorkHooks(options = {}) {
 
   let backupPath = null;
   if (changed) backupPath = writeJsonAtomicWithBackup(settingsPath, settings, options);
-  if (!options.silent) console.log(`Clawd QwenWork hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon QwenWork hooks removed: ${removed}`);
   const result = { removed, changed, settingsPath };
   if (options.backup === true) result.backupPath = backupPath;
   return result;

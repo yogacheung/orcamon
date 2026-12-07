@@ -229,7 +229,7 @@ function syncClawdAgentFromBuiltin(filePath, options = {}) {
       const fate = current
         ? `preserving existing ${path.basename(filePath)}`
         : "seeding minimal clawd agent (no prompt/tools/resources)";
-      console.warn(`Clawd: kiro-cli template generation failed — ${fate}. Reason: ${result.error?.message || "unknown"}`);
+      console.warn(`Orcamon: kiro-cli template generation failed — ${fate}. Reason: ${result.error?.message || "unknown"}`);
     }
     if (current) return { synced: true, changed: false };
     const minimal = {
@@ -274,7 +274,7 @@ function registerKiroHooks(options = {}) {
 
   // Skip if ~/.kiro/ doesn't exist (Kiro CLI not installed)
   if (!fs.existsSync(agentsDir)) {
-    if (!options.silent) console.log("Clawd: ~/.kiro/ not found — skipping Kiro hook registration");
+    if (!options.silent) console.log("Orcamon: ~/.kiro/ not found — skipping Kiro hook registration");
     return { added: 0, skipped: 0, updated: 0, files: [] };
   }
 
@@ -308,7 +308,7 @@ function registerKiroHooks(options = {}) {
         files.push(file);
       }
     } catch (err) {
-      if (!options.silent) console.warn(`Clawd: failed to process ${file}: ${err.message}`);
+      if (!options.silent) console.warn(`Orcamon: failed to process ${file}: ${err.message}`);
     }
   }
 
@@ -321,7 +321,7 @@ function registerKiroHooks(options = {}) {
     const syncResult = seedFn(clawdPath, options);
     clawdTemplateChanged = !!(syncResult && syncResult.changed);
   } catch (err) {
-    if (!options.silent) console.warn(`Clawd: failed to sync ${CLAWD_AGENT_NAME}.json from ${BUILTIN_DEFAULT_AGENT}: ${err.message}`);
+    if (!options.silent) console.warn(`Orcamon: failed to sync ${CLAWD_AGENT_NAME}.json from ${BUILTIN_DEFAULT_AGENT}: ${err.message}`);
   }
   try {
     const result = injectHooksIntoFile(clawdPath, options);
@@ -332,17 +332,17 @@ function registerKiroHooks(options = {}) {
       files.push(result.created ? `${CLAWD_AGENT_NAME}.json (created)` : `${CLAWD_AGENT_NAME}.json`);
     }
   } catch (err) {
-    if (!options.silent) console.warn(`Clawd: failed to sync ${CLAWD_AGENT_NAME}.json: ${err.message}`);
+    if (!options.silent) console.warn(`Orcamon: failed to sync ${CLAWD_AGENT_NAME}.json: ${err.message}`);
   }
 
   if (!options.silent) {
     if (files.length > 0) {
-      console.log(`Clawd: Kiro hooks injected into ${files.length} agent config(s): ${files.join(", ")}`);
+      console.log(`Orcamon: Kiro hooks injected into ${files.length} agent config(s): ${files.join(", ")}`);
       console.log(`  Added: ${totalAdded}, updated: ${totalUpdated}, skipped: ${totalSkipped}`);
     } else {
-      console.log("Clawd: all Kiro agent configs already up to date");
+      console.log("Orcamon: all Kiro agent configs already up to date");
     }
-    console.log(`Clawd: use "kiro-cli --agent ${CLAWD_AGENT_NAME}" or run "/agent swap ${CLAWD_AGENT_NAME}" inside Kiro to enable hooks`);
+    console.log(`Orcamon: use "kiro-cli --agent ${CLAWD_AGENT_NAME}" or run "/agent swap ${CLAWD_AGENT_NAME}" inside Kiro to enable hooks`);
   }
 
   return { added: totalAdded, skipped: totalSkipped, updated: totalUpdated, files };
@@ -386,7 +386,7 @@ function unregisterKiroHooks(options = {}) {
   const agentsDir = options.agentsDir || path.join(homeDir, ".kiro", "agents");
 
   if (!fs.existsSync(agentsDir)) {
-    if (!options.silent) console.log("Clawd: ~/.kiro/ not found - skipping Kiro hook cleanup");
+    if (!options.silent) console.log("Orcamon: ~/.kiro/ not found - skipping Kiro hook cleanup");
     return { removed: 0, changed: false, files: [], warnings: [], agentsDir };
   }
 
@@ -432,7 +432,7 @@ function unregisterKiroHooks(options = {}) {
 
   const retainedClawdAgent = fs.existsSync(path.join(agentsDir, `${CLAWD_AGENT_NAME}.json`));
   if (!options.silent) {
-    console.log(`Clawd Kiro hooks removed: ${removed}`);
+    console.log(`Orcamon Kiro hooks removed: ${removed}`);
     for (const warning of warnings) console.warn(`  Warning: ${warning}`);
   }
   const result = { removed, changed, files, warnings, agentsDir, retainedClawdAgent };

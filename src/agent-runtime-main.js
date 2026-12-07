@@ -634,7 +634,7 @@ function createAgentRuntimeMain(options = {}) {
       codexArchiveTrackers.set(profile.id, tracker);
       return tracker;
     } catch (err) {
-      logWarn("Clawd: Codex archive tracker not started:", err && err.message);
+      logWarn("Orcamon: Codex archive tracker not started:", err && err.message);
       return null;
     }
   }
@@ -1526,7 +1526,7 @@ function createAgentRuntimeMain(options = {}) {
       codexMonitors.set(profile.id, monitor);
       return monitor;
     } catch (err) {
-      logWarn(`Clawd: ${profile.label} log monitor not started:`, err && err.message);
+      logWarn(`Orcamon: ${profile.label} log monitor not started:`, err && err.message);
       return null;
     }
   }
@@ -1536,7 +1536,7 @@ function createAgentRuntimeMain(options = {}) {
       try {
         codexMonitors.get(profile.id)?.start();
       } catch (err) {
-        logWarn(`Clawd: ${profile.label} log monitor not started:`, err && err.message);
+        logWarn(`Orcamon: ${profile.label} log monitor not started:`, err && err.message);
       }
     }
   }

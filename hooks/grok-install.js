@@ -544,7 +544,7 @@ function registerGrokHooks(options = {}) {
   const fsImpl = options.fs || fs;
 
   if (!options.configPath && !options.force && !fsImpl.existsSync(grokHome)) {
-    if (!options.silent) console.log("Clawd: Grok home directory not found — skipping hook registration");
+    if (!options.silent) console.log("Orcamon: Grok home directory not found — skipping hook registration");
     return { status: "skipped", reason: "grok-home-missing", added: 0, skipped: 0, updated: 0, configPath, grokHome };
   }
 
@@ -554,7 +554,7 @@ function registerGrokHooks(options = {}) {
   const warnings = previewWarnings(configPath, fsImpl);
   if (warnings.length > 0) {
     if (!options.silent) {
-      for (const warning of warnings) console.warn(`Clawd: ${warning}`);
+      for (const warning of warnings) console.warn(`Orcamon: ${warning}`);
     }
     return {
       status: "needs-review",
@@ -614,7 +614,7 @@ function registerGrokHooks(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd Grok hooks → ${configPath}`);
+    console.log(`Orcamon Grok hooks → ${configPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
   }
   const result = { added, skipped, updated, changed, configPath, grokHome, warnings };
@@ -677,7 +677,7 @@ function unregisterGrokHooks(options = {}) {
   const configPath = resolveGrokConfigPath(options);
   const fsImpl = options.fs || fs;
   if (!fsImpl.existsSync(configPath)) {
-    if (!options.silent) console.log("Clawd Grok hooks removed: 0");
+    if (!options.silent) console.log("Orcamon Grok hooks removed: 0");
     return { removed: 0, changed: false, configPath };
   }
 
@@ -695,7 +695,7 @@ function unregisterGrokHooks(options = {}) {
   }
   // Never delete a foreign file, even on uninstall.
   if (!documentHasMarker(doc)) {
-    if (!options.silent) console.log("Clawd Grok hooks removed: 0 (foreign file preserved)");
+    if (!options.silent) console.log("Orcamon Grok hooks removed: 0 (foreign file preserved)");
     return { removed: 0, changed: false, configPath };
   }
   // Fail closed on malformed touched shapes: an owned file must never be
@@ -719,7 +719,7 @@ function unregisterGrokHooks(options = {}) {
   }
 
   if (!changed) {
-    if (!options.silent) console.log("Clawd Grok hooks removed: 0");
+    if (!options.silent) console.log("Orcamon Grok hooks removed: 0");
     return { removed: 0, changed: false, configPath };
   }
 
@@ -737,7 +737,7 @@ function unregisterGrokHooks(options = {}) {
     }
   }
 
-  if (!options.silent) console.log(`Clawd Grok hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon Grok hooks removed: ${removed}`);
   return { removed, changed: true, configPath, deletedFile: canDelete, canDelete, backupPath };
 }
 

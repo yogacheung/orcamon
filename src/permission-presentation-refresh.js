@@ -18,7 +18,7 @@ module.exports = function createPermissionPresentationRefresh(options = {}) {
         else state?.emitSessionSnapshot?.();
       } catch (error) {
         if (typeof options.onError === "function") options.onError(error);
-        else console.warn("Clawd: permission presentation refresh failed:", error);
+        else console.warn("Orcamon: permission presentation refresh failed:", error);
       }
     });
   };

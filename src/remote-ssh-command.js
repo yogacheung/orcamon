@@ -16,7 +16,7 @@ function encodeMultilineShellCommand(command) {
   }
   if (!MULTILINE_RX.test(command)) return command;
   const encoded = Buffer.from(command, "utf8").toString("base64");
-  return `sh -c 'd=${encoded}; for o in -d -D --decode; do s=$(printf %s "$d" | base64 $o 2>/dev/null) && [ -n "$s" ] && exec sh -c "$s"; done; echo "Clawd: cannot decode remote command (base64 -d/-D/--decode)" >&2; exit ${REMOTE_COMMAND_DECODE_EXIT}'`;
+  return `sh -c 'd=${encoded}; for o in -d -D --decode; do s=$(printf %s "$d" | base64 $o 2>/dev/null) && [ -n "$s" ] && exec sh -c "$s"; done; echo "Orcamon: cannot decode remote command (base64 -d/-D/--decode)" >&2; exit ${REMOTE_COMMAND_DECODE_EXIT}'`;
 }
 
 // buildSshArgs puts the destination before the remote command, so only the

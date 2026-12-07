@@ -92,7 +92,7 @@ function normalizeCodexProfileConfig(config, options = {}) {
   }];
   const failClosed = () => {
     if (typeof options.logWarn === "function") {
-      options.logWarn("Clawd: local Codex profile config is invalid; using the default profile only.");
+      options.logWarn("Orcamon: local Codex profile config is invalid; using the default profile only.");
     }
     return profiles.map(Object.freeze);
   };
@@ -159,7 +159,7 @@ function loadCodexProfiles(options = {}) {
   } catch (error) {
     if (!error || error.code !== "ENOENT") {
       if (typeof options.logWarn === "function") {
-        options.logWarn("Clawd: local Codex profile config is invalid; using the default profile only.");
+        options.logWarn("Orcamon: local Codex profile config is invalid; using the default profile only.");
       }
     }
     config = null;

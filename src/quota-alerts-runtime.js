@@ -20,7 +20,7 @@ function createQuotaAlertsRuntime(options) {
         recoveryEnabled: prefs.quotaRecoveryAlertsEnabled,
         suppressed: options.getDoNotDisturb(),
       });
-    } catch { options.logWarn?.("Clawd: quota alerts could not inspect usage"); }
+    } catch { options.logWarn?.("Orcamon: quota alerts could not inspect usage"); }
   }
   function start() {
     if (started || disposed) return;

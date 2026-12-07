@@ -91,7 +91,7 @@ function registerWorkBuddyHooks(options = {}) {
   // Skip if neither current nor legacy WorkBuddy config directory exists.
   const workbuddyDir = path.dirname(settingsPath);
   if (!options.settingsPath && !fs.existsSync(workbuddyDir)) {
-    if (!options.silent) console.log("Clawd: WorkBuddy config directory not found — skipping hook registration");
+    if (!options.silent) console.log("Orcamon: WorkBuddy config directory not found — skipping hook registration");
     return { added: 0, skipped: 0, updated: 0, settingsPath };
   }
 
@@ -229,21 +229,21 @@ function registerWorkBuddyHooks(options = {}) {
       } catch (err) {
         if (err && err.code === "INVALID_JSON") {
           migrationSkippedPaths.push(inactivePath);
-          if (!options.silent) console.warn(`Clawd: skipped invalid inactive WorkBuddy config ${inactivePath}`);
+          if (!options.silent) console.warn(`Orcamon: skipped invalid inactive WorkBuddy config ${inactivePath}`);
         } else {
           migrationFailedPaths.push({
             settingsPath: inactivePath,
             code: err && err.code ? err.code : "UNKNOWN",
             message: err && err.message ? err.message : String(err),
           });
-          if (!options.silent) console.warn(`Clawd: could not clean inactive WorkBuddy config ${inactivePath}`);
+          if (!options.silent) console.warn(`Orcamon: could not clean inactive WorkBuddy config ${inactivePath}`);
         }
       }
     }
   }
 
   if (!options.silent) {
-    console.log(`Clawd WorkBuddy hooks → ${settingsPath}`);
+    console.log(`Orcamon WorkBuddy hooks → ${settingsPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
   }
 
@@ -324,7 +324,7 @@ function unregisterWorkBuddyHooks(options = {}) {
   const results = uniquePaths.map((settingsPath) => unregisterWorkBuddyHooksAtPath(settingsPath, options));
   const removed = results.reduce((sum, result) => sum + (result.removed || 0), 0);
   const changed = results.some((result) => result.changed);
-  if (!options.silent) console.log(`Clawd WorkBuddy hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon WorkBuddy hooks removed: ${removed}`);
   const primary = results.find((result) => result.changed) || results[0];
   const aggregate = {
     removed,

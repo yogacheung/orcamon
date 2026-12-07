@@ -379,7 +379,7 @@ function registerAntigravityHooks(options = {}) {
   const configPath = options.configPath || path.join(homeDir, ".gemini", "config", "hooks.json");
 
   if (!options.configPath && !hasAntigravityConfig(homeDir)) {
-    if (!options.silent) console.log("Clawd: Antigravity config not found - skipping Antigravity hook registration");
+    if (!options.silent) console.log("Orcamon: Antigravity config not found - skipping Antigravity hook registration");
     return { installed: false, added: 0, updated: 0, skipped: 0, configPath };
   }
 
@@ -420,7 +420,7 @@ function registerAntigravityHooks(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd Antigravity hooks -> ${configPath}`);
+    console.log(`Orcamon Antigravity hooks -> ${configPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
   }
 
@@ -446,7 +446,7 @@ function unregisterAntigravityHooks(options = {}) {
 
   delete settings[HOOK_GROUP_ID];
   const backupPath = writeJsonAtomicWithBackup(configPath, settings, options);
-  if (!options.silent) console.log(`Clawd Antigravity hook group removed -> ${configPath}`);
+  if (!options.silent) console.log(`Orcamon Antigravity hook group removed -> ${configPath}`);
   const result = { installed: true, removed: 1, changed: true, configPath };
   if (options.backup === true) result.backupPath = backupPath;
   return result;
@@ -510,7 +510,7 @@ function registerAntigravityStatusline(options = {}) {
   const settingsPath = options.settingsPath || path.join(homeDir, ".gemini", "antigravity-cli", "settings.json");
 
   if (!options.settingsPath && !hasAntigravityStatuslineSettings(homeDir)) {
-    if (!options.silent) console.log("Clawd: Antigravity CLI settings not found - skipping statusline registration");
+    if (!options.silent) console.log("Orcamon: Antigravity CLI settings not found - skipping statusline registration");
     return { installed: false, changed: false, skippedExisting: false, settingsPath };
   }
 
@@ -519,7 +519,7 @@ function registerAntigravityStatusline(options = {}) {
   const existingIsOurs = !!(existing && typeof existing.command === "string" && existing.command.includes(STATUSLINE_MARKER));
 
   if (existing && !existingIsOurs) {
-    if (!options.silent) console.log(`Clawd: existing Antigravity statusline detected at ${settingsPath} - leaving it in place`);
+    if (!options.silent) console.log(`Orcamon: existing Antigravity statusline detected at ${settingsPath} - leaving it in place`);
     return { installed: true, changed: false, skippedExisting: true, settingsPath };
   }
 
@@ -538,7 +538,7 @@ function registerAntigravityStatusline(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd Antigravity statusline -> ${settingsPath}${changed ? " (updated)" : " (already up to date)"}`);
+    console.log(`Orcamon Antigravity statusline -> ${settingsPath}${changed ? " (updated)" : " (already up to date)"}`);
   }
 
   return { installed: true, changed, skippedExisting: false, settingsPath };
@@ -557,7 +557,7 @@ function unregisterAntigravityStatusline(options = {}) {
 
   delete settings.statusLine;
   const backupPath = writeJsonAtomicWithBackup(settingsPath, settings, options);
-  if (!options.silent) console.log(`Clawd Antigravity statusline removed -> ${settingsPath}`);
+  if (!options.silent) console.log(`Orcamon Antigravity statusline removed -> ${settingsPath}`);
   const result = { installed: true, removed: 1, changed: true, settingsPath };
   if (options.backup === true) result.backupPath = backupPath;
   return result;

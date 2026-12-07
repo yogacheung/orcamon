@@ -1602,10 +1602,10 @@ function backupInvalidPrefs(prefsPath, reason) {
   try {
     const bak = prefsPath + ".bak";
     fs.copyFileSync(prefsPath, bak);
-    console.warn(`Clawd: invalid prefs file backed up to ${bak}:`, reason);
+    console.warn(`Orcamon: invalid prefs file backed up to ${bak}:`, reason);
     return true;
   } catch (bakErr) {
-    console.warn("Clawd: invalid prefs file backup failed:", reason, bakErr.message);
+    console.warn("Orcamon: invalid prefs file backup failed:", reason, bakErr.message);
     return false;
   }
 }
@@ -1654,7 +1654,7 @@ function load(prefsPath) {
     // No backup is attempted on this path: copyFileSync would read the same
     // unreadable file, so it could only fail and emit a second warning.
     console.warn(
-      "Clawd: prefs file could not be read — keeping defaults in memory and refusing to overwrite it:",
+      "Orcamon: prefs file could not be read — keeping defaults in memory and refusing to overwrite it:",
       err.message,
     );
     return { snapshot: getDefaults(), locked: true, recovered: true };
@@ -1714,7 +1714,7 @@ function load(prefsPath) {
   const incomingVersion = typeof raw.version === "number" ? raw.version : 0;
   if (incomingVersion > CURRENT_VERSION) {
     console.warn(
-      `Clawd: prefs file version ${incomingVersion} is newer than supported (${CURRENT_VERSION}). ` +
+      `Orcamon: prefs file version ${incomingVersion} is newer than supported (${CURRENT_VERSION}). ` +
       `Settings will be readable but not saved to avoid data loss.`
     );
     return { snapshot: validate(raw), locked: true, ...codexAuthorityMeta };

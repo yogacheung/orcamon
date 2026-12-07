@@ -315,7 +315,7 @@ function registerJsonc({ cfg, agentId, configPath, pluginDir, options = {} }) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd ${agentId} plugin → ${editedPath}`);
+    console.log(`Orcamon ${agentId} plugin → ${editedPath}`);
     if (created) console.log(`  Created ${cfg.configFileName}`);
     if (added) console.log(`  Registered: ${pluginDir}`);
     if (skipped) console.log(`  Already registered: ${pluginDir}`);
@@ -348,7 +348,7 @@ function unregisterJsonc({ cfg, agentId, configPath, pluginDir, options = {} }) 
   }
 
   const changed = removed > 0;
-  if (!options.silent) console.log(`Clawd ${agentId} plugin entries removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon ${agentId} plugin entries removed: ${removed}`);
   const result = { removed, changed, skipped: !changed, configPath, pluginDir };
   if (options.backup === true) {
     result.backupPath = backupPaths[0] || null;

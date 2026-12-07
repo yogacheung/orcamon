@@ -224,7 +224,7 @@ function registerQoderWorkHooks(options = {}) {
   // Skip if ~/.qoderwork/ doesn't exist (QoderWork not installed / not initialized).
   const qoderworkDir = path.dirname(settingsPath);
   if (!options.settingsPath && !fs.existsSync(qoderworkDir)) {
-    if (!options.silent) console.log("Clawd: ~/.qoderwork/ not found — skipping QoderWork hook registration");
+    if (!options.silent) console.log("Orcamon: ~/.qoderwork/ not found — skipping QoderWork hook registration");
     return { added: 0, skipped: 0, updated: 0 };
   }
 
@@ -271,7 +271,7 @@ function registerQoderWorkHooks(options = {}) {
   if (changed) writeJsonAtomic(settingsPath, settings);
 
   if (!options.silent) {
-    console.log(`Clawd QoderWork hooks → ${settingsPath}`);
+    console.log(`Orcamon QoderWork hooks → ${settingsPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
   }
 
@@ -341,7 +341,7 @@ function unregisterQoderWorkHooks(options = {}) {
   }
 
   if (changed) writeJsonAtomic(settingsPath, settings);
-  if (!options.silent) console.log(`Clawd QoderWork hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon QoderWork hooks removed: ${removed}`);
   return { removed };
 }
 

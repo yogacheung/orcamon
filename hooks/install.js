@@ -1741,7 +1741,7 @@ function registerHooks(options = {}) {
   if (!options.silent) {
     const versionLabel = versionInfo.status === "known" ? versionInfo.version : "unknown";
     const versionSource = versionInfo.source || "unavailable";
-    console.log(`Clawd hooks installed to ${writePath}`);
+    console.log(`Orcamon hooks installed to ${writePath}`);
     console.log(`  Claude Code version: ${versionLabel}`);
     console.log(`  Detection source: ${versionSource}`);
     if (versionInfo.status === "unknown") {
@@ -2067,7 +2067,7 @@ async function registerHooksAsync(options = {}) {
   if (!options.silent) {
     const versionLabel = versionInfo.status === "known" ? versionInfo.version : "unknown";
     const versionSource = versionInfo.source || "unavailable";
-    console.log(`Clawd hooks installed to ${writePath}`);
+    console.log(`Orcamon hooks installed to ${writePath}`);
     console.log(`  Claude Code version: ${versionLabel}`);
     console.log(`  Detection source: ${versionSource}`);
     if (versionInfo.status === "unknown") {
@@ -2501,7 +2501,7 @@ function registerClaudeStatusline(options = {}) {
   const remoteIdentity = requireRemoteInstallIdentity(options);
 
   if (!options.settingsPath && !hasClaudeSettingsDir(homeDir, options)) {
-    if (!options.silent) console.log("Clawd: Claude Code settings not found - skipping statusline registration");
+    if (!options.silent) console.log("Orcamon: Claude Code settings not found - skipping statusline registration");
     return { installed: false, changed: false, skippedExisting: false, settingsPath };
   }
 
@@ -2637,7 +2637,7 @@ function registerClaudeStatusline(options = {}) {
   const chainRequested = options.remote === true && options.chainExisting === true;
   const chainExplicitlyDisabled = options.remote === true && options.chainExisting === false;
   if (existing && !existingIsOurs && !chainRequested) {
-    if (!options.silent) console.log(`Clawd: existing Claude Code statusline detected at ${settingsPath} - leaving it in place`);
+    if (!options.silent) console.log(`Orcamon: existing Claude Code statusline detected at ${settingsPath} - leaving it in place`);
     return {
       installed: true, changed: false, skippedExisting: true, settingsPath,
       statuslineFingerprint: statuslineFingerprint(existing),
@@ -2663,7 +2663,7 @@ function registerClaudeStatusline(options = {}) {
       current.statusLine = chainedOriginal;
       writeJsonAtomic(writePath, current);
       try { fs.unlinkSync(sidecarPath); } catch {}
-      if (!options.silent) console.log(`Clawd: restored existing Claude Code statusline at ${settingsPath}`);
+      if (!options.silent) console.log(`Orcamon: restored existing Claude Code statusline at ${settingsPath}`);
       return {
         installed: true,
         changed: true,
@@ -2756,7 +2756,7 @@ function registerClaudeStatusline(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd Claude Code statusline -> ${settingsPath}${changed ? " (updated)" : " (already up to date)"}${chainActive ? " (chained)" : ""}`);
+    console.log(`Orcamon Claude Code statusline -> ${settingsPath}${changed ? " (updated)" : " (already up to date)"}${chainActive ? " (chained)" : ""}`);
   }
 
   return { installed: true, changed: changed || ownershipChanged, skippedExisting: false, chained: chainActive, settingsPath };
@@ -2842,7 +2842,7 @@ function unregisterClaudeStatusline(options = {}) {
   const ownerPath = ownership.mode === "remote" ? sidecarPath : plainOwnerPath;
   try { fs.unlinkSync(ownerPath); } catch {}
   if (!options.silent) {
-    console.log(`Clawd Claude Code statusline ${chained ? "restored chained original" : "removed"} -> ${settingsPath}`);
+    console.log(`Orcamon Claude Code statusline ${chained ? "restored chained original" : "removed"} -> ${settingsPath}`);
   }
   const result = { installed: true, removed: 1, changed: true, settingsPath };
   if (chained) result.restoredChained = true;
@@ -2954,7 +2954,7 @@ if (require.main === module) {
         registerHooks({ remote });
         if (remote && process.platform === "win32") {
           unregisterAutoStart();
-          console.log("  Removed Clawd auto-start hooks for Windows remote mode.");
+          console.log("  Removed Orcamon auto-start hooks for Windows remote mode.");
         }
         if (installStatusline) {
           // POSIX remote installs collect quota; local commands opt in only

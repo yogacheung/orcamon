@@ -292,14 +292,14 @@ function registerKiroCrewHooks(options = {}) {
   if (!options.silent) {
     if (added > 0 || updated > 0 || removedObsolete > 0) {
       console.log(
-        `Clawd: KiroCrew hooks registered in ${path.basename(hooksPath)} — ` +
+        `Orcamon: KiroCrew hooks registered in ${path.basename(hooksPath)} — ` +
           `added ${added}, updated ${updated}, skipped ${skipped}`
       );
       console.log(
-        "Clawd: start the KiroCrew gateway so the new hooks load (it reads hooks.json at startup)."
+        "Orcamon: start the KiroCrew gateway so the new hooks load (it reads hooks.json at startup)."
       );
     } else {
-      console.log("Clawd: KiroCrew hooks already up to date");
+      console.log("Orcamon: KiroCrew hooks already up to date");
     }
   }
 
@@ -317,7 +317,7 @@ function unregisterKiroCrewHooks(options = {}) {
 
   if (!fs.existsSync(crewDir)) {
     if (!options.silent) {
-      console.log("Clawd: KiroCrew home not found — nothing to remove");
+      console.log("Orcamon: KiroCrew home not found — nothing to remove");
     }
     return { status: "ok", removed: 0, changed: false, registrationRemoved: true, hooksPath, gatewayRunning: false };
   }
@@ -357,9 +357,9 @@ function unregisterKiroCrewHooks(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd: KiroCrew hooks removed: ${removed}`);
+    console.log(`Orcamon: KiroCrew hooks removed: ${removed}`);
     if (changed) {
-      console.log("Clawd: start the KiroCrew gateway so the removal takes effect (it reads hooks.json at startup).");
+      console.log("Orcamon: start the KiroCrew gateway so the removal takes effect (it reads hooks.json at startup).");
     }
   }
 

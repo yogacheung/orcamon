@@ -187,7 +187,7 @@ function registerGeminiHooks(options = {}) {
   // Skip if ~/.gemini/ doesn't exist (Gemini CLI not installed)
   const geminiDir = path.dirname(settingsPath);
   if (!options.settingsPath && !fs.existsSync(geminiDir)) {
-    if (!options.silent) console.log("Clawd: ~/.gemini/ not found — skipping Gemini hook registration");
+    if (!options.silent) console.log("Orcamon: ~/.gemini/ not found — skipping Gemini hook registration");
     return { added: 0, skipped: 0, updated: 0 };
   }
 
@@ -248,7 +248,7 @@ function registerGeminiHooks(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd Gemini hooks → ${settingsPath}`);
+    console.log(`Orcamon Gemini hooks → ${settingsPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
   }
 
@@ -286,7 +286,7 @@ function unregisterGeminiHooks(options = {}) {
 
   let backupPath = null;
   if (changed) backupPath = writeJsonAtomicWithBackup(settingsPath, settings, options);
-  if (!options.silent) console.log(`Clawd Gemini hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon Gemini hooks removed: ${removed}`);
   const result = { removed, changed, settingsPath };
   if (options.backup === true) result.backupPath = backupPath;
   return result;

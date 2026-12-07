@@ -252,7 +252,7 @@ function createOfficialThemeMain(options = {}) {
     if (!written) {
       // Keep the new in-memory last-known-good; a persistence failure must not
       // roll this process back to an older disk copy.
-      console.warn("Clawd: official theme catalog cache write failed; keeping in-memory last-known-good");
+      console.warn("Orcamon: official theme catalog cache write failed; keeping in-memory last-known-good");
     }
   }
 
@@ -668,7 +668,7 @@ function createOfficialThemeMain(options = {}) {
       return {
         status: "error",
         code: MANAGER_ERROR_CODES.UNSUPPORTED_VERSION,
-        message: `theme requires Clawd ${entry.minAppVersion}`,
+        message: `theme requires Orcamon ${entry.minAppVersion}`,
       };
     }
     if (isBuiltinThemeId(themeId)) {

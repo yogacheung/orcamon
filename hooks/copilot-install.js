@@ -425,10 +425,10 @@ function registerCopilotHooks(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd Copilot hooks → ${hooksPath}`);
+    console.log(`Orcamon Copilot hooks → ${hooksPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
     if (permissionSkippedDueToUserHook) {
-      console.log(`  Note: permissionRequest left untouched because a non-Clawd hook is already registered.`);
+      console.log(`  Note: permissionRequest left untouched because a non-Orcamon hook is already registered.`);
     }
   }
 
@@ -491,7 +491,7 @@ function unregisterCopilotHooks(options = {}) {
 
   let backupPath = null;
   if (changed) backupPath = writeJsonAtomicWithBackup(hooksPath, settings, options);
-  if (!options.silent) console.log(`Clawd Copilot hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon Copilot hooks removed: ${removed}`);
   const result = { removed, changed, configChanged: changed, hooksPath };
   if (options.backup === true) result.backupPath = backupPath;
   return result;

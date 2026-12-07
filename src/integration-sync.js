@@ -98,7 +98,7 @@ function createIntegrationSyncRuntime(options = {}) {
       const result = getAgentIntegrationOptions(agentId);
       return result && typeof result === "object" ? result : {};
     } catch (err) {
-      console.warn(`Clawd: failed to read ${agentId} integration options:`, err && err.message);
+      console.warn(`Orcamon: failed to read ${agentId} integration options:`, err && err.message);
       return {};
     }
   }
@@ -136,7 +136,7 @@ function createIntegrationSyncRuntime(options = {}) {
         port: getHookServerPort(),
       });
       if (added > 0 || updated > 0 || removed > 0) {
-        console.log(`Clawd: synced hooks (added ${added}, updated ${updated}, removed ${removed})`);
+        console.log(`Orcamon: synced hooks (added ${added}, updated ${updated}, removed ${removed})`);
       }
       // Statusline registration is best-effort and reported separately: it only
       // takes the slot when empty/already ours (never overwrites a user's own
@@ -150,21 +150,21 @@ function createIntegrationSyncRuntime(options = {}) {
             // result, but it must be visible rather than silently reported as
             // a successful install.
             console.warn(
-              "Clawd: failed to sync Claude Code statusline:",
+              "Orcamon: failed to sync Claude Code statusline:",
               statuslineResult.error.message || statuslineResult.error.reason
             );
           } else if (statuslineResult.changed) {
-            console.log("Clawd: registered Claude Code statusline (rate limit quota)");
+            console.log("Orcamon: registered Claude Code statusline (rate limit quota)");
           }
         } else {
           unregisterClaudeStatusline({ backup: true, silent: true });
         }
       } catch (statuslineErr) {
-        console.warn("Clawd: failed to sync Claude Code statusline:", statuslineErr.message);
+        console.warn("Orcamon: failed to sync Claude Code statusline:", statuslineErr.message);
       }
       return { status: "ok", added, updated, removed };
     } catch (err) {
-      console.warn("Clawd: failed to sync hooks:", err.message);
+      console.warn("Orcamon: failed to sync hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Claude hooks" };
     }
   }
@@ -175,11 +175,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerGeminiHooks } = require("../hooks/gemini-install.js");
       const result = registerGeminiHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Gemini hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Gemini hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "Gemini CLI", "gemini-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Gemini hooks:", err.message);
+      console.warn("Orcamon: failed to sync Gemini hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Gemini hooks" };
     }
   }
@@ -190,7 +190,7 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerAntigravityHooks, registerAntigravityStatusline } = require("../hooks/antigravity-install.js");
       const result = registerAntigravityHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Antigravity hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Antigravity hooks (added ${result.added}, updated ${result.updated})`);
       }
       // Statusline registration is best-effort and reported separately: it only
       // takes the slot when empty/already ours (never overwrites a user's own
@@ -199,14 +199,14 @@ function createIntegrationSyncRuntime(options = {}) {
       try {
         const statuslineResult = registerAntigravityStatusline({ silent: true });
         if (statuslineResult.changed) {
-          console.log("Clawd: registered Antigravity statusline (context usage)");
+          console.log("Orcamon: registered Antigravity statusline (context usage)");
         }
       } catch (statuslineErr) {
-        console.warn("Clawd: failed to sync Antigravity statusline:", statuslineErr.message);
+        console.warn("Orcamon: failed to sync Antigravity statusline:", statuslineErr.message);
       }
       return normalizeInstalledFlagResult(result, "Antigravity CLI", "antigravity-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Antigravity hooks:", err.message);
+      console.warn("Orcamon: failed to sync Antigravity hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Antigravity hooks" };
     }
   }
@@ -221,11 +221,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerCodeBuddyHooks } = require("../hooks/codebuddy-install.js");
       const result = registerCodeBuddyHooks({ ...syncOptions, silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced CodeBuddy hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced CodeBuddy hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "CodeBuddy", "codebuddy-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync CodeBuddy hooks:", err.message);
+      console.warn("Orcamon: failed to sync CodeBuddy hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync CodeBuddy hooks" };
     }
   }
@@ -236,12 +236,12 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerWorkBuddyHooks } = require("../hooks/workbuddy-install.js");
       const result = registerWorkBuddyHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced WorkBuddy hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced WorkBuddy hooks (added ${result.added}, updated ${result.updated})`);
       }
-      for (const warning of result.warnings || []) console.warn(`Clawd: ${warning}`);
+      for (const warning of result.warnings || []) console.warn(`Orcamon: ${warning}`);
       return normalizeCountSyncResult(result, "WorkBuddy", "workbuddy-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync WorkBuddy hooks:", err.message);
+      console.warn("Orcamon: failed to sync WorkBuddy hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync WorkBuddy hooks" };
     }
   }
@@ -255,11 +255,11 @@ function createIntegrationSyncRuntime(options = {}) {
         return { status: "skipped", reason: "grok-not-installed" };
       }
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Grok Build hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Grok Build hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "Grok Build", "grok-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Grok Build hooks:", err.message);
+      console.warn("Orcamon: failed to sync Grok Build hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Grok Build hooks" };
     }
   }
@@ -270,11 +270,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerTraeCodeHooks } = require("../hooks/traecode-install.js");
       const result = registerTraeCodeHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced TraeCode hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced TraeCode hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "TraeCode", "traecode-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync TraeCode hooks:", err.message);
+      console.warn("Orcamon: failed to sync TraeCode hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync TraeCode hooks" };
     }
   }
@@ -285,11 +285,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerKiroDesktopHooks } = require("../hooks/kiro-desktop-install.js");
       const result = registerKiroDesktopHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Kiro IDE hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Kiro IDE hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "Kiro IDE", "kiro-desktop-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Kiro IDE hooks:", err.message);
+      console.warn("Orcamon: failed to sync Kiro IDE hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Kiro IDE hooks" };
     }
   }
@@ -300,11 +300,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { installMinimaxPlugin } = require("../hooks/minimax-install.js");
       const result = installMinimaxPlugin({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced MiniMax Code plugin (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced MiniMax Code plugin (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "MiniMax Code", "minimax-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync MiniMax Code plugin:", err.message);
+      console.warn("Orcamon: failed to sync MiniMax Code plugin:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync MiniMax Code plugin" };
     }
   }
@@ -315,11 +315,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerKiroHooks } = require("../hooks/kiro-install.js");
       const result = registerKiroHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Kiro hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Kiro hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "Kiro CLI", "kiro-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Kiro hooks:", err.message);
+      console.warn("Orcamon: failed to sync Kiro hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Kiro hooks" };
     }
   }
@@ -335,11 +335,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerKiroCrewHooks } = require("../hooks/kirocrew-install.js");
       const result = registerKiroCrewHooks(registrationOptions);
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced KiroCrew hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced KiroCrew hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "KiroCrew", "kirocrew-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync KiroCrew hooks:", err.message);
+      console.warn("Orcamon: failed to sync KiroCrew hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync KiroCrew hooks" };
     }
   }
@@ -354,11 +354,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerKimiHooks } = require("../hooks/kimi-install.js");
       const result = registerKimiHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Kimi hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Kimi hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "Kimi Code", "kimi-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Kimi hooks:", err.message);
+      console.warn("Orcamon: failed to sync Kimi hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Kimi hooks" };
     }
   }
@@ -369,11 +369,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerQwenCodeHooks } = require("../hooks/qwen-code-install.js");
       const result = registerQwenCodeHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Qwen hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Qwen hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "Qwen Code", "qwen-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Qwen hooks:", err.message);
+      console.warn("Orcamon: failed to sync Qwen hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Qwen hooks" };
     }
   }
@@ -384,11 +384,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerZcodeHooks } = require("../hooks/zcode-install.js");
       const result = registerZcodeHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced ZCode hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced ZCode hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "ZCode", "zcode-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync ZCode hooks:", err.message);
+      console.warn("Orcamon: failed to sync ZCode hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync ZCode hooks" };
     }
   }
@@ -399,14 +399,14 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerCodexHooks } = require("../hooks/codex-install.js");
       const result = registerCodexHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Codex hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Codex hooks (added ${result.added}, updated ${result.updated})`);
       }
       if (Array.isArray(result.warnings)) {
-        for (const warning of result.warnings) console.warn(`Clawd: Codex hook sync warning: ${warning}`);
+        for (const warning of result.warnings) console.warn(`Orcamon: Codex hook sync warning: ${warning}`);
       }
       return normalizeCountSyncResult(result, "Codex CLI", "codex-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Codex hooks:", err.message);
+      console.warn("Orcamon: failed to sync Codex hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Codex hooks" };
     }
   }
@@ -420,10 +420,10 @@ function createIntegrationSyncRuntime(options = {}) {
         forceCodexHooksFeature: options && options.forceCodexHooksFeature === true,
       });
       if (added > 0 || updated > 0 || configChanged) {
-        console.log(`Clawd: repaired Codex hooks (added ${added}, updated ${updated}, configChanged=${!!configChanged})`);
+        console.log(`Orcamon: repaired Codex hooks (added ${added}, updated ${updated}, configChanged=${!!configChanged})`);
       }
       if (Array.isArray(warnings)) {
-        for (const warning of warnings) console.warn(`Clawd: Codex hook repair warning: ${warning}`);
+        for (const warning of warnings) console.warn(`Orcamon: Codex hook repair warning: ${warning}`);
         if (warnings.length > 0) {
           return {
             status: "error",
@@ -441,7 +441,7 @@ function createIntegrationSyncRuntime(options = {}) {
           : "Codex hooks repaired",
       };
     } catch (err) {
-      console.warn("Clawd: failed to repair Codex hooks:", err.message);
+      console.warn("Orcamon: failed to repair Codex hooks:", err.message);
       return { status: "error", message: err && err.message };
     }
   }
@@ -452,11 +452,11 @@ function createIntegrationSyncRuntime(options = {}) {
         ? ctx.syncCursorHooksImpl()
         : require("../hooks/cursor-install.js").registerCursorHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Cursor hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Cursor hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "Cursor Agent", "cursor-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Cursor hooks:", err.message);
+      console.warn("Orcamon: failed to sync Cursor hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Cursor hooks" };
     }
   }
@@ -467,11 +467,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerCopilotHooks } = require("../hooks/copilot-install.js");
       const result = registerCopilotHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Copilot hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Copilot hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "Copilot CLI", "copilot-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Copilot hooks:", err.message);
+      console.warn("Orcamon: failed to sync Copilot hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Copilot hooks" };
     }
   }
@@ -489,7 +489,7 @@ function createIntegrationSyncRuntime(options = {}) {
       const { syncDeepSeekHarnessIntegration } = require("../hooks/dsh-install.js");
       return await syncDeepSeekHarnessIntegration(normalizedOptions);
     } catch (err) {
-      console.warn("Clawd: failed to sync DeepSeek Harness plugin:", err.message);
+      console.warn("Orcamon: failed to sync DeepSeek Harness plugin:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync DeepSeek Harness plugin" };
     }
   }
@@ -508,7 +508,7 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerOpencodePlugin } = require("../hooks/opencode-install.js");
       const result = registerOpencodePlugin(normalizedOptions);
       if (result.added || result.created) {
-        console.log(`Clawd: synced opencode plugin (added=${result.added}, created=${result.created})`);
+        console.log(`Orcamon: synced opencode plugin (added=${result.added}, created=${result.created})`);
       }
       if (result && result.reason === "opencode-not-found") {
         return asSkipped(result, "opencode-not-found", "opencode is not installed; skipped plugin sync");
@@ -521,7 +521,7 @@ function createIntegrationSyncRuntime(options = {}) {
       }
       return asOk(result);
     } catch (err) {
-      console.warn("Clawd: failed to sync opencode plugin:", err.message);
+      console.warn("Orcamon: failed to sync opencode plugin:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync opencode plugin" };
     }
   }
@@ -533,14 +533,14 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerMimocodePlugin } = require("../hooks/mimocode-install.js");
       const result = registerMimocodePlugin(normalizedOptions);
       if (result.added || result.created) {
-        console.log(`Clawd: synced mimocode plugin (added=${result.added}, created=${result.created})`);
+        console.log(`Orcamon: synced mimocode plugin (added=${result.added}, created=${result.created})`);
       }
       if (result && result.reason === "mimocode-not-found") {
         return asSkipped(result, "mimocode-not-found", "mimocode is not installed; skipped plugin sync");
       }
       return asOk(result);
     } catch (err) {
-      console.warn("Clawd: failed to sync mimocode plugin:", err.message);
+      console.warn("Orcamon: failed to sync mimocode plugin:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync mimocode plugin" };
     }
   }
@@ -551,11 +551,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerPiExtension } = require("../hooks/pi-install.js");
       const result = registerPiExtension({ silent: true });
       if (result.installed && result.updated) {
-        console.log("Clawd: synced Pi extension");
+        console.log("Orcamon: synced Pi extension");
       }
       return normalizeInstalledFlagResult(result, "Pi", "pi-not-found");
     } catch (err) {
-      console.warn("Clawd: failed to sync Pi extension:", err.message);
+      console.warn("Orcamon: failed to sync Pi extension:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Pi extension" };
     }
   }
@@ -566,7 +566,7 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerOmpExtension } = require("../hooks/omp-install.js");
       const result = registerOmpExtension({ silent: true });
       if (result.installed && result.updated) {
-        console.log("Clawd: synced OMP extension");
+        console.log("Orcamon: synced OMP extension");
       }
       // The community bridge owns the same events; leaving it in place is a
       // deliberate skip, not a failure.
@@ -579,7 +579,7 @@ function createIntegrationSyncRuntime(options = {}) {
       }
       return normalizeInstalledFlagResult(result, "OMP", "omp-not-found");
     } catch (err) {
-      console.warn("Clawd: failed to sync OMP extension:", err.message);
+      console.warn("Orcamon: failed to sync OMP extension:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync OMP extension" };
     }
   }
@@ -590,11 +590,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerOpenClawPlugin } = require("../hooks/openclaw-install.js");
       const result = registerOpenClawPlugin({ silent: true });
       if (result.installed && result.updated) {
-        console.log("Clawd: synced OpenClaw plugin");
+        console.log("Orcamon: synced OpenClaw plugin");
       }
       return normalizeInstalledFlagResult(result, "OpenClaw", "openclaw-not-found");
     } catch (err) {
-      console.warn("Clawd: failed to sync OpenClaw plugin:", err.message);
+      console.warn("Orcamon: failed to sync OpenClaw plugin:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync OpenClaw plugin" };
     }
   }
@@ -612,7 +612,7 @@ function createIntegrationSyncRuntime(options = {}) {
       }
       return { status: "ok", ...result, message: "OpenClaw plugin repaired" };
     } catch (err) {
-      console.warn("Clawd: failed to repair OpenClaw plugin:", err.message);
+      console.warn("Orcamon: failed to repair OpenClaw plugin:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to repair OpenClaw plugin" };
     }
   }
@@ -633,15 +633,15 @@ function createIntegrationSyncRuntime(options = {}) {
       }
       const result = registerHermesPlugin({ silent: true });
       if (result && result.status === "error") {
-        console.warn("Clawd: failed to sync Hermes plugin:", result.message);
+        console.warn("Orcamon: failed to sync Hermes plugin:", result.message);
         return result;
       }
       if (result && (result.installed > 0 || result.updated > 0)) {
-        console.log(`Clawd: synced Hermes plugin (installed=${result.installed}, updated=${result.updated})`);
+        console.log(`Orcamon: synced Hermes plugin (installed=${result.installed}, updated=${result.updated})`);
       }
       return asOk(result);
     } catch (err) {
-      console.warn("Clawd: failed to sync Hermes plugin:", err.message);
+      console.warn("Orcamon: failed to sync Hermes plugin:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Hermes plugin" };
     }
   }
@@ -652,11 +652,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerQoderHooks } = require("../hooks/qoder-install.js");
       const result = registerQoderHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Qoder hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Qoder hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "Qoder", "qoder-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Qoder hooks:", err.message);
+      console.warn("Orcamon: failed to sync Qoder hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Qoder hooks" };
     }
   }
@@ -667,11 +667,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerCodewhaleHooks } = require("../hooks/codewhale-install.js");
       const result = registerCodewhaleHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced CodeWhale hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced CodeWhale hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "CodeWhale", "codewhale-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync CodeWhale hooks:", err.message);
+      console.warn("Orcamon: failed to sync CodeWhale hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync CodeWhale hooks" };
     }
   }
@@ -682,11 +682,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerReasonixHooks } = require("../hooks/reasonix-install.js");
       const result = registerReasonixHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced Reasonix hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced Reasonix hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "Reasonix", "reasonix-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync Reasonix hooks:", err.message);
+      console.warn("Orcamon: failed to sync Reasonix hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync Reasonix hooks" };
     }
   }
@@ -697,11 +697,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerQoderWorkHooks } = require("../hooks/qoderwork-install.js");
       const result = registerQoderWorkHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced QoderWork hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced QoderWork hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "QoderWork", "qoderwork-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync QoderWork hooks:", err.message);
+      console.warn("Orcamon: failed to sync QoderWork hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync QoderWork hooks" };
     }
   }
@@ -712,11 +712,11 @@ function createIntegrationSyncRuntime(options = {}) {
       const { registerQwenWorkHooks } = require("../hooks/qwenwork-install.js");
       const result = registerQwenWorkHooks({ silent: true });
       if (hasPositiveCount(result.added) || hasPositiveCount(result.updated)) {
-        console.log(`Clawd: synced QwenWork hooks (added ${result.added}, updated ${result.updated})`);
+        console.log(`Orcamon: synced QwenWork hooks (added ${result.added}, updated ${result.updated})`);
       }
       return normalizeCountSyncResult(result, "QwenWork", "qwenwork-not-installed");
     } catch (err) {
-      console.warn("Clawd: failed to sync QwenWork hooks:", err.message);
+      console.warn("Orcamon: failed to sync QwenWork hooks:", err.message);
       return { status: "error", message: err && err.message ? err.message : "Failed to sync QwenWork hooks" };
     }
   }
@@ -853,7 +853,7 @@ function createIntegrationSyncRuntime(options = {}) {
       const result = uninstall({ ...agentOptions, silent: true });
       return result && typeof result === "object" ? result : true;
     } catch (err) {
-      console.warn(`Clawd: failed to uninstall ${agentId} integration:`, err.message);
+      console.warn(`Orcamon: failed to uninstall ${agentId} integration:`, err.message);
       return {
         status: "error",
         message: err && err.message ? err.message : `Failed to uninstall ${agentId} integration`,
@@ -868,7 +868,7 @@ function createIntegrationSyncRuntime(options = {}) {
       Promise.resolve()
         .then(() => preheatDshDesktopDiscovery())
         .catch((err) => console.warn(
-          "Clawd: DeepSeek Harness desktop discovery preheat failed:",
+          "Orcamon: DeepSeek Harness desktop discovery preheat failed:",
           err && err.message ? err.message : err
         ));
     }

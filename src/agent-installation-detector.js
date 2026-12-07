@@ -874,7 +874,7 @@ function detectClawdIntegration(descriptor, paths, options) {
   return {
     detected: false,
     reason: "not-found",
-    detail: `No ${descriptor.marker || "Clawd"} marker found`,
+    detail: `No ${descriptor.marker || "Orcamon"} marker found`,
   };
 }
 
@@ -1116,7 +1116,7 @@ async function refreshWslDetection(options = {}) {
       // A failed or timed-out batch has no trustworthy per-agent results;
       // keep whatever the previous scan knew about this distro.
       if (!batchResult || batchResult.error || batchResult.code !== 0) {
-        console.warn("Clawd: WSL batch dir check failed in", distro.name, "—",
+        console.warn("Orcamon: WSL batch dir check failed in", distro.name, "—",
           (batchResult && (batchResult.error ? batchResult.error.message : `exit ${batchResult.code}`)) || "no result");
         keepPreviousEntries(distro.name);
         continue;
@@ -1163,7 +1163,7 @@ async function refreshWslDetection(options = {}) {
         if (checks[i].integrationEvidence && !integrationStates.has(i)) markerError = true;
       }
       if (markerError) {
-        console.warn("Clawd: WSL batch marker output was incomplete or ambiguous in", distro.name);
+        console.warn("Orcamon: WSL batch marker output was incomplete or ambiguous in", distro.name);
         keepPreviousEntries(distro.name);
         continue;
       }
@@ -1207,7 +1207,7 @@ async function refreshWslDetection(options = {}) {
     // If a newer scan already committed, don't touch the cache.
     if (generation <= _wslRefreshCommitted) return detectAgentInstallations(options);
 
-    console.warn("Clawd: WSL detection scan failed:", err && err.message ? err.message : err);
+    console.warn("Orcamon: WSL detection scan failed:", err && err.message ? err.message : err);
     _cachedDetected = true;
     // A failed scan must NOT claim the committed slot: _wslRefreshCommitted
     // tracks the newest scan that committed DATA. If a failure bumped it, a

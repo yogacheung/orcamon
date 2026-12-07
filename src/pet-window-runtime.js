@@ -79,7 +79,7 @@ function createRenderProcessGoneReloadGuard(options = {}) {
     const key = crashKey || "default";
     const reason = getRenderGoneReason(details);
     if (NON_RELOADABLE_RENDER_GONE_REASONS.has(reason)) {
-      log(`Clawd: not reloading ${key} after render-process-gone (${reason})`);
+      log(`Orcamon: not reloading ${key} after render-process-gone (${reason})`);
       return false;
     }
 
@@ -87,7 +87,7 @@ function createRenderProcessGoneReloadGuard(options = {}) {
     const cutoff = ts - crashReloadWindowMs;
     const recent = (reloadsByKey.get(key) || []).filter((value) => value >= cutoff);
     if (recent.length >= crashReloadLimit) {
-      log(`Clawd: stopped reloading ${key} after ${recent.length} crashes in ${crashReloadWindowMs}ms`);
+      log(`Orcamon: stopped reloading ${key} after ${recent.length} crashes in ${crashReloadWindowMs}ms`);
       reloadsByKey.set(key, recent);
       return false;
     }
@@ -556,7 +556,7 @@ function createPetWindowRuntime(options = {}) {
   function logEdgeOnce(reason, detail) {
     if (loggedEdgeReasons.has(reason)) return;
     loggedEdgeReasons.add(reason);
-    edgeLog(`Clawd: edge-${reason} ${detail}`);
+    edgeLog(`Orcamon: edge-${reason} ${detail}`);
   }
 
   function clearLoggedEdgeReason(reason) {
@@ -640,7 +640,7 @@ function createPetWindowRuntime(options = {}) {
     const prev = observedClampInsets.get(key);
     if (prev === inset) return;
     observedClampInsets.set(key, inset);
-    edgeLog(`Clawd: inset-drift display=${displayId} edge=${edge} old=${Number.isFinite(prev) ? prev : 0} new=${inset}`);
+    edgeLog(`Orcamon: inset-drift display=${displayId} edge=${edge} old=${Number.isFinite(prev) ? prev : 0} new=${inset}`);
   }
 
   // PR #751 Codex review #3 (rework batch A-3): the gate in front of
@@ -915,7 +915,7 @@ function createPetWindowRuntime(options = {}) {
       ? `${actual.x - predicted.x},${actual.y - predicted.y},${actual.width - predicted.width},${actual.height - predicted.height}`
       : "n/a";
     edgeLog(
-      `Clawd: edge-reconcile window=${windowLabel} predicted=${rectStr(predicted)} actual=${rectStr(actual)} `
+      `Orcamon: edge-reconcile window=${windowLabel} predicted=${rectStr(predicted)} actual=${rectStr(actual)} `
       + `delta=${delta} writeGen=${writeGen} settleState=${settleState} sinceWriteMs=${sinceWriteMs} `
       + `action=${action}${extra ? ` ${extra}` : ""}`
     );
@@ -2295,7 +2295,7 @@ function createPetWindowRuntime(options = {}) {
   // call site.
   function handleHitExternalMoveCandidate(actualHit) {
     edgeLog(
-      `Clawd: edge-hit-external-move-candidate action=log-only `
+      `Orcamon: edge-hit-external-move-candidate action=log-only `
       + `actual=${actualHit.x},${actualHit.y},${actualHit.width},${actualHit.height} `
       + `lastRequestedHitRect=${lastRequestedHitRect.x},${lastRequestedHitRect.y},${lastRequestedHitRect.width},${lastRequestedHitRect.height} `
       + `note=P1-4-pending-real-machine-data`
@@ -2403,7 +2403,7 @@ function createPetWindowRuntime(options = {}) {
       });
       renderWin.on("unresponsive", () => {
         if (isQuitting()) return;
-        console.warn("Clawd: renderer unresponsive — reloading");
+        console.warn("Orcamon: renderer unresponsive — reloading");
         reloadWindowWebContents(renderWin);
       });
     }
@@ -2417,7 +2417,7 @@ function createPetWindowRuntime(options = {}) {
         try {
           flushRuntimeStateToPrefs();
         } catch (err) {
-          console.warn("Clawd: failed to persist prefs during Windows session end:", err && err.message);
+          console.warn("Orcamon: failed to persist prefs during Windows session end:", err && err.message);
         }
       };
       renderWin.on("query-session-end", flushForSessionEnd);

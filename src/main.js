@@ -24,7 +24,7 @@ const _xwaylandRelaunch = planXWaylandRelaunch({
 });
 if (_xwaylandRelaunch) {
   console.log(
-    "Clawd: Linux — relaunching under XWayland (--ozone-platform=x11) " +
+    "Orcamon: Linux — relaunching under XWayland (--ozone-platform=x11) " +
     "(issue #441; override with CLAWD_OZONE_PLATFORM=wayland|x11|auto)"
   );
   process.env.CLAWD_OZONE_RELAUNCHED = "1";
@@ -53,7 +53,7 @@ if (_xwaylandRelaunch) {
   }
   if (_xwaylandChild && typeof _xwaylandChild.on === "function") {
     _xwaylandChild.on("error", (err) => {
-      console.error("Clawd: XWayland relaunch spawn error:", err && err.message ? err.message : err);
+      console.error("Orcamon: XWayland relaunch spawn error:", err && err.message ? err.message : err);
     });
   }
   if (_xwaylandChild && typeof _xwaylandChild.pid === "number") {
@@ -67,7 +67,7 @@ if (_xwaylandRelaunch) {
   // listener above also prevents async exec failures (ENOENT/EACCES) from
   // crashing this fallback path.
   delete process.env.CLAWD_OZONE_RELAUNCHED;
-  console.error("Clawd: XWayland relaunch failed; continuing under native Wayland (issue #441).");
+  console.error("Orcamon: XWayland relaunch failed; continuing under native Wayland (issue #441).");
 }
 
 const { clampTextScale, scaleWidth, scaleHeight, resolveTextScaleForKey } = require("./text-scale");
@@ -245,7 +245,7 @@ if (isWin) {
     const user32 = koffi.load("user32.dll");
     _allowSetForeground = user32.func("bool __stdcall AllowSetForegroundWindow(int dwProcessId)");
   } catch (err) {
-    console.warn("Clawd: koffi/AllowSetForegroundWindow not available:", err.message);
+    console.warn("Orcamon: koffi/AllowSetForegroundWindow not available:", err.message);
   }
 }
 
@@ -257,16 +257,16 @@ const { createMacFullscreenProbe } = require("./mac-fullscreen-detect");
 const _isForegroundFullscreen = isMac
   ? createMacFullscreenProbe({
     isMac,
-    onError: (err) => console.warn("Clawd: mac-fullscreen-detect not available:", err && err.message),
+    onError: (err) => console.warn("Orcamon: mac-fullscreen-detect not available:", err && err.message),
   })
   : createForegroundFullscreenProbe({
     isWin,
-    onError: (err) => console.warn("Clawd: win-fullscreen-detect not available:", err && err.message),
+    onError: (err) => console.warn("Orcamon: win-fullscreen-detect not available:", err && err.message),
   });
 const _hitWindowActivationRuntime = createHitWindowActivationRuntime({
   isWin,
   getHitWindow: () => hitWin,
-  onError: (err) => console.warn("Clawd: win-hit-window-activation failed:", err && err.message),
+  onError: (err) => console.warn("Orcamon: win-hit-window-activation failed:", err && err.message),
 });
 // Registered before any window exists so the sandboxed preloads can read the
 // config synchronously on their first load. Keeping it out of argv avoids the
@@ -282,7 +282,7 @@ const { createLinuxX11InputHint } = require("./linux-x11-input-hint");
 const _linuxX11InputHint = createLinuxX11InputHint({
   isLinuxX11: isLinux && app.commandLine.getSwitchValue("ozone-platform") === "x11",
   displayName: app.commandLine.getSwitchValue("display"),
-  onError: (err) => console.warn("Clawd: linux-x11-input-hint failed:", err && err.message),
+  onError: (err) => console.warn("Orcamon: linux-x11-input-hint failed:", err && err.message),
 });
 
 // ── Windows: DWM cloak inspection + un-cloak (#525 self-heal) ──
@@ -291,7 +291,7 @@ const _linuxX11InputHint = createLinuxX11InputHint({
 const { createCloakInspector } = require("./win-cloak-recovery");
 const _cloakInspector = createCloakInspector({
   isWin,
-  log: (line) => console.warn(`Clawd: ${line}`),
+  log: (line) => console.warn(`Orcamon: ${line}`),
 });
 
 // ── Windows: foreground Windows Terminal probe (server-side wt_hwnd sample,
@@ -303,7 +303,7 @@ const _cloakInspector = createCloakInspector({
 const { createForegroundWindowsTerminalProbe } = require("./win-foreground-terminal");
 const _captureForegroundWindowsTerminal = createForegroundWindowsTerminalProbe({
   isWin,
-  onError: (err) => console.warn("Clawd: win-foreground-terminal not available:", err && err.message),
+  onError: (err) => console.warn("Orcamon: win-foreground-terminal not available:", err && err.message),
 });
 
 // ── Windows: switch the dev console to UTF-8 ──
@@ -338,7 +338,7 @@ if (isWin) {
     }
   } catch (err) {
     // Best-effort — mojibake in dev console is annoying but not fatal.
-    console.warn("Clawd: SetConsoleOutputCP(65001) failed:", err && err.message);
+    console.warn("Orcamon: SetConsoleOutputCP(65001) failed:", err && err.message);
   }
 }
 
@@ -411,7 +411,7 @@ function _persistCodexAutoStartGate(enabled) {
 
 function _syncCodexAutoStartGate(snapshot, source) {
   if (_persistCodexAutoStartGate(_evaluateCodexAutoStartGate(snapshot))) return true;
-  console.warn(`Clawd: failed to sync Codex auto-start gate (${source})`);
+  console.warn(`Orcamon: failed to sync Codex auto-start gate (${source})`);
   return false;
 }
 
@@ -751,10 +751,10 @@ async function initializeRemoteSshInstallationIdentity() {
   }
   _remoteSshInstallationIdentity = Object.freeze(identity);
   if (identity.cloneRecoveryRequired) {
-    console.warn("Clawd remote-ssh: local installation identity changed; remote profiles require redeploy");
+    console.warn("Orcamon remote-ssh: local installation identity changed; remote profiles require redeploy");
   }
   if (!identity.strongStorage) {
-    console.warn(`Clawd remote-ssh: installation binding uses weak storage backend (${identity.storageBackend})`);
+    console.warn(`Orcamon remote-ssh: installation binding uses weak storage backend (${identity.storageBackend})`);
   }
   return identity;
 }
@@ -802,14 +802,14 @@ function hydrateSystemBackedSettings() {
   try {
     systemValue = !!_readSystemOpenAtLogin();
   } catch (err) {
-    console.warn("Clawd: failed to read system openAtLogin during hydration:", err && err.message);
+    console.warn("Orcamon: failed to read system openAtLogin during hydration:", err && err.message);
   }
   const result = _settingsController.hydrate({
     openAtLogin: systemValue,
     openAtLoginHydrated: true,
   });
   if (result && result.status === "error") {
-    console.warn("Clawd: openAtLogin hydration failed:", result.message);
+    console.warn("Orcamon: openAtLogin hydration failed:", result.message);
   }
 }
 
@@ -825,7 +825,7 @@ function hydrateFreshInstallLanguage() {
   try {
     detected = prefsModule.mapLocaleToLang(app.getLocale());
   } catch (err) {
-    console.warn("Clawd: failed to detect device locale for language:", err && err.message);
+    console.warn("Orcamon: failed to detect device locale for language:", err && err.message);
     return;
   }
   if (detected && detected !== _settingsController.get("lang")) {
@@ -1070,11 +1070,11 @@ officialThemeMain = createOfficialThemeMain({
 try {
   const removedOrphans = officialThemeMain.cleanupOrphans();
   if (removedOrphans.length > 0) {
-    console.log(`Clawd: cleared ${removedOrphans.length} stale official-theme artifact(s)`);
+    console.log(`Orcamon: cleared ${removedOrphans.length} stale official-theme artifact(s)`);
   }
   officialThemeMain.refreshInstalledScan();
 } catch (err) {
-  console.warn("Clawd: official theme startup cleanup failed:", err && err.message);
+  console.warn("Orcamon: official theme startup cleanup failed:", err && err.message);
 }
 
 // Lenient load so a missing/corrupt user-selected theme can't brick boot.
@@ -1107,7 +1107,7 @@ if (codexPetMain.summaryHasActiveOrphan(_startupCodexPetSyncSummary, _requestedT
     themeOverrides: nextOverrides,
   });
   if (result && result.status === "error") {
-    console.warn("Clawd: Codex Pet active theme fallback hydrate failed:", result.message);
+    console.warn("Orcamon: Codex Pet active theme fallback hydrate failed:", result.message);
   }
   _startupCodexPetSyncSummary = codexPetMain.mergeSyncSummaries(
     _startupCodexPetSyncSummary,
@@ -1138,7 +1138,7 @@ if (_loadedStartupTheme._id !== _requestedThemeId || _loadedStartupTheme._varian
     themeVariant: nextVariantMap,
   });
   if (result && result.status === "error") {
-    console.warn("Clawd: theme hydrate after fallback failed:", result.message);
+    console.warn("Orcamon: theme hydrate after fallback failed:", result.message);
   }
 }
 
@@ -1540,14 +1540,14 @@ function applyTextScaleNow() {
       settingsWindowRuntime.applyTextScaleToWindow();
     }
   } catch (err) {
-    console.warn("Clawd: settings window text scale failed:", err && err.message);
+    console.warn("Orcamon: settings window text scale failed:", err && err.message);
   }
   try {
     if (_dashboard && typeof _dashboard.applyTextScaleToWindow === "function") {
       _dashboard.applyTextScaleToWindow();
     }
   } catch (err) {
-    console.warn("Clawd: dashboard text scale failed:", err && err.message);
+    console.warn("Orcamon: dashboard text scale failed:", err && err.message);
   }
   repositionAnchoredFloatingSurfaces();
 }
@@ -2771,7 +2771,7 @@ const _kimiQuotaRuntime = createKimiQuotaRuntime({
 });
 _settingsController.subscribeKey("kimiQuotaCollectionEnabled", (enabled) => {
   void _kimiQuotaRuntime.onCollectionPreferenceChanged(enabled).catch((error) => {
-    console.warn("Clawd: Kimi quota preference reconciliation failed:", error && error.message);
+    console.warn("Orcamon: Kimi quota preference reconciliation failed:", error && error.message);
   });
 });
 _settingsController.subscribeKey("agents", (_agents, snapshot) => {
@@ -2813,7 +2813,7 @@ const meetingMode = createMeetingModeController({
     buildTrayMenu();
     buildContextMenu();
   },
-  log: (message) => console.log(`Clawd: ${message}`),
+  log: (message) => console.log(`Orcamon: ${message}`),
 });
 
 function disableDoNotDisturb() {
@@ -2892,7 +2892,7 @@ function reconcilePowerSaveBlocker() {
       powerSaveBlockerId = null;
     }
   } catch (err) {
-    console.warn("Clawd: reconcilePowerSaveBlocker failed:", err);
+    console.warn("Orcamon: reconcilePowerSaveBlocker failed:", err);
   }
 }
 function releasePowerSaveBlocker() {
@@ -3174,7 +3174,7 @@ function buildTutorialAgentOnboardingState() {
   try {
     detection = detectAgentInstallations({ skipDefaultIntegrations: false }) || detection;
   } catch (err) {
-    console.warn("Clawd: tutorial agent detection failed:", err && err.message);
+    console.warn("Orcamon: tutorial agent detection failed:", err && err.message);
   }
   return bucketAgentsForTutorial({
     detectionAgents: detection.agents,
@@ -3217,7 +3217,7 @@ function getTutorialHeroSrc() {
   try {
     _tutorialHeroSrcCache = pathToFileURL(path.join(__dirname, "..", "assets", "icon.png")).href;
   } catch (err) {
-    console.warn("Clawd: failed to resolve tutorial icon:", err && err.message);
+    console.warn("Orcamon: failed to resolve tutorial icon:", err && err.message);
     _tutorialHeroSrcCache = "";
   }
   return _tutorialHeroSrcCache;
@@ -3232,7 +3232,7 @@ function getTutorialDoneHeroSvg() {
       "utf8"
     );
   } catch (err) {
-    console.warn("Clawd: failed to read tutorial done hero:", err && err.message);
+    console.warn("Orcamon: failed to read tutorial done hero:", err && err.message);
     _tutorialDoneHeroSvgCache = "";
   }
   return _tutorialDoneHeroSvgCache;
@@ -3463,7 +3463,7 @@ const _serverCtx = {
         content: translate("claudeHookGuardNudgeBody"),
       });
     } catch (err) {
-      console.warn("Clawd: Claude hook guard balloon failed:", err && err.message);
+      console.warn("Orcamon: Claude hook guard balloon failed:", err && err.message);
     }
   },
 };
@@ -3509,7 +3509,7 @@ function enqueueMobilePreviewReconcile(snapshot = _settingsController.getSnapsho
 
   _mobilePreviewReconcileTail = _mobilePreviewReconcileTail
     .catch((err) => {
-      console.warn("Clawd: prior mobile preview reconcile failed:", err && err.message);
+      console.warn("Orcamon: prior mobile preview reconcile failed:", err && err.message);
     })
     .then(async () => {
       if (desired.revision !== _mobilePreviewReconcileRevision) return;
@@ -3538,7 +3538,7 @@ function enqueueMobilePreviewReconcile(snapshot = _settingsController.getSnapsho
       }
     })
     .catch((err) => {
-      console.warn("Clawd: mobile preview reconcile failed:", err && err.message);
+      console.warn("Orcamon: mobile preview reconcile failed:", err && err.message);
     });
 
   // Synchronous facade: settings-effect-router must never receive a rejecting
@@ -4695,9 +4695,9 @@ async function initTelegramMigrationController() {
           return true;
         }
       } catch (err) {
-        console.warn("Clawd: Telegram migration nudge failed:", err && err.message);
+        console.warn("Orcamon: Telegram migration nudge failed:", err && err.message);
       }
-      console.warn(`Clawd: ${body}`);
+      console.warn(`Orcamon: ${body}`);
       return false;
     },
     openSettings: () => settingsWindowRuntime.open(),
@@ -4729,7 +4729,7 @@ function startDiscordPresence() {
         try { sessionLog(`[discord-presence] ${level}: ${msg}`); } catch {}
         // Surface warnings (e.g. wrong App ID) on the house channel; the debug
         // log alone is invisible to an ordinary user.
-        if (level === "warn") { try { console.warn(`Clawd: discord presence: ${msg}`); } catch {} }
+        if (level === "warn") { try { console.warn(`Orcamon: discord presence: ${msg}`); } catch {} }
       },
     });
   }
@@ -4946,7 +4946,7 @@ const _menuCtx = {
   set bubbleFollowPet(v) { _settingsController.applyUpdate("bubbleFollowPet", v); },
   get hideBubbles() { return getAllBubblesHidden(); },
   set hideBubbles(v) { _settingsController.applyCommand("setAllBubblesHidden", { hidden: !!v }).catch((err) => {
-    console.warn("Clawd: setAllBubblesHidden failed:", err && err.message);
+    console.warn("Orcamon: setAllBubblesHidden failed:", err && err.message);
   }); },
   get permissionAutomationMode() {
     return _settingsController.get("permissionAutomationMode") || "off";
@@ -4965,7 +4965,7 @@ const _menuCtx = {
       confirmed: options.confirmed === true,
       suppressFutureConfirmation: options.suppressFutureConfirmation === true,
     }).catch((err) => {
-      console.warn("Clawd: setPermissionAutomationMode failed:", err && err.message);
+      console.warn("Orcamon: setPermissionAutomationMode failed:", err && err.message);
       return { status: "error", message: err && err.message };
     });
   },
@@ -5291,9 +5291,9 @@ feishuApprovalMigrationNudge = createFeishuApprovalMigrationNudge({
         return true;
       }
     } catch (err) {
-      console.warn("Clawd: Feishu/Lark upgrade nudge failed:", err && err.message);
+      console.warn("Orcamon: Feishu/Lark upgrade nudge failed:", err && err.message);
     }
-    console.warn(`Clawd: ${body}`);
+    console.warn(`Orcamon: ${body}`);
     return false;
   },
   openSettings: () => settingsWindowRuntime.open(),
@@ -5454,7 +5454,7 @@ _remoteSshRuntime = createRemoteSshRuntime({
   getHookServerPort: () => getHookServerPort(),
   createProfileIngress: (options) => _server.openRemoteSshIngress(options),
   transportCoordinator: _remoteSshTransportCoordinator,
-  log: (...args) => console.warn("Clawd remote-ssh:", ...args),
+  log: (...args) => console.warn("Orcamon remote-ssh:", ...args),
 });
 const _remoteSshIpc = registerRemoteSshIpc({
   ipcMain,
@@ -5656,11 +5656,11 @@ registerSessionIpc({
     if (result && typeof result.then === "function") {
       result
         .then((r) => {
-          if (r && r.status === "error") console.warn("Clawd: failed to pin Session HUD:", r.message);
+          if (r && r.status === "error") console.warn("Orcamon: failed to pin Session HUD:", r.message);
         })
-        .catch((err) => console.warn("Clawd: failed to pin Session HUD:", err && err.message));
+        .catch((err) => console.warn("Orcamon: failed to pin Session HUD:", err && err.message));
     } else if (result && result.status === "error") {
-      console.warn("Clawd: failed to pin Session HUD:", result.message);
+      console.warn("Orcamon: failed to pin Session HUD:", result.message);
     }
   },
   getLanWsServer: () => _lanWss,
@@ -5856,7 +5856,7 @@ function createWindow() {
     },
     statPath: (p) => fs.promises.stat(p),
     openTerminalAt: (dir) => openTerminalAt(dir),
-    dropLog: (message) => console.log(`Clawd: ${message}`),
+    dropLog: (message) => console.log(`Orcamon: ${message}`),
   });
 
   registerPermissionIpc({
@@ -5909,7 +5909,7 @@ function createWindow() {
     // main.sqlite; reconcile them against the native database once on launch.
     try { agentRuntime?.sweepQoderDesktopSessions?.(); } catch {}
     void _remoteSshIpc.connectOnLaunchProfiles().catch((err) => {
-      console.warn("Clawd remote-ssh: connect-on-launch failed:", err && err.message);
+      console.warn("Orcamon remote-ssh: connect-on-launch failed:", err && err.message);
     });
   }).catch(() => {});
   enqueueMobilePreviewReconcile(_settingsController.getSnapshot());
@@ -6215,14 +6215,14 @@ try {
     _roam.setConstrainAxis(value === true);
   });
 } catch (err) {
-  console.warn("Clawd: freeRoam subscribeKey failed:", err && err.message);
+  console.warn("Orcamon: freeRoam subscribeKey failed:", err && err.message);
 }
 try {
   _settingsController.subscribeKey("gravity", (value) => {
     _gravity.setEnabled(value === true);
   });
 } catch (err) {
-  console.warn("Clawd: gravity subscribeKey failed:", err && err.message);
+  console.warn("Orcamon: gravity subscribeKey failed:", err && err.message);
 }
 
 // ── Idle activities — decorative state beats while no agent is active (#1252) ──
@@ -6274,7 +6274,7 @@ try {
     _idleActivity.setFrequency(value);
   });
 } catch (err) {
-  console.warn("Clawd: idleActivity subscribeKey failed:", err && err.message);
+  console.warn("Orcamon: idleActivity subscribeKey failed:", err && err.message);
 }
 
 // Convenience getters for mini state (used throughout main.js)
@@ -6301,7 +6301,7 @@ function installTerminalFocusExtension() {
   extSrc = extSrc.replace("app.asar" + path.sep, "app.asar.unpacked" + path.sep);
 
   if (!fs.existsSync(extSrc)) {
-    console.log("Clawd: terminal-focus extension source not found, skipping auto-install");
+    console.log("Orcamon: terminal-focus extension source not found, skipping auto-install");
     return;
   }
 
@@ -6324,13 +6324,13 @@ function installTerminalFocusExtension() {
         fs.copyFileSync(path.join(extSrc, file), path.join(dest, file));
       }
       installed++;
-      console.log(`Clawd: installed terminal-focus extension to ${dest}`);
+      console.log(`Orcamon: installed terminal-focus extension to ${dest}`);
     } catch (err) {
-      console.warn(`Clawd: failed to install extension to ${dest}:`, err.message);
+      console.warn(`Orcamon: failed to install extension to ${dest}:`, err.message);
     }
   }
   if (installed > 0) {
-    console.log(`Clawd: terminal-focus extension installed to ${installed} editor(s). Restart VS Code/Cursor to activate.`);
+    console.log(`Orcamon: terminal-focus extension installed to ${installed} editor(s). Restart VS Code/Cursor to activate.`);
   }
 }
 
@@ -6344,7 +6344,7 @@ const gotTheLock = app.requestSingleInstanceLock();
 if (!gotTheLock) {
   if (process.argv.includes(REGISTER_PROTOCOL_DEV_ARG)) {
     const protocolRegistered = codexPetMain.registerProtocolClient();
-    console.log(`Clawd: clawd:// dev protocol registration ${protocolRegistered ? "succeeded" : "failed"}`);
+    console.log(`Orcamon: clawd:// dev protocol registration ${protocolRegistered ? "succeeded" : "failed"}`);
   }
   // Another instance is already running — quit silently
   app.quit();
@@ -6418,9 +6418,9 @@ if (!gotTheLock) {
         });
       }
     } catch (err) {
-      console.warn("Clawd: Codex hook balloon failed:", err && err.message);
+      console.warn("Orcamon: Codex hook balloon failed:", err && err.message);
     }
-    console.warn(`Clawd: Codex official hook needs attention (${verdict.signature}): ${verdict.detailText || ""}`);
+    console.warn(`Orcamon: Codex official hook needs attention (${verdict.signature}): ${verdict.detailText || ""}`);
   }
 
   function maybeNudgeCodexHookHealth() {
@@ -6438,7 +6438,7 @@ if (!gotTheLock) {
       }
       if (decision.shouldNotify) fireCodexHookNudge(verdict);
     } catch (err) {
-      console.warn("Clawd: Codex hook health nudge failed:", err && err.message);
+      console.warn("Orcamon: Codex hook health nudge failed:", err && err.message);
     }
   }
 
@@ -6469,9 +6469,9 @@ if (!gotTheLock) {
         return true;
       }
     } catch (err) {
-      console.warn("Clawd: preferences authority nudge failed:", err && err.message);
+      console.warn("Orcamon: preferences authority nudge failed:", err && err.message);
     }
-    console.warn(`Clawd: ${body}`);
+    console.warn(`Orcamon: ${body}`);
     return false;
   }
 
@@ -6483,7 +6483,7 @@ if (!gotTheLock) {
     require("./linux-x11-cursor").installLinuxX11CursorFallback(screen, {
       isLinuxX11: isLinux && app.commandLine.getSwitchValue("ozone-platform") === "x11",
       displayName: app.commandLine.getSwitchValue("display"),
-      onError: (err) => console.warn("Clawd: linux-x11-cursor failed:", err && err.message),
+      onError: (err) => console.warn("Orcamon: linux-x11-cursor failed:", err && err.message),
     });
 
     // Older macOS and development builds retain the padded runtime icon from
@@ -6503,7 +6503,7 @@ if (!gotTheLock) {
 
     const protocolRegistered = codexPetMain.registerProtocolClient();
     if (process.argv.includes(REGISTER_PROTOCOL_DEV_ARG)) {
-      console.log(`Clawd: clawd:// dev protocol registration ${protocolRegistered ? "succeeded" : "failed"}`);
+      console.log(`Orcamon: clawd:// dev protocol registration ${protocolRegistered ? "succeeded" : "failed"}`);
       app.quit();
       return;
     }
@@ -6529,15 +6529,15 @@ if (!gotTheLock) {
       filePath: path.join(app.getPath("userData"), "windows-process-chain-shadow.log"),
     });
     const telegramMigrationInit = initTelegramMigrationController().catch((err) => {
-      console.warn("Clawd: migration controller init failed:", err && err.message);
+      console.warn("Orcamon: migration controller init failed:", err && err.message);
       return null;
     });
     try { syncDiscordPresence("startup"); }
-    catch (err) { console.warn("Clawd: discord presence startup failed:", err && err.message); }
+    catch (err) { console.warn("Orcamon: discord presence startup failed:", err && err.message); }
     queueFeishuApprovalSync("startup");
     createWindow();
     try { recapRuntime.start(); }
-    catch (err) { console.warn("Clawd: local recap startup failed:", err && err.code ? err.code : "storage-error"); }
+    catch (err) { console.warn("Orcamon: local recap startup failed:", err && err.code ? err.code : "storage-error"); }
     // nativeTheme reads are only used to pick an appearance, so subscribing
     // after the pet window exists keeps startup free of extra reloads. The
     // first did-finish-load repeats the resolution once because the value
@@ -6551,10 +6551,10 @@ if (!gotTheLock) {
     // Kimi remains manual-only, and DeepSeek waits for its first scheduled
     // poll before decrypting the key or making a balance request.
     void _kimiQuotaRuntime.initialize().catch((err) => {
-      console.warn("Clawd: Kimi quota startup reconciliation failed:", err && err.message);
+      console.warn("Orcamon: Kimi quota startup reconciliation failed:", err && err.message);
     });
     void _deepseekBalanceRuntime.initialize().catch(() => {
-      console.warn("Clawd: DeepSeek balance startup reconciliation failed");
+      console.warn("Orcamon: DeepSeek balance startup reconciliation failed");
     });
     powerMonitor.on("suspend", () => _deepseekBalanceRuntime.suspend());
     powerMonitor.on("resume", () => _deepseekBalanceRuntime.resume());
@@ -6566,7 +6566,7 @@ if (!gotTheLock) {
       if (!controller || !telegramMigrationNudge) return;
       return telegramMigrationNudge.sync({ allowNotify: true });
     }).catch((err) => {
-      console.warn("Clawd: Telegram migration startup nudge failed:", err && err.message);
+      console.warn("Orcamon: Telegram migration startup nudge failed:", err && err.message);
     });
     holidayAccessoryRuntime.start();
     // WSL agent detection is NOT started here: scanning runs a command inside
@@ -6585,7 +6585,7 @@ if (!gotTheLock) {
       },
       log: sessionLog,
       onError: (err) => safeConsoleError(
-        "Clawd: system wake recovery failed:",
+        "Orcamon: system wake recovery failed:",
         err && err.message ? err.message : err
       ),
     });
@@ -6629,11 +6629,11 @@ if (!gotTheLock) {
     try {
       if (!_settingsController.get("tutorialSeen")) _tutorial.open();
     } catch (err) {
-      console.warn("Clawd: failed to open first-run tutorial:", err && err.message);
+      console.warn("Orcamon: failed to open first-run tutorial:", err && err.message);
     }
     codexPetMain.enqueueImportUrlsFromArgv(process.argv);
     codexPetMain.flushPendingImportUrls().catch((err) => {
-      console.warn("Clawd: Codex Pet import queue failed:", err && err.message);
+      console.warn("Orcamon: Codex Pet import queue failed:", err && err.message);
     });
 
     // Register persistent global shortcuts from the validated prefs snapshot.
@@ -6652,7 +6652,7 @@ if (!gotTheLock) {
 
     // Auto-install VS Code/Cursor terminal-focus extension
     try { installTerminalFocusExtension(); } catch (err) {
-      console.warn("Clawd: failed to auto-install terminal-focus extension:", err.message);
+      console.warn("Orcamon: failed to auto-install terminal-focus extension:", err.message);
     }
 
     // Auto-updater: setup event handlers (user triggers check via tray menu)

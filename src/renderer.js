@@ -916,7 +916,7 @@ function noteAccessoryDiagnostic(slotName, file, reason) {
   const key = `${file || "unknown"}|${reason}`;
   if (slot.diagnostics.has(key)) return;
   slot.diagnostics.add(key);
-  try { console.warn(`Clawd: ${slotName} accessory fallback for ${file || "unknown"}: ${reason}`); } catch {}
+  try { console.warn(`Orcamon: ${slotName} accessory fallback for ${file || "unknown"}: ${reason}`); } catch {}
 }
 
 function getAccessoryDescriptor(slotName, file, state) {
@@ -2080,7 +2080,7 @@ function usesDirectionalDragBridge(file) {
 function warnDirectionalDragBridgeOnce(reason) {
   if (directionalDragBridgeWarnings.has(reason)) return;
   directionalDragBridgeWarnings.add(reason);
-  console.warn(`Clawd: directional drag bridge unavailable (${reason}); keeping the fallback direction.`);
+  console.warn(`Orcamon: directional drag bridge unavailable (${reason}); keeping the fallback direction.`);
 }
 
 function applyDirectionalDragToObject(objectEl, direction, options = {}) {
@@ -2141,7 +2141,7 @@ function restartCodexPetVisualAnimation(root) {
 function warnCodexPetVisualBridgeOnce(reason) {
   if (codexPetVisualBridgeWarnings.has(reason)) return;
   codexPetVisualBridgeWarnings.add(reason);
-  console.warn(`Clawd: Codex Pet visual bridge unavailable (${reason}); using a normal media swap.`);
+  console.warn(`Orcamon: Codex Pet visual bridge unavailable (${reason}); using a normal media swap.`);
 }
 
 function applyCodexPetVisualToObject(objectEl, file, options = {}) {
@@ -2695,7 +2695,7 @@ function getPendingSwapState(next, fallbackState) {
 function forceImageChannelReload(file, state, allowImageFallback = true, options = {}) {
   if (!allowImageFallback) return false;
   if (!file) return false;
-  console.warn("Clawd: animation stayed invisible; reloading through the image channel:", file);
+  console.warn("Orcamon: animation stayed invisible; reloading through the image channel:", file);
   swapToFile(file, state, false, {
     allowImageFallback: false,
     visualRequest: options.visualRequest || null,
@@ -3021,7 +3021,7 @@ function swapToFile(file, state, useObjectChannel, options = {}) {
 function renderStateFile(requestOrState, legacySvg) {
   const visualRequest = normalizeVisualRequest(requestOrState);
   if (requestOrState && typeof requestOrState === "object" && !visualRequest) {
-    try { console.warn("Clawd: ignored malformed visual request"); } catch {}
+    try { console.warn("Orcamon: ignored malformed visual request"); } catch {}
     return;
   }
   const state = visualRequest ? visualRequest.displayState : requestOrState;
@@ -3746,7 +3746,7 @@ function reportSoundPlaybackError(phase, err) {
     window.electronAPI.reportSoundPlaybackError({ phase, message });
     return;
   }
-  try { console.warn(`Clawd sound ${phase} failed:`, message); } catch {}
+  try { console.warn(`Orcamon sound ${phase} failed:`, message); } catch {}
 }
 
 function cacheAudio(url) {

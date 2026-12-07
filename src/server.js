@@ -544,7 +544,7 @@ async function registerHooksInClaudeConfigDir(dir, meta) {
     }
     const { added, updated, removed } = result;
     if (added > 0 || updated > 0 || removed > 0) {
-      console.log(`Clawd: synced hooks in ${dir} (added ${added}, updated ${updated}, removed ${removed}) [${meta.source || "unspecified"}]`);
+      console.log(`Orcamon: synced hooks in ${dir} (added ${added}, updated ${updated}, removed ${removed}) [${meta.source || "unspecified"}]`);
     }
     return { dir, status: "ok", added, updated, removed };
   } catch (err) {
@@ -642,7 +642,7 @@ function registerClaudeHooksTask(meta) {
             };
           }
           if (statuslineResult.changed) {
-            console.log("Clawd: registered Claude Code statusline");
+            console.log("Orcamon: registered Claude Code statusline");
           }
         } else {
           claudeStatuslineIngressSuppressed = true;
@@ -653,12 +653,12 @@ function registerClaudeHooksTask(meta) {
           clearLocalClaudeQuota();
         }
       } catch (statuslineErr) {
-        console.warn("Clawd: failed to sync Claude Code statusline:", statuslineErr.message);
+        console.warn("Orcamon: failed to sync Claude Code statusline:", statuslineErr.message);
       }
     }
     const { added, updated, removed } = result;
     if (added > 0 || updated > 0 || removed > 0) {
-      console.log(`Clawd: synced hooks (added ${added}, updated ${updated}, removed ${removed}) [${meta.source || "unspecified"}]`);
+      console.log(`Orcamon: synced hooks (added ${added}, updated ${updated}, removed ${removed}) [${meta.source || "unspecified"}]`);
     }
 
     // Never trust the installer's own success signal alone — re-read and
@@ -907,7 +907,7 @@ function setClaudeAutoStart(callOptions = {}) {
         try {
           unregisterAutoStart({ ...claudeMutationControlsForDir(dir) });
         } catch (err) {
-          console.warn(`Clawd: failed to remove Claude auto-start from ${dir}:`, err && err.message);
+          console.warn(`Orcamon: failed to remove Claude auto-start from ${dir}:`, err && err.message);
         }
       }
       return { status: "ok", enabled };
@@ -1150,7 +1150,7 @@ function syncExtraClaudeSettingsWatchers() {
     const watcher = createExtraClaudeSettingsWatcher(dir);
     extraClaudeSettingsWatchers.set(dir, watcher);
     try { watcher.start(); } catch (err) {
-      console.warn(`Clawd: failed to watch Claude config folder ${dir}:`, err && err.message);
+      console.warn(`Orcamon: failed to watch Claude config folder ${dir}:`, err && err.message);
     }
   }
 }
@@ -1389,7 +1389,7 @@ function startHttpServer() {
         return;
       }
       startupFailure = failure;
-      console.warn(`Clawd local server failed (${failure.code}, port ${failure.port}): ${failure.message}`);
+      console.warn(`Orcamon local server failed (${failure.code}, port ${failure.port}): ${failure.message}`);
       settle(null);
     };
     const listen = () => {
@@ -1408,10 +1408,10 @@ function startHttpServer() {
       }
       let runtimeWritten = false;
       try { runtimeWritten = writeCurrentRuntimeConfig(port) === true; }
-      catch (err) { console.warn("Failed to write the Clawd runtime file:", (err && err.message) || err); }
+      catch (err) { console.warn("Failed to write the Orcamon runtime file:", (err && err.message) || err); }
       if (!runtimeWritten) {
         const dynamic = !SERVER_PORTS.includes(port);
-        console.warn(`Clawd runtime file was not written (${runtimeConfigFilePath()}) — `
+        console.warn(`Orcamon runtime file was not written (${runtimeConfigFilePath()}) — `
           + (dynamic ? "dynamic listener closed; check Doctor → Local server"
             : "hook process metadata will be omitted until this is repaired (see Doctor → Local server)"));
         if (dynamic) {
@@ -1425,9 +1425,9 @@ function startHttpServer() {
       if (runtimeWritten && !SERVER_PORTS.includes(port)) {
         let saved = false;
         try { saved = writePortHint(port) === true; } catch {}
-        if (!saved) console.warn("Clawd could not save its local server restart port hint");
+        if (!saved) console.warn("Orcamon could not save its local server restart port hint");
       }
-      console.log(`Clawd state server listening on 127.0.0.1:${port}`);
+      console.log(`Orcamon state server listening on 127.0.0.1:${port}`);
       setImmediateFn(() => { syncEnabledStartupIntegrations(); });
       settle(port);
     });

@@ -969,7 +969,7 @@ function registerHermesPlugin(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd Hermes plugin -> ${base.pluginDir}`);
+    console.log(`Orcamon Hermes plugin -> ${base.pluginDir}`);
     console.log(`  Installed: ${installed}, updated: ${updated}, skipped: ${skipped}`);
     if (results.length > 1) console.log(`  Profiles synced: ${results.length - 1}`);
     console.log("  Enabled: orcamon");
@@ -1073,7 +1073,7 @@ function unregisterHermesPlugin(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd Hermes plugin removed -> ${pluginDir}`);
+    console.log(`Orcamon Hermes plugin removed -> ${pluginDir}`);
     if (profileResults.length > 1) console.log(`  Profiles cleaned: ${profileResults.length - 1}`);
     for (const warning of warnings) console.warn(`  Warning: ${warning}`);
   }

@@ -49,7 +49,7 @@ function registerTraeCodeHooks(options = {}) {
   if (!options.hooksPath) {
     const traeDir = path.dirname(hooksPath);
     if (!fs.existsSync(traeDir)) {
-      if (!options.silent) console.log("Clawd: ~/.trae-cn/ not found — skipping TraeCode hook registration");
+      if (!options.silent) console.log("Orcamon: ~/.trae-cn/ not found — skipping TraeCode hook registration");
       return { added: 0, skipped: 0, updated: 0 };
     }
   }
@@ -197,7 +197,7 @@ function registerTraeCodeHooks(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd TraeCode hooks → ${hooksPath}`);
+    console.log(`Orcamon TraeCode hooks → ${hooksPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
   }
 
@@ -235,7 +235,7 @@ function unregisterTraeCodeHooks(options = {}) {
 
   let backupPath = null;
   if (changed) backupPath = writeJsonAtomicWithBackup(hooksPath, settings, options);
-  if (!options.silent) console.log(`Clawd TraeCode hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon TraeCode hooks removed: ${removed}`);
   const result = { removed, changed, hooksPath };
   if (options.backup === true) result.backupPath = backupPath;
   return result;

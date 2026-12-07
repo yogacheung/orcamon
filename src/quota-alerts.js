@@ -122,7 +122,7 @@ function createQuotaAlerts(options = {}) {
         });
       }
     } catch (error) {
-      if (!error || error.code !== "ENOENT") warn("Clawd: quota alert history could not be read", error);
+      if (!error || error.code !== "ENOENT") warn("Orcamon: quota alert history could not be read", error);
     }
   }
 
@@ -146,7 +146,7 @@ function createQuotaAlerts(options = {}) {
       return true;
     } catch (error) {
       try { fs.unlinkSync(tmpPath); } catch {}
-      warn("Clawd: quota alert history could not be saved", error);
+      warn("Orcamon: quota alert history could not be saved", error);
       return false;
     }
   }
@@ -197,13 +197,13 @@ function createQuotaAlerts(options = {}) {
         }
       }, (error) => {
         if (pending.get(record.key) === token) failed();
-        warn("Clawd: quota alert notification could not be shown", error);
+        warn("Orcamon: quota alert notification could not be shown", error);
       })
         .finally(() => { if (pending.get(record.key) === token) pending.delete(record.key); });
       return false;
     } catch (error) {
       failed();
-      warn("Clawd: quota alert notification could not be shown", error);
+      warn("Orcamon: quota alert notification could not be shown", error);
       return false;
     }
   }

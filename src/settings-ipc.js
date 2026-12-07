@@ -857,7 +857,7 @@ function registerSettingsIpc(options = {}) {
           : decorated;
       });
     } catch (err) {
-      console.warn("Clawd: settings:list-themes failed:", err && err.message);
+      console.warn("Orcamon: settings:list-themes failed:", err && err.message);
       return [];
     }
   });
@@ -972,7 +972,7 @@ function registerSettingsIpc(options = {}) {
       });
       return { confirmed: response === 0 };
     } catch (err) {
-      console.warn("Clawd: confirm-uninstall-official-theme dialog failed:", err && err.message);
+      console.warn("Orcamon: confirm-uninstall-official-theme dialog failed:", err && err.message);
       return { confirmed: false };
     }
   });
@@ -1092,7 +1092,7 @@ function registerSettingsIpc(options = {}) {
       });
       return { confirmed: response === 0 };
     } catch (err) {
-      console.warn("Clawd: confirm-remove-theme dialog failed:", err && err.message);
+      console.warn("Orcamon: confirm-remove-theme dialog failed:", err && err.message);
       return { confirmed: false };
     }
   });
@@ -1116,7 +1116,7 @@ function registerSettingsIpc(options = {}) {
         : [];
       return [...getAllAgents().map(mapAgentMetadata), ...custom];
     } catch (err) {
-      console.warn("Clawd: settings:list-agents failed:", err && err.message);
+      console.warn("Orcamon: settings:list-agents failed:", err && err.message);
       return [];
     }
   });
@@ -1196,7 +1196,7 @@ function registerSettingsIpc(options = {}) {
       }
       return detectAgentInstallations(detectorOptions);
     } catch (err) {
-      console.warn("Clawd: settings:detect-agent-installations failed:", err && err.message);
+      console.warn("Orcamon: settings:detect-agent-installations failed:", err && err.message);
       return {
         checkedAt: now(),
         agents: [],
@@ -1218,7 +1218,7 @@ function registerSettingsIpc(options = {}) {
       if (state && state.errors) {
         const broken = ["web", "desktop"].filter((profile) => state.errors[profile]);
         if (broken.length) {
-          console.warn(`Clawd: DeepSeek Harness notices unreadable for ${broken.join(", ")}`);
+          console.warn(`Orcamon: DeepSeek Harness notices unreadable for ${broken.join(", ")}`);
         }
       }
       const notices = [];
@@ -1231,7 +1231,7 @@ function registerSettingsIpc(options = {}) {
       notices.sort(compareDshNoticeViews);
       return { notices };
     } catch (err) {
-      console.warn("Clawd: settings:dsh-notices failed:", err && err.message);
+      console.warn("Orcamon: settings:dsh-notices failed:", err && err.message);
       return { notices: [] };
     }
   });
@@ -1258,7 +1258,7 @@ function registerSettingsIpc(options = {}) {
     try {
       heroSvgContent = fs.readFileSync(aboutHeroSvgPath, "utf8");
     } catch (err) {
-      console.warn("Clawd: failed to read about hero SVG:", err && err.message);
+      console.warn("Orcamon: failed to read about hero SVG:", err && err.message);
     }
     let pendingUpdateVersion = "";
     let autoUpdateCheck = true;

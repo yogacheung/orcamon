@@ -313,7 +313,7 @@ function createAccountQuotaStore(options = {}) {
       return true;
     } catch (err) {
       try { fs.unlinkSync(tmpPath); } catch {}
-      logWarn("Clawd: account-quota persist failed:", err && err.message);
+      logWarn("Orcamon: account-quota persist failed:", err && err.message);
       return false;
     }
   }
@@ -346,7 +346,7 @@ function createAccountQuotaStore(options = {}) {
     const sourceHost = requestedDisplayHost;
     let record = sources.get(key);
     if (!record && sources.size >= MAX_SOURCES) {
-      logWarn("Clawd: account-quota source cap reached, dropping report from:", key || "(local)");
+      logWarn("Orcamon: account-quota source cap reached, dropping report from:", key || "(local)");
       return { accepted: false, changed: false };
     }
     let changed = !!record && record.host !== sourceHost;

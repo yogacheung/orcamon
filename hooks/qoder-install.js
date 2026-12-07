@@ -305,7 +305,7 @@ function registerQoderHooks(options = {}) {
   if (changed) writeJsonAtomic(settingsPath, settings);
 
   if (!options.silent) {
-    console.log(`Clawd Qoder hooks → ${settingsPath}`);
+    console.log(`Orcamon Qoder hooks → ${settingsPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
   }
 
@@ -387,7 +387,7 @@ function unregisterQoderHooks(options = {}) {
   }
 
   if (changed) writeJsonAtomic(settingsPath, settings);
-  if (!options.silent) console.log(`Clawd Qoder hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon Qoder hooks removed: ${removed}`);
   return { removed };
 }
 

@@ -301,7 +301,7 @@
 
     const crabWrap = document.createElement("div");
     crabWrap.className = "about-crab-wrap";
-    crabWrap.title = "Clawd";
+    crabWrap.title = "Orcamon";
 
     const title = document.createElement("h2");
     title.className = "about-title";

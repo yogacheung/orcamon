@@ -131,7 +131,7 @@ function createSettingsController({
       prefs.save(prefsPath, snapshot);
       return { status: "ok" };
     } catch (err) {
-      console.warn("Clawd: failed to persist prefs:", err && err.message);
+      console.warn("Orcamon: failed to persist prefs:", err && err.message);
       return { status: "error", message: err && err.message };
     }
   }

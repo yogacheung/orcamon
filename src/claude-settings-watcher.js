@@ -510,7 +510,7 @@ function createClaudeSettingsWatcher(ctx = {}) {
       const reasonCode = report.degradedReason || "resolver-failed";
       const sourceMissing = reasonCode === "source-script-missing";
       if (sourceMissing && !sourceMissingLogged) {
-        console.warn("Clawd: the current Claude hook source script is missing — reinstall or re-extract Clawd to restore automatic hook repair");
+        console.warn("Orcamon: the current Claude hook source script is missing — reinstall or re-extract Orcamon to restore automatic hook repair");
         sourceMissingLogged = true;
       } else if (!sourceMissing) {
         sourceMissingLogged = false;
@@ -534,7 +534,7 @@ function createClaudeSettingsWatcher(ctx = {}) {
       // Rewriting settings.json here would only point it at a path that
       // still doesn't exist — reconcile is deliberately never attempted.
       if (!sourceMissingLogged) {
-        console.warn("Clawd: the current Claude hook source script is missing — reinstall or re-extract Clawd to restore automatic hook repair");
+        console.warn("Orcamon: the current Claude hook source script is missing — reinstall or re-extract Orcamon to restore automatic hook repair");
         sourceMissingLogged = true;
       }
       updateHealthStatus({
@@ -608,7 +608,7 @@ function createClaudeSettingsWatcher(ctx = {}) {
       // external fix, and re-popping the same notification every 5 minutes
       // would just be noise (#657 plan §4.6: "不得每轮重复弹通知").
       if (!shrinkNotified) {
-        console.warn("Clawd: settings.json shrank suspiciously — skipping auto-repair to preserve third-party hooks");
+        console.warn("Orcamon: settings.json shrank suspiciously — skipping auto-repair to preserve third-party hooks");
         if (typeof ctx.notifySuspiciousShrink === "function") ctx.notifySuspiciousShrink(lastTrustedSnapshot, currentSnapshot);
         shrinkNotified = true;
       }
@@ -757,7 +757,7 @@ function createClaudeSettingsWatcher(ctx = {}) {
         updateTrustedSnapshot(seedRaw, seedReport);
       }
     } catch (err) {
-      console.warn("Clawd: could not seed settings baseline:", err.message);
+      console.warn("Orcamon: could not seed settings baseline:", err.message);
     }
 
     try {
@@ -771,11 +771,11 @@ function createClaudeSettingsWatcher(ctx = {}) {
       });
       if (settingsWatcher && typeof settingsWatcher.on === "function") {
         settingsWatcher.on("error", (err) => {
-          console.warn("Clawd: settings watcher error:", err.message);
+          console.warn("Orcamon: settings watcher error:", err.message);
         });
       }
     } catch (err) {
-      console.warn("Clawd: failed to watch settings directory:", err.message);
+      console.warn("Orcamon: failed to watch settings directory:", err.message);
       settingsWatcher = null;
       return false;
     }

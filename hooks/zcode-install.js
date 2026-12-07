@@ -473,7 +473,7 @@ function registerZcodeHooks(options = {}) {
   const settingsPath = options.settingsPath || path.join(parentDir, "cli", "config.json");
 
   if (!options.settingsPath && !fs.existsSync(parentDir)) {
-    if (!options.silent) console.log("Clawd: ~/.zcode/ not found - skipping ZCode hook registration");
+    if (!options.silent) console.log("Orcamon: ~/.zcode/ not found - skipping ZCode hook registration");
     return { added: 0, skipped: 0, updated: 0, warnings: [] };
   }
 
@@ -650,10 +650,10 @@ function registerZcodeHooks(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd ZCode hooks -> ${settingsPath}`);
+    console.log(`Orcamon ZCode hooks -> ${settingsPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
     if (migrated.removed > 0) {
-      console.log(`  Migrated: removed ${migrated.removed} stale Clawd Claude hook(s) imported from Claude config`);
+      console.log(`  Migrated: removed ${migrated.removed} stale Orcamon Claude hook(s) imported from Claude config`);
     }
     for (const warning of warnings) console.warn(`  Warning: ${warning}`);
   }
@@ -723,7 +723,7 @@ function unregisterZcodeHooks(options = {}) {
 
   let backupPath = null;
   if (changed) backupPath = writeJsonAtomicWithBackup(settingsPath, settings, options);
-  if (!options.silent) console.log(`Clawd ZCode hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon ZCode hooks removed: ${removed}`);
   const result = { removed, changed, settingsPath };
   if (options.backup === true) result.backupPath = backupPath;
   return result;

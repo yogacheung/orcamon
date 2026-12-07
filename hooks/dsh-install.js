@@ -4189,7 +4189,7 @@ async function repairDisabledDshProfile(options, scoped, locked, record, runtime
   if (profile === WEB_PROFILE_NAME) await clearManualGenerationReference(options);
   if (latch) await clearInspectionLatch(scoped);
   await cleanUnreferencedGenerations(targetBundleHash, options);
-  if (!silent) console.log(`Clawd: DeepSeek Harness ${profile} repair ready (${targetBundleHash.slice(0, 12)})`);
+  if (!silent) console.log(`Orcamon: DeepSeek Harness ${profile} repair ready (${targetBundleHash.slice(0, 12)})`);
   const success = {
     status: "ok",
     updated: true,
@@ -4589,7 +4589,7 @@ async function syncDshProfile(options, target) {
       // Clear this side's latch before cleanup so it does not pause it.
       if (lockedLatch) await clearInspectionLatch(scoped);
       await cleanUnreferencedGenerations(generation.bundleHash, options);
-      if (!silent) console.log(`Clawd: DeepSeek Harness ${profile} bridge ready (${generation.bundleHash.slice(0, 12)})`);
+      if (!silent) console.log(`Orcamon: DeepSeek Harness ${profile} bridge ready (${generation.bundleHash.slice(0, 12)})`);
       const success = {
         status: "ok",
         updated: true,

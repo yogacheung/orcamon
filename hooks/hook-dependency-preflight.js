@@ -56,7 +56,7 @@ function findMissingHookDependencies(entryNames, options = {}) {
 
 function formatMissingHookDependencies(missing) {
   const lines = [
-    "Clawd: refusing to install — required hook files are unavailable.",
+    "Orcamon: refusing to install — required hook files are unavailable.",
     "",
   ];
   for (const { name, from, code } of missing) {

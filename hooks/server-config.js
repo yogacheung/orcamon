@@ -1153,7 +1153,7 @@ function isClawdOrElectronPath(value) {
   if (!norm) return false;
   // Reject the packaged Electron host. Match by basename so we don't false-flag
   // a legitimate Node living under a parent folder whose name happens to
-  // contain "Clawd" or "Electron".
+  // contain "Orcamon" or "Electron".
   const base = path.win32.basename(norm);
   return base.includes("orcamon") || base === "electron.exe";
 }

@@ -137,7 +137,7 @@ function createSettingsEffectRouter(options = {}) {
         throw new Error("renderer unavailable");
       }
     } catch (err) {
-      warn(logWarn, "Clawd: accessory renderer delivery failed:", err);
+      warn(logWarn, "Orcamon: accessory renderer delivery failed:", err);
       return false;
     }
 
@@ -155,7 +155,7 @@ function createSettingsEffectRouter(options = {}) {
       repositionPetAccessoryFloatingSurfaces();
       return true;
     } catch (err) {
-      warn(logWarn, "Clawd: accessory geometry apply failed:", err);
+      warn(logWarn, "Orcamon: accessory geometry apply failed:", err);
       return false;
     }
   }
@@ -169,26 +169,26 @@ function createSettingsEffectRouter(options = {}) {
     if ("showTray" in changes) {
       safeCall(
         logWarn,
-        "Clawd: tray toggle failed:",
+        "Orcamon: tray toggle failed:",
         changes.showTray ? createTray : destroyTray
       );
     }
     if ("showDock" in changes) {
-      safeCall(logWarn, "Clawd: applyDockVisibility failed:", applyDockVisibility);
+      safeCall(logWarn, "Orcamon: applyDockVisibility failed:", applyDockVisibility);
     }
     if ("lowPowerIdleMode" in changes) {
       sendToRenderer("low-power-idle-mode-change", changes.lowPowerIdleMode);
       // The renderer owns the media-channel substitution, but main must own
       // the request generation and settlement. Re-request only after the mode
       // IPC so the next state-change resolves against the new low-power flag.
-      safeCall(logWarn, "Clawd: low-power visual refresh failed:", refreshDisplayedVisual);
+      safeCall(logWarn, "Orcamon: low-power visual refresh failed:", refreshDisplayedVisual);
       // If the HUD/ring were already hidden when low-power mode was enabled,
       // no visibility transition would otherwise schedule their delayed
       // destruction. Re-sync after mirrors update so hidden windows are
       // reclaimed under the new policy.
       safeCall(
         logWarn,
-        "Clawd: low-power Session HUD sync failed:",
+        "Orcamon: low-power Session HUD sync failed:",
         syncSessionHudVisibility
       );
     }
@@ -200,7 +200,7 @@ function createSettingsEffectRouter(options = {}) {
     if ("themeAppearance" in changes) {
       // Prefs are already committed here, so the runtime reads the new value
       // itself; no appearance argument needs to be threaded through commands.
-      safeCall(logWarn, "Clawd: theme appearance sync failed:", syncActiveThemeAppearance);
+      safeCall(logWarn, "Orcamon: theme appearance sync failed:", syncActiveThemeAppearance);
     }
     if (
       "petAccessory" in changes
@@ -212,15 +212,15 @@ function createSettingsEffectRouter(options = {}) {
       applyAccessoryCandidate(activeTheme, snapshot);
     }
     if ("keepAwakeWhileWorking" in changes) {
-      safeCall(logWarn, "Clawd: reconcilePowerSaveBlocker failed:", reconcilePowerSaveBlocker);
+      safeCall(logWarn, "Orcamon: reconcilePowerSaveBlocker failed:", reconcilePowerSaveBlocker);
     }
     if ("recapEnabled" in changes) {
-      safeCall(logWarn, "Clawd: recap recording toggle failed:", setRecapEnabled, changes.recapEnabled);
+      safeCall(logWarn, "Orcamon: recap recording toggle failed:", setRecapEnabled, changes.recapEnabled);
     }
     if ("lang" in changes) {
-      safeCall(logWarn, "Clawd: dashboard lang broadcast failed:", sendDashboardI18n);
-      safeCall(logWarn, "Clawd: session HUD lang broadcast failed:", sendSessionHudI18n);
-      safeCall(logWarn, "Clawd: window title sync failed:", syncWindowTitles);
+      safeCall(logWarn, "Orcamon: dashboard lang broadcast failed:", sendDashboardI18n);
+      safeCall(logWarn, "Orcamon: session HUD lang broadcast failed:", sendSessionHudI18n);
+      safeCall(logWarn, "Orcamon: window title sync failed:", syncWindowTitles);
     }
     // Localized display labels live in snapshots. Refresh after mirrors and
     // dictionaries, also coalescing a simultaneous alias change into one send.
@@ -228,7 +228,7 @@ function createSettingsEffectRouter(options = {}) {
     if ("lang" in changes || "sessionAliases" in changes || "agents" in changes) {
       safeCall(
         logWarn,
-        "Clawd: session title snapshot broadcast failed:",
+        "Orcamon: session title snapshot broadcast failed:",
         emitSessionSnapshot,
         { force: true }
       );
@@ -236,7 +236,7 @@ function createSettingsEffectRouter(options = {}) {
     if ("permissionAutomationMode" in changes) {
       safeCall(
         logWarn,
-        "Clawd: session automation effective-mode snapshot refresh failed:",
+        "Orcamon: session automation effective-mode snapshot refresh failed:",
         emitSessionSnapshot,
         { force: true }
       );
@@ -250,13 +250,13 @@ function createSettingsEffectRouter(options = {}) {
       if (!effectivePermissionPreview) {
         safeCall(
           logWarn,
-          "Clawd: disable mobile permission observation failed:",
+          "Orcamon: disable mobile permission observation failed:",
           disableMobilePermissionObservation
         );
       }
       safeCall(
         logWarn,
-        "Clawd: enqueue mobile preview reconciliation failed:",
+        "Orcamon: enqueue mobile preview reconciliation failed:",
         enqueueMobilePreviewReconcile,
         snapshot
       );
@@ -264,23 +264,23 @@ function createSettingsEffectRouter(options = {}) {
 
     // 2. Reactive side effects.
     if ("agents" in changes) {
-      safeCall(logWarn, "Clawd: pending attention refresh failed:", refreshPendingAttention);
+      safeCall(logWarn, "Orcamon: pending attention refresh failed:", refreshPendingAttention);
     }
     const suppressKiroReminders = changes.notificationBubbleAutoCloseSeconds === 0
       || changes.hideBubbles === true
       || changes.permissionBubblesEnabled === false;
     if (suppressKiroReminders) {
-      safeCall(logWarn, "Clawd: clear Kiro reminders failed:", clearKiroDesktopReminderCards, "settings-policy-disabled");
+      safeCall(logWarn, "Orcamon: clear Kiro reminders failed:", clearKiroDesktopReminderCards, "settings-policy-disabled");
     }
     const resumeKiroReminders = changes.notificationBubbleAutoCloseSeconds > 0
       || changes.hideBubbles === false
       || changes.permissionBubblesEnabled === true
       || changes.agents?.["kiro-desktop"]?.permissionsEnabled === true;
     if (!suppressKiroReminders && resumeKiroReminders) {
-      safeCall(logWarn, "Clawd: resync Kiro reminders failed:", resyncKiroDesktopReminderCards);
+      safeCall(logWarn, "Orcamon: resync Kiro reminders failed:", resyncKiroDesktopReminderCards);
     }
     if ("hideBubbles" in changes || "permissionBubblesEnabled" in changes) {
-      safeCall(logWarn, "Clawd: syncPermissionShortcuts failed:", syncPermissionShortcuts);
+      safeCall(logWarn, "Orcamon: syncPermissionShortcuts failed:", syncPermissionShortcuts);
     }
     if (
       ("permissionBubblesEnabled" in changes && changes.permissionBubblesEnabled === false) ||
@@ -288,7 +288,7 @@ function createSettingsEffectRouter(options = {}) {
     ) {
       safeCall(
         logWarn,
-        "Clawd: dismiss interactive bubbles failed:",
+        "Orcamon: dismiss interactive bubbles failed:",
         dismissInteractivePermissionBubbles
       );
     }
@@ -302,7 +302,7 @@ function createSettingsEffectRouter(options = {}) {
         clearClaudeTurnAskBubbles(undefined, "settings-policy-disabled");
         clearKimiNotifyBubbles(undefined, "settings-policy-disabled");
       } catch (err) {
-        warn(logWarn, "Clawd: clear notification bubbles failed:", err);
+        warn(logWarn, "Orcamon: clear notification bubbles failed:", err);
       }
     } else if (
       "notificationBubbleAutoCloseSeconds" in changes &&
@@ -310,7 +310,7 @@ function createSettingsEffectRouter(options = {}) {
     ) {
       safeCall(
         logWarn,
-        "Clawd: refresh notification bubble timers failed:",
+        "Orcamon: refresh notification bubble timers failed:",
         refreshPassiveNotifyAutoClose
       );
     }
@@ -324,7 +324,7 @@ function createSettingsEffectRouter(options = {}) {
     ) {
       safeCall(
         logWarn,
-        "Clawd: clear Codex remote fallback notices failed:",
+        "Orcamon: clear Codex remote fallback notices failed:",
         clearCodexRemoteFallbackNotices,
         "settings-policy-disabled"
       );
@@ -333,14 +333,14 @@ function createSettingsEffectRouter(options = {}) {
       ("updateBubbleAutoCloseSeconds" in changes && changes.updateBubbleAutoCloseSeconds === 0) ||
       ("hideBubbles" in changes && changes.hideBubbles === true)
     ) {
-      safeCall(logWarn, "Clawd: hide update bubble failed:", hideUpdateBubbleForPolicy);
+      safeCall(logWarn, "Orcamon: hide update bubble failed:", hideUpdateBubbleForPolicy);
     } else if (
       "updateBubbleAutoCloseSeconds" in changes &&
       changes.updateBubbleAutoCloseSeconds > 0
     ) {
       safeCall(
         logWarn,
-        "Clawd: refresh update bubble timer failed:",
+        "Orcamon: refresh update bubble timer failed:",
         refreshUpdateBubbleAutoClose
       );
     }
@@ -349,17 +349,17 @@ function createSettingsEffectRouter(options = {}) {
     if ("permissionBubbleAutoCloseSeconds" in changes) {
       safeCall(
         logWarn,
-        "Clawd: refresh permission bubble timer failed:",
+        "Orcamon: refresh permission bubble timer failed:",
         refreshPermissionAutoCloseForPolicy
       );
     }
     if (Object.keys(changes).some((key) => BUBBLE_PLACEMENT_KEYS.has(key))) {
-      safeCall(logWarn, "Clawd: repositionFloatingBubbles failed:", repositionFloatingBubbles);
+      safeCall(logWarn, "Orcamon: repositionFloatingBubbles failed:", repositionFloatingBubbles);
     }
     if ("textScale" in changes || "textScaleByDisplay" in changes) {
       // applyTextScale owns the whole cascade: per-display zoom on live text
       // windows, fixed-width window resize, and bubble/HUD repositioning.
-      safeCall(logWarn, "Clawd: applyTextScale failed:", applyTextScale);
+      safeCall(logWarn, "Orcamon: applyTextScale failed:", applyTextScale);
     }
     if ("sessionHudPinned" in changes) {
       // Pinned transitions are handled inside session-hud.js so the visible
@@ -370,7 +370,7 @@ function createSettingsEffectRouter(options = {}) {
       try {
         handleSessionHudPinnedChanged(changes.sessionHudPinned);
       } catch (err) {
-        warn(logWarn, "Clawd: session HUD pinned change failed:", err);
+        warn(logWarn, "Orcamon: session HUD pinned change failed:", err);
       }
     }
     if (
@@ -391,7 +391,7 @@ function createSettingsEffectRouter(options = {}) {
         syncSessionHudVisibility();
         repositionFloatingBubbles();
       } catch (err) {
-        warn(logWarn, "Clawd: session HUD setting sync failed:", err);
+        warn(logWarn, "Orcamon: session HUD setting sync failed:", err);
       }
     }
     if ("quotaMergeSources" in changes) {
@@ -400,16 +400,16 @@ function createSettingsEffectRouter(options = {}) {
         // forced re-emit is needed for the Dashboard/HUD to pick it up.
         emitSessionSnapshot({ force: true });
       } catch (err) {
-        warn(logWarn, "Clawd: quota merge mode re-emit failed:", err);
+        warn(logWarn, "Orcamon: quota merge mode re-emit failed:", err);
       }
     }
     if ("sessionHudHideCompletedCodexEphemeral" in changes || "sessionHudHideActiveCodexEphemeral" in changes) {
       // Rebuild the snapshot immediately;
       // never run lifecycle cleanup, acknowledge completion or touch approvals.
-      safeCall(logWarn, "Clawd: Codex ephemeral HUD preference refresh failed:",
+      safeCall(logWarn, "Orcamon: Codex ephemeral HUD preference refresh failed:",
         emitSessionSnapshot, { force: true });
       if ("sessionHudHideActiveCodexEphemeral" in changes) {
-        safeCall(logWarn, "Clawd: Codex ephemeral pet preference refresh failed:", refreshPetPresentation);
+        safeCall(logWarn, "Orcamon: Codex ephemeral pet preference refresh failed:", refreshPetPresentation);
       }
     }
     if ("sessionHudCleanupDetached" in changes && changes.sessionHudCleanupDetached === true) {
@@ -417,12 +417,12 @@ function createSettingsEffectRouter(options = {}) {
         cleanStaleSessions();
         emitSessionSnapshot({ force: true });
       } catch (err) {
-        warn(logWarn, "Clawd: detached session cleanup sweep failed:", err);
+        warn(logWarn, "Orcamon: detached session cleanup sweep failed:", err);
       }
     } else if ("sessionHudCleanupDetached" in changes) {
       safeCall(
         logWarn,
-        "Clawd: detached session cleanup snapshot refresh failed:",
+        "Orcamon: detached session cleanup snapshot refresh failed:",
         emitSessionSnapshot,
         { force: true }
       );
@@ -437,38 +437,38 @@ function createSettingsEffectRouter(options = {}) {
         cleanStaleSessions();
         emitSessionSnapshot({ force: true });
       } catch (err) {
-        warn(logWarn, "Clawd: stale cleanup config refresh failed:", err);
+        warn(logWarn, "Orcamon: stale cleanup config refresh failed:", err);
       }
     }
     if ("allowEdgePinning" in changes) {
       safeCall(
         logWarn,
-        "Clawd: allowEdgePinning re-clamp failed:",
+        "Orcamon: allowEdgePinning re-clamp failed:",
         reclampPetAfterEdgePinningChange
       );
     }
     if ("disableMiniMode" in changes && changes.disableMiniMode && getMiniMode()) {
-      safeCall(logWarn, "Clawd: disableMiniMode exit failed:", exitMiniMode);
+      safeCall(logWarn, "Orcamon: disableMiniMode exit failed:", exitMiniMode);
     }
     if ("eyeTrackingEnabled" in changes) {
       // #1276: park the gaze forward (or force a resend when re-enabled) so
       // the toggle applies without waiting for the next cursor move.
       safeCall(
         logWarn,
-        "Clawd: eyeTrackingEnabled change failed:",
+        "Orcamon: eyeTrackingEnabled change failed:",
         applyEyeTrackingEnabledChange,
         changes.eyeTrackingEnabled
       );
     }
     if ("idleVisual" in changes) {
-      safeCall(logWarn, "Clawd: idle visual refresh failed:", refreshIdleVisual);
+      safeCall(logWarn, "Orcamon: idle visual refresh failed:", refreshIdleVisual);
     }
 
     // 3. Menu rebuild: only for menu-affecting keys to avoid thrashing on
     // window position / mini state changes.
     for (const key of Object.keys(changes)) {
       if (MENU_AFFECTING_KEYS.has(key)) {
-        safeCall(logWarn, "Clawd: rebuildAllMenus failed:", rebuildAllMenus);
+        safeCall(logWarn, "Orcamon: rebuildAllMenus failed:", rebuildAllMenus);
         break;
       }
     }
@@ -484,7 +484,7 @@ function createSettingsEffectRouter(options = {}) {
         }
       }
     } catch (err) {
-      warn(logWarn, "Clawd: settings-changed broadcast failed:", err);
+      warn(logWarn, "Orcamon: settings-changed broadcast failed:", err);
     }
   }
 
@@ -492,7 +492,7 @@ function createSettingsEffectRouter(options = {}) {
     const nextTogglePetShortcut = (snapshot && snapshot.shortcuts && snapshot.shortcuts.togglePet) || null;
     if (nextTogglePetShortcut === lastTogglePetShortcut) return;
     lastTogglePetShortcut = nextTogglePetShortcut;
-    safeCall(logWarn, "Clawd: rebuildAllMenus failed:", rebuildAllMenus);
+    safeCall(logWarn, "Orcamon: rebuildAllMenus failed:", rebuildAllMenus);
   }
 
   function start() {

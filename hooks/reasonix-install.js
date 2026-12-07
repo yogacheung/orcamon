@@ -303,7 +303,7 @@ function registerReasonixHooks(options = {}) {
   if (!settingsPath) {
     const message = "REASONIX_HOME contains an unresolved variable or expands to an empty path; refusing to register hooks";
     if (!options.silent) throw new Error(message);
-    console.warn(`Clawd: ${message}`);
+    console.warn(`Orcamon: ${message}`);
     return {
       status: "skipped",
       reason: "reasonix-home-invalid",
@@ -317,7 +317,7 @@ function registerReasonixHooks(options = {}) {
   // Skip if Reasonix home doesn't exist (Reasonix not installed/initialized).
   const reasonixDir = path.dirname(settingsPath);
   if (!options.settingsPath && !fs.existsSync(reasonixDir)) {
-    if (!options.silent) console.log(`Clawd: ${reasonixDir} not found — skipping Reasonix hook registration`);
+    if (!options.silent) console.log(`Orcamon: ${reasonixDir} not found — skipping Reasonix hook registration`);
     return { added: 0, skipped: 0, updated: 0 };
   }
 
@@ -378,7 +378,7 @@ function registerReasonixHooks(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd Reasonix hooks → ${settingsPath}`);
+    console.log(`Orcamon Reasonix hooks → ${settingsPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
   }
 
@@ -413,7 +413,7 @@ function unregisterReasonixHooksAtPath(settingsPath, options = {}) {
 
   let backupPath = null;
   if (changed) backupPath = writeJsonAtomicWithBackup(settingsPath, settings, options);
-  if (!options.silent) console.log(`Clawd Reasonix hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon Reasonix hooks removed: ${removed}`);
   const result = { removed, changed, settingsPath };
   if (options.backup === true) result.backupPath = backupPath;
   return result;
@@ -440,7 +440,7 @@ function unregisterReasonixHooks(options = {}) {
         results: [],
       };
     }
-    console.warn(`Clawd: ${message}`);
+    console.warn(`Orcamon: ${message}`);
     return {
       status: "skipped",
       reason: "reasonix-home-invalid",
@@ -478,7 +478,7 @@ function unregisterReasonixHooks(options = {}) {
     if (result.backupPath) backupPaths.push(result.backupPath);
   }
 
-  if (!options.silent) console.log(`Clawd Reasonix hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon Reasonix hooks removed: ${removed}`);
   const primary = results.find((result) => result.changed) || results[0];
   const result = {
     removed,

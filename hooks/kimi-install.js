@@ -318,7 +318,7 @@ function registerKimiHooksAtTarget(target, options = {}) {
   // CLI is not installed, or a custom path points to a non-existent home).
   const kimiDir = target.parentDir;
   if (!fs.existsSync(kimiDir)) {
-    if (!options.silent) console.log(`Clawd: ${kimiDir} not found — skipping Kimi hook registration`);
+    if (!options.silent) console.log(`Orcamon: ${kimiDir} not found — skipping Kimi hook registration`);
     return { added: 0, skipped: 0, updated: 0, flavor: target.flavor, settingsPath, present: false };
   }
 
@@ -400,7 +400,7 @@ function registerKimiHooksAtTarget(target, options = {}) {
       fs.writeFileSync(settingsPath, content);
     }
     if (!options.silent) {
-      console.log(`Clawd Kimi hooks → ${settingsPath}`);
+      console.log(`Orcamon Kimi hooks → ${settingsPath}`);
       if (updated > 0) {
         console.log(`  Updated: normalized ${existingMatches.length} existing hook command(s)`);
         if (stripped.removed > target.events.length) {
@@ -423,7 +423,7 @@ function registerKimiHooksAtTarget(target, options = {}) {
   fs.writeFileSync(settingsPath, content);
 
   if (!options.silent) {
-    console.log(`Clawd Kimi hooks → ${settingsPath}`);
+    console.log(`Orcamon Kimi hooks → ${settingsPath}`);
     console.log(`  Added: ${target.events.length} hooks`);
   }
 
@@ -475,7 +475,7 @@ function registerKimiHooks(options = {}) {
         flavor: target.flavor, settingsPath: target.settingsPath, present: false,
         error: err && err.message ? err.message : String(err),
       });
-      if (!options.silent) console.warn(`Clawd: Kimi hook sync failed for ${target.settingsPath}: ${err.message}`);
+      if (!options.silent) console.warn(`Orcamon: Kimi hook sync failed for ${target.settingsPath}: ${err.message}`);
     }
   }
   return aggregateRegisterResults(results, errors);
@@ -538,7 +538,7 @@ function unregisterKimiHooks(options = {}) {
   const results = paths.map((settingsPath) => unregisterKimiHooksAtPath(settingsPath, options));
   const removed = results.reduce((sum, r) => sum + (r.removed || 0), 0);
   const changed = results.some((r) => r.changed);
-  if (!options.silent) console.log(`Clawd Kimi hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon Kimi hooks removed: ${removed}`);
   const primary = results.find((r) => r.changed) || results[0];
   const aggregate = {
     removed,

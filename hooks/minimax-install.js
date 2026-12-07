@@ -572,7 +572,7 @@ function installMinimaxPlugin(options = {}) {
   const dataDir = resolveDataDir(options);
   if (!options.pluginRoot && !fs.existsSync(dataDir)) {
     if (!options.silent) {
-      console.log(`Clawd: ${dataDir} not found — skipping MiniMax Code plugin install`);
+      console.log(`Orcamon: ${dataDir} not found — skipping MiniMax Code plugin install`);
     }
     return { added: 0, skipped: 0, updated: 0, pluginRoot };
   }
@@ -611,7 +611,7 @@ function installMinimaxPlugin(options = {}) {
   }
 
   if (!options.silent) {
-    console.log(`Clawd MiniMax Code plugin → ${pluginRoot}`);
+    console.log(`Orcamon MiniMax Code plugin → ${pluginRoot}`);
     console.log(`  Added: ${result.added}, updated: ${result.updated}, skipped: ${result.skipped}`);
     console.log("  If hooks do not fire, enable the plugin inside MiniMax Code (mcode plugin enable clawd-state@local).");
   }
@@ -761,7 +761,7 @@ function unregisterMinimaxPlugin(options = {}) {
       // later Install (which publishes over it), so the registration is gone.
       return { removed: 0, changed: false, pluginRoot, registrationRemoved: true };
     }
-    if (!options.silent) console.log(`Clawd: ${pluginRoot} is not a Clawd plugin — leaving it untouched`);
+    if (!options.silent) console.log(`Orcamon: ${pluginRoot} is not a Orcamon plugin — leaving it untouched`);
     return refusedUninstallResult(pluginRoot, ownership.reason);
   }
 
@@ -813,7 +813,7 @@ function unregisterMinimaxPlugin(options = {}) {
   let result;
   try {
     fs.rmSync(removing, { recursive: true, force: true });
-    if (!options.silent) console.log(`Clawd MiniMax Code plugin removed: ${pluginRoot}`);
+    if (!options.silent) console.log(`Orcamon MiniMax Code plugin removed: ${pluginRoot}`);
     result = { removed: MINIMAX_HOOK_EVENTS.length, changed: true, pluginRoot, registrationRemoved: true };
   } catch (err) {
     // The plugin has left plugins/ already, so MiniMax will not load it and the

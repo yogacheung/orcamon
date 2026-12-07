@@ -186,7 +186,7 @@ function registerQwenCodeHooks(options = {}) {
   const qwenDir = path.dirname(settingsPath);
 
   if (!options.settingsPath && !fs.existsSync(qwenDir)) {
-    if (!options.silent) console.log("Clawd: ~/.qwen/ not found - skipping Qwen hook registration");
+    if (!options.silent) console.log("Orcamon: ~/.qwen/ not found - skipping Qwen hook registration");
     return { added: 0, skipped: 0, updated: 0, warnings: [] };
   }
 
@@ -239,7 +239,7 @@ function registerQwenCodeHooks(options = {}) {
   if (changed) writeJsonAtomic(settingsPath, settings);
 
   if (!options.silent) {
-    console.log(`Clawd Qwen hooks -> ${settingsPath}`);
+    console.log(`Orcamon Qwen hooks -> ${settingsPath}`);
     console.log(`  Added: ${added}, updated: ${updated}, skipped: ${skipped}`);
     for (const warning of warnings) console.warn(`  Warning: ${warning}`);
   }
@@ -278,7 +278,7 @@ function unregisterQwenCodeHooks(options = {}) {
 
   let backupPath = null;
   if (changed) backupPath = writeJsonAtomicWithBackup(settingsPath, settings, options);
-  if (!options.silent) console.log(`Clawd Qwen hooks removed: ${removed}`);
+  if (!options.silent) console.log(`Orcamon Qwen hooks removed: ${removed}`);
   const result = { removed, changed, settingsPath };
   if (options.backup === true) result.backupPath = backupPath;
   return result;

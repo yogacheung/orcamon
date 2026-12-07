@@ -267,7 +267,7 @@ function createKwinCursorBridge(options = {}) {
         if (myGeneration !== generation) return;
         state = "failed";
         token = null;
-        logWarn(`Clawd: KWin cursor script not written: ${err && err.message}`);
+        logWarn(`Orcamon: KWin cursor script not written: ${err && err.message}`);
         return;
       }
       if (myGeneration !== generation) {
@@ -285,7 +285,7 @@ function createKwinCursorBridge(options = {}) {
         state = "failed";
         token = null;
         if (reason === "kwin-script-run-failed") await unload();
-        logWarn(`Clawd: KWin cursor script unavailable (${reason}); eye follow keeps the X11 query`);
+        logWarn(`Orcamon: KWin cursor script unavailable (${reason}); eye follow keeps the X11 query`);
         return;
       }
       loadedAt = now();
@@ -334,14 +334,14 @@ function createKwinCursorBridge(options = {}) {
   function getPoint() {
     if (state === "loading" && loadedAt !== null && now() - loadedAt > HEARTBEAT_TIMEOUT_MS) {
       state = "lapsed";
-      logWarn("Clawd: KWin cursor script sent no point; eye follow keeps the X11 query");
+      logWarn("Orcamon: KWin cursor script sent no point; eye follow keeps the X11 query");
       scheduleRestart();
       return null;
     }
     if (state !== "live") return null;
     if (now() - pointAt > HEARTBEAT_TIMEOUT_MS) {
       state = "lapsed";
-      logWarn("Clawd: KWin cursor heartbeat lapsed; eye follow keeps the X11 query");
+      logWarn("Orcamon: KWin cursor heartbeat lapsed; eye follow keeps the X11 query");
       scheduleRestart();
       return null;
     }

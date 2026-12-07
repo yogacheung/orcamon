@@ -234,7 +234,7 @@ function registerCodewhaleHooks(options = {}) {
   } catch {}
   if (!configDirExists && !explicitConfigPath) {
     if (!options.silent) {
-      console.log("Clawd: ~/.codewhale/ not found — skipping CodeWhale hook registration");
+      console.log("Orcamon: ~/.codewhale/ not found — skipping CodeWhale hook registration");
     }
     return { added: 0, removed: 0, updated: 0, skipped: true };
   }
@@ -267,7 +267,7 @@ function registerCodewhaleHooks(options = {}) {
     fs.writeFileSync(configPath, newContent, "utf8");
 
     if (!options.silent) {
-      console.log(`Clawd CodeWhale hooks → ${configPath}`);
+      console.log(`Orcamon CodeWhale hooks → ${configPath}`);
       console.log(`  Created config with ${HOOK_ENTRIES.length} hooks`);
     }
     return { added: HOOK_ENTRIES.length, removed: 0, updated: 0, skipped: false };
@@ -343,7 +343,7 @@ function registerCodewhaleHooks(options = {}) {
 
   const added = updated ? HOOK_ENTRIES.length : 0;
   if (!options.silent) {
-    console.log(`Clawd CodeWhale hooks → ${configPath}`);
+    console.log(`Orcamon CodeWhale hooks → ${configPath}`);
     if (updated) {
       console.log(`  Registered ${added} hooks (removed ${removed} old entries)`);
     } else {
@@ -362,7 +362,7 @@ function unregisterCodewhaleHooks(options = {}) {
     content = fs.readFileSync(configPath, "utf8");
   } catch (err) {
     if (err.code === "ENOENT") {
-      if (!options.silent) console.log("Clawd: CodeWhale config not found");
+      if (!options.silent) console.log("Orcamon: CodeWhale config not found");
       return { removed: 0, skipped: true };
     }
     throw err;
@@ -379,7 +379,7 @@ function unregisterCodewhaleHooks(options = {}) {
   }
 
   if (removed === 0) {
-    if (!options.silent) console.log("Clawd: no managed CodeWhale hooks found");
+    if (!options.silent) console.log("Orcamon: no managed CodeWhale hooks found");
     return { removed: 0, skipped: true };
   }
 
@@ -399,7 +399,7 @@ function unregisterCodewhaleHooks(options = {}) {
   fs.renameSync(tmpPath, configPath);
 
   if (!options.silent) {
-    console.log(`Clawd CodeWhale hooks removed: ${removed}`);
+    console.log(`Orcamon CodeWhale hooks removed: ${removed}`);
   }
 
   return { removed, skipped: false };

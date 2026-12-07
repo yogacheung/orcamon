@@ -169,7 +169,7 @@ function makeFamilyInstaller(agentId) {
 
   function logRegister(options, editedPath, pluginDir, created, added, skipped, legacySwept = false) {
     if (options.silent) return;
-    console.log(`Clawd ${agentId} plugin → ${editedPath}`);
+    console.log(`Orcamon ${agentId} plugin → ${editedPath}`);
     if (created) console.log(`  Created ${cfg.configFileName}`);
     if (added) console.log(`  Registered: ${pluginDir}`);
     if (skipped) console.log(`  Already registered: ${pluginDir}`);
@@ -336,7 +336,7 @@ function makeFamilyInstaller(agentId) {
         registrationRemoved: false,
       };
     }
-    if (!options.silent) console.log(`Clawd ${agentId} plugin entries removed: ${apply.removed}`);
+    if (!options.silent) console.log(`Orcamon ${agentId} plugin entries removed: ${apply.removed}`);
     return { ...base, status: "ok", registrationRemoved: true };
   }
 
@@ -374,7 +374,7 @@ function makeFamilyInstaller(agentId) {
       try { exists = fsImpl.statSync(target.configDir).isDirectory(); } catch {}
       if (!exists) {
         if (!options.silent) {
-          console.log(`Clawd: ${PARENT_DIR_DISPLAY} not found — skipping ${agentId} plugin registration`);
+          console.log(`Orcamon: ${PARENT_DIR_DISPLAY} not found — skipping ${agentId} plugin registration`);
         }
         return {
           added: false,
@@ -1291,7 +1291,7 @@ function makeFamilyInstaller(agentId) {
         mutatedPaths: allMutatedPaths,
         ownerReleased,
       };
-      if (!options.silent) console.log(`Clawd ${agentId} plugin entries removed: ${allRemoved}`);
+      if (!options.silent) console.log(`Orcamon ${agentId} plugin entries removed: ${allRemoved}`);
       return result;
     });
   }
@@ -1366,7 +1366,7 @@ function makeFamilyInstaller(agentId) {
       warnings,
       mutatedPaths: [...apply.mutatedPaths, ...v2Apply.mutatedPaths],
     };
-    if (!options.silent) console.log(`Clawd ${agentId} plugin entries removed: ${allRemoved}`);
+    if (!options.silent) console.log(`Orcamon ${agentId} plugin entries removed: ${allRemoved}`);
     return result;
   }
 
@@ -1516,7 +1516,7 @@ function makeFamilyInstaller(agentId) {
       try { exists = fs.statSync(configDir).isDirectory(); } catch {}
       if (!exists) {
         if (!options.silent) {
-          console.log(`Clawd: ${PARENT_DIR_DISPLAY} not found — skipping ${agentId} plugin registration`);
+          console.log(`Orcamon: ${PARENT_DIR_DISPLAY} not found — skipping ${agentId} plugin registration`);
         }
         return {
           added: false,
@@ -1596,7 +1596,7 @@ function makeFamilyInstaller(agentId) {
     }
 
     if (!options.silent) {
-      console.log(`Clawd ${agentId} plugin → ${configPath}`);
+      console.log(`Orcamon ${agentId} plugin → ${configPath}`);
       if (created) console.log(`  Created ${cfg.configFileName}`);
       if (added) console.log(`  Registered: ${pluginDir}`);
       if (skipped) console.log(`  Already registered: ${pluginDir}`);
@@ -1636,7 +1636,7 @@ function makeFamilyInstaller(agentId) {
 
     let backupPath = null;
     if (changed) backupPath = writeJsonAtomicWithBackup(configPath, settings, options);
-    if (!options.silent) console.log(`Clawd ${agentId} plugin entries removed: ${removed}`);
+    if (!options.silent) console.log(`Orcamon ${agentId} plugin entries removed: ${removed}`);
     const result = { removed, changed, skipped: !changed, configPath, pluginDir };
     if (options.backup === true) result.backupPath = backupPath;
     return result;

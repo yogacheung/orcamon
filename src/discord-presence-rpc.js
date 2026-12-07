@@ -149,7 +149,7 @@ function presenceImageUrl(presenceState, gifBaseUrl = GIF_BASE_URL) {
 
 function agentLabel(agentId) {
   const agent = agentId ? getAgent(agentId) : null;
-  return (agent && agent.name) || "Clawd";
+  return (agent && agent.name) || "Orcamon";
 }
 
 function buildPresencePayload(session, cfg = {}, visual = null, runtime = {}) {

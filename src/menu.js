@@ -114,7 +114,7 @@ module.exports = function initMenu(ctx) {
     const message = reason && reason.message
       ? reason.message
       : (typeof reason === "string" ? reason : "Unknown error");
-    console.warn("Clawd: permission automation mode change failed:", message);
+    console.warn("Orcamon: permission automation mode change failed:", message);
     try {
       return Promise.resolve(ctx.showPermissionAutomationError({
         lang: ctx.lang,
@@ -122,10 +122,10 @@ module.exports = function initMenu(ctx) {
         detail: message,
         dismissLabel: t("dismiss"),
       })).catch((err) => {
-        console.warn("Clawd: permission automation error window failed:", err && err.message);
+        console.warn("Orcamon: permission automation error window failed:", err && err.message);
       });
     } catch (err) {
-      console.warn("Clawd: permission automation error window failed:", err && err.message);
+      console.warn("Orcamon: permission automation error window failed:", err && err.message);
       return Promise.resolve();
     }
   }

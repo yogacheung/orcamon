@@ -48,7 +48,7 @@ function collectHookFiles(hooksDir) {
       files.push({ name, relativePath: name, path: full, content: fs.readFileSync(full, "utf8") });
     }
   } catch (err) {
-    console.warn("Clawd: collectHookFiles failed:", err && err.message ? err.message : err);
+    console.warn("Orcamon: collectHookFiles failed:", err && err.message ? err.message : err);
     throw err;
   }
   return files;

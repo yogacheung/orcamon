@@ -56,7 +56,7 @@ function installStartupDockIcon({
     dock.setIcon(dockIconPath);
     return true;
   } catch (err) {
-    warn(logWarn, "Clawd: failed to install startup macOS Dock icon:", err);
+    warn(logWarn, "Orcamon: failed to install startup macOS Dock icon:", err);
     return false;
   }
 }

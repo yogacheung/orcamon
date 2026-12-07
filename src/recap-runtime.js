@@ -126,7 +126,7 @@ function createRecapRuntime(options = {}) {
   function notifyChanged() {
     if (!onChanged) return;
     try { onChanged(); }
-    catch (err) { warn("Clawd: recap change notification failed", err); }
+    catch (err) { warn("Orcamon: recap change notification failed", err); }
   }
 
   function currentLocalDate() {
@@ -202,7 +202,7 @@ function createRecapRuntime(options = {}) {
       try { aggregate.resetMemory(); } catch {}
       try { coverage.resetMemory(); } catch {}
       if (!isTransientRecapPrivateAclError(err) || storageRetryAttempt === 0) {
-        warn("Clawd: local recap storage is unavailable; recording is paused", unavailableCode);
+        warn("Orcamon: local recap storage is unavailable; recording is paused", unavailableCode);
       }
       scheduleStorageRetry(err);
       return false;
@@ -244,9 +244,9 @@ function createRecapRuntime(options = {}) {
           hydrating = false;
           hydrationBuffer = [];
           try { aggregate.flush(); } catch (err) {
-            warn("Clawd: recap aggregate privacy migration flush failed", err && err.code ? err.code : "storage-error");
+            warn("Orcamon: recap aggregate privacy migration flush failed", err && err.code ? err.code : "storage-error");
           }
-          warn("Clawd: recap journal reconciliation skipped because retained history exceeded its safety bound");
+          warn("Orcamon: recap journal reconciliation skipped because retained history exceeded its safety bound");
           return;
         }
 
@@ -283,7 +283,7 @@ function createRecapRuntime(options = {}) {
             aggregate.resetMemory();
             aggregate.load();
           } catch {}
-          warn("Clawd: recap journal reconciliation failed", err && err.code ? err.code : "storage-error");
+          warn("Orcamon: recap journal reconciliation failed", err && err.code ? err.code : "storage-error");
           return;
         }
         try {
@@ -292,7 +292,7 @@ function createRecapRuntime(options = {}) {
           // The replacement is complete in memory. Keep dirty months intact so
           // a later lifecycle flush can retry instead of discarding the journal
           // projection and serving an empty/stale cache until restart.
-          warn("Clawd: recap aggregate reconciliation flush failed", err && err.code ? err.code : "storage-error");
+          warn("Orcamon: recap aggregate reconciliation flush failed", err && err.code ? err.code : "storage-error");
         }
       })
       .catch((err) => {
@@ -301,9 +301,9 @@ function createRecapRuntime(options = {}) {
         hydrationBuffer = [];
         hydrationOverflow = false;
         try { aggregate.flush(); } catch (flushErr) {
-          warn("Clawd: recap aggregate privacy migration flush failed", flushErr && flushErr.code ? flushErr.code : "storage-error");
+          warn("Orcamon: recap aggregate privacy migration flush failed", flushErr && flushErr.code ? flushErr.code : "storage-error");
         }
-        warn("Clawd: recap journal reconciliation failed", err && err.code ? err.code : "storage-error");
+        warn("Orcamon: recap journal reconciliation failed", err && err.code ? err.code : "storage-error");
       });
     return hydrationPromise;
   }
@@ -327,7 +327,7 @@ function createRecapRuntime(options = {}) {
         if (enabled && !suspended) coverage.tick(now());
         prune();
       } catch (err) {
-        warn("Clawd: recap midnight rollover failed", err);
+        warn("Orcamon: recap midnight rollover failed", err);
       }
       scheduleMidnight();
     }, nextLocalMidnightDelay(now(), getTimeZone()));
@@ -352,7 +352,7 @@ function createRecapRuntime(options = {}) {
     try {
       if (enabled) coverage.stop(now());
     } catch (err) {
-      warn("Clawd: recap suspend checkpoint failed", err && err.code ? err.code : "storage-error");
+      warn("Orcamon: recap suspend checkpoint failed", err && err.code ? err.code : "storage-error");
     }
   }
 
@@ -366,7 +366,7 @@ function createRecapRuntime(options = {}) {
       prune();
       scheduleMidnight();
     } catch (err) {
-      warn("Clawd: recap resume checkpoint failed", err && err.code ? err.code : "storage-error");
+      warn("Orcamon: recap resume checkpoint failed", err && err.code ? err.code : "storage-error");
     }
   }
 
@@ -545,7 +545,7 @@ function createRecapRuntime(options = {}) {
       unavailable = true;
       unavailableCode = err && err.code ? err.code : "storage-error";
       enabled = false;
-      warn("Clawd: local recap clear failed", unavailableCode);
+      warn("Orcamon: local recap clear failed", unavailableCode);
       scheduleStorageRetry(err);
       return false;
     }
@@ -586,7 +586,7 @@ function createRecapRuntime(options = {}) {
         if (started && enabled && !suspended) coverage.stop(now());
         aggregate.flush();
       } catch (err) {
-        warn("Clawd: local recap shutdown flush failed", err && err.code ? err.code : "storage-error");
+        warn("Orcamon: local recap shutdown flush failed", err && err.code ? err.code : "storage-error");
       }
       try { coverage.resetMemory(); } catch {}
     }
