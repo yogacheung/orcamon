@@ -38,6 +38,7 @@
     "uninstall:ide-autostart": "node scripts/install-global-ide-autostart.js --uninstall",
     "monitor:tasks": "node scripts/monitor-tasks.js",
     "monitor:cmd": "node scripts/orcamon-run.js",
+    "vet:skill": "node scripts/vet-skill.js",
     "demo:tasks": "node scripts/monitor-tasks.js --demo",
     "create-theme": "node scripts/create-theme.js",
     "export-agent-icons": "node scripts/export-agent-icons.js",

@@ -9,6 +9,8 @@
  * auto-approve never silently runs them.
  */
 
+const { isSkillInstallCommand } = require("./skill-security-inspector");
+
 const HIGH_RISK_RULES = [
   {
     id: "destructive-rm",
@@ -56,6 +58,12 @@ function assessCommandRisk(command) {
     if (rule.pattern.test(command)) {
       reasons.push({ id: rule.id, label: rule.label });
     }
+  }
+  if (isSkillInstallCommand(command)) {
+    reasons.push({
+      id: "unvetted-skill-install",
+      label: "Skill installation requires security vetting (run npm run vet:skill)",
+    });
   }
   return {
     risk: reasons.length > 0 ? "high" : "low",

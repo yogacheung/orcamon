@@ -462,12 +462,53 @@ function drawSparkle(buf, w, h, cx, cy, size, r, g, b, alpha) {
   drawCircle(buf, w, h, cx, cy, Math.max(1.5, size * 0.28), 255, 255, 255, alpha);
 }
 
-function renderSpriteFrame(sprite, { dx = 0, dy = 0, glowRgb = [0, 229, 255], glowAlpha = 34, overlay = null } = {}) {
+function sampleBilinearRgba(sprite, sx, sy) {
+  const { width, height, data } = sprite;
+  if (sx < 0 || sy < 0 || sx > width - 1 || sy > height - 1) return null;
+  const x0 = Math.floor(sx);
+  const y0 = Math.floor(sy);
+  const x1 = Math.min(width - 1, x0 + 1);
+  const y1 = Math.min(height - 1, y0 + 1);
+  const fx = sx - x0;
+  const fy = sy - y0;
+
+  const i00 = (y0 * width + x0) * 4;
+  const i10 = (y0 * width + x1) * 4;
+  const i01 = (y1 * width + x0) * 4;
+  const i11 = (y1 * width + x1) * 4;
+
+  const w00 = (1 - fx) * (1 - fy);
+  const w10 = fx * (1 - fy);
+  const w01 = (1 - fx) * fy;
+  const w11 = fx * fy;
+
+  const a00 = data[i00 + 3];
+  const a10 = data[i10 + 3];
+  const a01 = data[i01 + 3];
+  const a11 = data[i11 + 3];
+  const aOut = a00 * w00 + a10 * w10 + a01 * w01 + a11 * w11;
+  if (aOut < 1) return null;
+
+  const r = (data[i00] * a00 * w00 + data[i10] * a10 * w10 + data[i01] * a01 * w01 + data[i11] * a11 * w11) / aOut;
+  const g = (data[i00 + 1] * a00 * w00 + data[i10 + 1] * a10 * w10 + data[i01 + 1] * a01 * w01 + data[i11 + 1] * a11 * w11) / aOut;
+  const b = (data[i00 + 2] * a00 * w00 + data[i10 + 2] * a10 * w10 + data[i01 + 2] * a01 * w01 + data[i11 + 2] * a11 * w11) / aOut;
+  return [
+    Math.max(0, Math.min(255, Math.round(r))),
+    Math.max(0, Math.min(255, Math.round(g))),
+    Math.max(0, Math.min(255, Math.round(b))),
+    Math.max(0, Math.min(255, Math.round(aOut))),
+  ];
+}
+
+function renderSpriteFrame(
+  sprite,
+  { dx = 0, dy = 0, swimAmp = 0, swimPhase = 0, tailStart = 152, glowRgb = [0, 229, 255], glowAlpha = 34, overlay = null } = {}
+) {
   const w = sprite.width;
   const h = sprite.height;
   const out = new Uint8Array(w * h * 4);
 
-  // Subtle shadow ellipse
+  // Subtle underwater shadow ellipse
   for (let y = 175; y <= 190; y++) {
     for (let x = 68; x <= 198; x++) {
       const nx = (x - 133) / 62;
@@ -480,19 +521,39 @@ function renderSpriteFrame(sprite, { dx = 0, dy = 0, glowRgb = [0, 229, 255], gl
     }
   }
 
-  // Blit sprite shifted by (dx, dy)
-  const ix = Math.round(dx);
-  const iy = Math.round(dy);
-  for (let y = 0; y < h; y++) {
-    const sy = y - iy;
-    if (sy < 0 || sy >= h) continue;
+  // Blit sprite with optional travelling sinusoidal tail-fluke swim wave
+  if (swimAmp > 0) {
+    const headCounterBob = -swimAmp * 0.14 * Math.sin(swimPhase);
     for (let x = 0; x < w; x++) {
-      const sx = x - ix;
-      if (sx < 0 || sx >= w) continue;
-      const si = (sy * w + sx) * 4;
-      const a = sprite.data[si + 3];
-      if (a > 0) {
-        blendPixel(out, w, h, x, y, sprite.data[si], sprite.data[si + 1], sprite.data[si + 2], a);
+      const sx = x - dx;
+      if (sx < 0 || sx > w - 1) continue;
+      // Orcamon faces right: tail fluke is on the left (x < tailStart).
+      // Amplitude grows smoothly toward the tail fluke tip so the tail beats up and down.
+      const tailFactor = Math.max(0, (tailStart - sx) / tailStart);
+      const waveY =
+        swimAmp * Math.pow(tailFactor, 1.55) * Math.sin(swimPhase - tailFactor * 2.35)
+        + headCounterBob;
+      const totalDy = dy + waveY;
+      for (let y = 0; y < h; y++) {
+        const sy = y - totalDy;
+        const px = sampleBilinearRgba(sprite, sx, sy);
+        if (px) blendPixel(out, w, h, x, y, px[0], px[1], px[2], px[3]);
+      }
+    }
+  } else {
+    const ix = Math.round(dx);
+    const iy = Math.round(dy);
+    for (let y = 0; y < h; y++) {
+      const sy = y - iy;
+      if (sy < 0 || sy >= h) continue;
+      for (let x = 0; x < w; x++) {
+        const sx = x - ix;
+        if (sx < 0 || sx >= w) continue;
+        const si = (sy * w + sx) * 4;
+        const a = sprite.data[si + 3];
+        if (a > 0) {
+          blendPixel(out, w, h, x, y, sprite.data[si], sprite.data[si + 1], sprite.data[si + 2], a);
+        }
       }
     }
   }
@@ -501,7 +562,10 @@ function renderSpriteFrame(sprite, { dx = 0, dy = 0, glowRgb = [0, 229, 255], gl
   return out;
 }
 
-function buildAnimApng(sprite, { frameCount = 8, delayMs = 120, numPlays = 0, motion, glowRgb, glowAlpha, overlay }) {
+function buildAnimApng(
+  sprite,
+  { frameCount = 8, delayMs = 120, numPlays = 0, swimAmp = 0, tailStart = 152, motion, glowRgb, glowAlpha, overlay }
+) {
   const frames = [];
   for (let i = 0; i < frameCount; i++) {
     const phase = (i / frameCount) * Math.PI * 2;
@@ -509,6 +573,9 @@ function buildAnimApng(sprite, { frameCount = 8, delayMs = 120, numPlays = 0, mo
     const data = renderSpriteFrame(sprite, {
       dx,
       dy,
+      swimAmp,
+      swimPhase: phase,
+      tailStart,
       glowRgb,
       glowAlpha,
       overlay: overlay ? (buf, w, h) => overlay(buf, w, h, phase, i, frameCount) : null,
@@ -763,19 +830,19 @@ function main() {
       "utf8"
     );
 
-    // 2. Multi-frame transparent APNGs for all 30 other states
+    // 2. Multi-frame transparent APNGs with fluid tail-fluke swimming motion
     const apngs = {
       "orcamon-idle-pulse.apng": buildAnimApng(sBase, {
-        frameCount: 8, delayMs: 180,
-        motion: (ph) => ({ dy: Math.sin(ph) * 4 }),
+        frameCount: 10, delayMs: 130, swimAmp: 9,
+        motion: (ph) => ({ dy: Math.sin(ph) * 3.5 }),
         overlay: (b, w, h, ph) => {
           drawCircle(b, w, h, 222, 82 - Math.sin(ph) * 8, 3, 100, 244, 255, 190, 1.5);
           drawCircle(b, w, h, 232, 66 - Math.cos(ph) * 6, 2, 140, 248, 255, 160, 1.2);
         },
       }),
       "orcamon-thinking.apng": buildAnimApng(sBase, {
-        frameCount: 8, delayMs: 150,
-        motion: (ph) => ({ dy: Math.sin(ph) * 5 }),
+        frameCount: 8, delayMs: 140, swimAmp: 7,
+        motion: (ph) => ({ dy: Math.sin(ph) * 4 }),
         overlay: (b, w, h, ph) => {
           drawCircle(b, w, h, 198, 34, 14, 0, 229, 255, 210, 2);
           drawCircle(b, w, h, 198 + Math.cos(ph) * 14, 34 + Math.sin(ph) * 14, 3.2, 160, 252, 255, 245);
@@ -783,8 +850,8 @@ function main() {
         },
       }),
       "orcamon-working-typing.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 110,
-        motion: (ph) => ({ dy: Math.sin(ph) * 3.5 }),
+        frameCount: 8, delayMs: 105, swimAmp: 8,
+        motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
         overlay: (b, w, h, ph) => {
           drawRect(b, w, h, 162, 152, 72, 14, 0, 229, 255, 80);
           drawRect(b, w, h, 166, 156, 64, 2, 128, 248, 255, 210);
@@ -793,32 +860,32 @@ function main() {
         },
       }),
       "orcamon-working-building.apng": buildAnimApng(sBuild, {
-        frameCount: 8, delayMs: 140,
-        motion: (ph) => ({ dy: Math.sin(ph) * 4 }),
+        frameCount: 8, delayMs: 130, swimAmp: 7,
+        motion: (ph) => ({ dy: Math.sin(ph) * 3.5 }),
       }),
       "orcamon-working-juggling.apng": buildAnimApng(sJuggle, {
-        frameCount: 8, delayMs: 120,
-        motion: (ph) => ({ dx: Math.cos(ph) * 2, dy: Math.sin(ph) * 5 }),
+        frameCount: 8, delayMs: 115, swimAmp: 8,
+        motion: (ph) => ({ dx: Math.cos(ph) * 2, dy: Math.sin(ph) * 4.5 }),
       }),
       "orcamon-working-conducting.apng": buildAnimApng(sJuggle, {
-        frameCount: 8, delayMs: 130,
-        motion: (ph) => ({ dy: Math.sin(ph) * 6 }),
+        frameCount: 8, delayMs: 120, swimAmp: 9,
+        motion: (ph) => ({ dy: Math.sin(ph) * 5 }),
         overlay: (b, w, h, ph) => {
           drawCircle(b, w, h, 140 + Math.cos(ph) * 84, 96 + Math.sin(ph) * 34, 4, 0, 240, 255, 240);
           drawCircle(b, w, h, 140 - Math.cos(ph) * 84, 96 - Math.sin(ph) * 34, 3.5, 128, 244, 255, 220);
         },
       }),
       "orcamon-working-sweeping.apng": buildAnimApng(sSweep, {
-        frameCount: 6, delayMs: 130,
-        motion: (ph) => ({ dx: Math.sin(ph) * 5 }),
+        frameCount: 8, delayMs: 115, swimAmp: 12,
+        motion: (ph) => ({ dx: Math.sin(ph) * 4 }),
       }),
       "orcamon-working-carrying.apng": buildAnimApng(sCarry, {
-        frameCount: 8, delayMs: 150,
+        frameCount: 8, delayMs: 135, swimAmp: 10,
         motion: (ph) => ({ dy: Math.sin(ph) * 4 }),
       }),
       "orcamon-happy.apng": buildAnimApng(sBase, {
-        frameCount: 8, delayMs: 110,
-        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 14 }),
+        frameCount: 8, delayMs: 105, swimAmp: 12,
+        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 12 }),
         overlay: (b, w, h, ph) => {
           const a = Math.round(140 + 115 * Math.abs(Math.sin(ph)));
           drawSparkle(b, w, h, 52, 46, 8, 0, 240, 255, a);
@@ -871,10 +938,13 @@ function main() {
         motion: (_ph, i, n) => ({ dy: 8 - (i / (n - 1)) * 10 }),
       }),
       "orcamon-roam.apng": buildAnimApng(sBase, {
-        frameCount: 8, delayMs: 120,
-        motion: (ph) => ({ dy: Math.sin(ph) * 6 }),
+        frameCount: 10, delayMs: 95, swimAmp: 15,
+        motion: (ph) => ({ dy: Math.sin(ph) * 5 }),
         overlay: (b, w, h, ph) => {
-          drawCircle(b, w, h, 28 - (ph / (Math.PI * 2)) * 14, 128, 3, 92, 242, 255, 180, 1.4);
+          const drift = (ph / (Math.PI * 2)) * 20;
+          drawCircle(b, w, h, 34 - drift, 124 + Math.sin(ph) * 4, 3.2, 92, 242, 255, 195, 1.4);
+          drawCircle(b, w, h, 24 - drift * 0.7, 138 - Math.cos(ph) * 3, 2.2, 140, 248, 255, 165, 1.2);
+          drawCircle(b, w, h, 46 - drift * 0.5, 114, 1.8, 180, 252, 255, 145);
         },
       }),
       "orcamon-react-drag.apng": buildAnimApng(sDrag, {
@@ -895,8 +965,8 @@ function main() {
         overlay: (b, w, h, ph) => drawSparkle(b, w, h, 133, 28, 9, 0, 240, 255, Math.round(160 + 95 * Math.sin(ph))),
       }),
       "orcamon-mini-idle.apng": buildAnimApng(sMiniBase, {
-        frameCount: 6, delayMs: 220, glowAlpha: 20,
-        motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
+        frameCount: 8, delayMs: 160, swimAmp: 5, tailStart: 144, glowAlpha: 20,
+        motion: (ph) => ({ dy: Math.sin(ph) * 2.5 }),
       }),
       "orcamon-mini-peek.apng": buildAnimApng(sMiniBase, {
         frameCount: 6, delayMs: 180, glowAlpha: 20,
@@ -934,8 +1004,8 @@ function main() {
         motion: (_ph, i, n) => ({ dy: 22 - (i / (n - 1)) * 22 }),
       }),
       "orcamon-mini-swim.apng": buildAnimApng(sMiniBase, {
-        frameCount: 6, delayMs: 140, glowAlpha: 20,
-        motion: (ph) => ({ dy: Math.sin(ph) * 4 }),
+        frameCount: 8, delayMs: 105, swimAmp: 10, tailStart: 144, glowAlpha: 20,
+        motion: (ph) => ({ dy: Math.sin(ph) * 3.5 }),
       }),
     };
 
