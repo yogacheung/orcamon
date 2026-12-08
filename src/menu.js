@@ -630,23 +630,34 @@ module.exports = function initMenu(ctx) {
         label: t("openRecap"),
         click: () => ctx.openSettingsWindow({ tab: "recap" }),
       },
-      {
-        label: t("newSession"),
-        submenu: [
-          {
-            label: t("newSessionSelectFolder"),
-            click: () => {
-              if (typeof ctx.newSessionWithFolder === "function") ctx.newSessionWithFolder(t);
+      (() => {
+        const useGemini = typeof ctx.isGeminiSessionPrimary === "function" && ctx.isGeminiSessionPrimary();
+        return {
+          label: useGemini ? "New Gemini Session" : t("newSession"),
+          submenu: [
+            {
+              label: t("newSessionSelectFolder"),
+              click: () => {
+                if (useGemini && typeof ctx.newGeminiSessionWithFolder === "function") {
+                  ctx.newGeminiSessionWithFolder(t);
+                } else if (typeof ctx.newSessionWithFolder === "function") {
+                  ctx.newSessionWithFolder(t);
+                }
+              },
             },
-          },
-          {
-            label: t("newSessionHomeDir"),
-            click: () => {
-              if (typeof ctx.newSessionInCurrentDir === "function") ctx.newSessionInCurrentDir(t);
+            {
+              label: t("newSessionHomeDir"),
+              click: () => {
+                if (useGemini && typeof ctx.newGeminiSessionInCurrentDir === "function") {
+                  ctx.newGeminiSessionInCurrentDir(t);
+                } else if (typeof ctx.newSessionInCurrentDir === "function") {
+                  ctx.newSessionInCurrentDir(t);
+                }
+              },
             },
-          },
-        ],
-      },
+          ],
+        };
+      })(),
       // Danger auto-approve sits at the tail of the work group: it governs how
       // agent permission requests are handled, and keeping it here (rather than
       // near the top) makes it harder to hit by accident.

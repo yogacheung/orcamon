@@ -5017,6 +5017,45 @@ const _menuCtx = {
   getUpdateMenuItem: () => getUpdateMenuItem(),
   startGravityFall: () => _gravity.startFall(),
   openDashboard: () => showDashboard(),
+  isGeminiSessionPrimary: () => {
+    try {
+      if (_state && _state.sessions) {
+        for (const s of _state.sessions.values()) {
+          if (s && (s.agentId === "gemini-cli" || s.agentId === "antigravity-cli")) return true;
+        }
+      }
+      const agents = _settingsController ? _settingsController.get("agents") : null;
+      if (agents && ((agents["antigravity-cli"] && agents["antigravity-cli"].enabled)
+        || (agents["gemini-cli"] && agents["gemini-cli"].enabled))) {
+        return true;
+      }
+    } catch {}
+    return false;
+  },
+  newGeminiSessionWithFolder: async (t) => {
+    const parent = win && !win.isDestroyed() ? win : null;
+    const result = await electronDialog.showOpenDialog(parent, {
+      title: t("selectFolder"),
+      properties: ["openDirectory"],
+    });
+    if (result.canceled || !result.filePaths.length) return;
+    const folder = result.filePaths[0];
+    const cmd = process.platform === "darwin"
+      ? `osascript -e 'tell application "Terminal" to do script "cd " & quoted form of "${folder.replace(/"/g, '\\"')}" & " && (command -v gemini >/dev/null 2>&1 && gemini || agy)"' -e 'tell application "Terminal" to activate'`
+      : null;
+    if (cmd) {
+      exec(cmd, () => {});
+    }
+  },
+  newGeminiSessionInCurrentDir: async () => {
+    const folder = os.homedir();
+    const cmd = process.platform === "darwin"
+      ? `osascript -e 'tell application "Terminal" to do script "cd " & quoted form of "${folder.replace(/"/g, '\\"')}" & " && (command -v gemini >/dev/null 2>&1 && gemini || agy)"' -e 'tell application "Terminal" to activate'`
+      : null;
+    if (cmd) {
+      exec(cmd, () => {});
+    }
+  },
   launchClaudeSession: (mode, cwd, sessionId) => launchClaudeSession(mode, cwd, sessionId),
   newSessionWithFolder: async (t) => {
     const parent = win && !win.isDestroyed() ? win : null;
