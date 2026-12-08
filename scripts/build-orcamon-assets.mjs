@@ -464,6 +464,63 @@ function drawSparkle(buf, w, h, cx, cy, size, r, g, b, alpha) {
   drawCircle(buf, w, h, cx, cy, Math.max(1.5, size * 0.28), 255, 255, 255, alpha);
 }
 
+function drawLine(buf, w, h, x0, y0, x1, y1, r, g, b, alpha, thickness = 1.4) {
+  const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 1.5));
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const x = x0 + (x1 - x0) * t;
+    const y = y0 + (y1 - y0) * t;
+    drawCircle(buf, w, h, x, y, thickness * 0.5, r, g, b, alpha);
+  }
+}
+
+function drawZzz(buf, w, h, x, y, size, alpha) {
+  if (alpha <= 2) return;
+  const s = size;
+  const th = Math.max(1.4, s * 0.22);
+  drawLine(buf, w, h, x, y, x + s, y, 120, 244, 255, alpha, th);
+  drawLine(buf, w, h, x + s, y, x, y + s, 0, 229, 255, alpha, th);
+  drawLine(buf, w, h, x, y + s, x + s, y + s, 120, 244, 255, alpha, th);
+}
+
+function drawHoloOrb(buf, w, h, cx, cy, radius, alpha) {
+  drawCircle(buf, w, h, cx, cy, radius * 1.5, 0, 229, 255, Math.round(alpha * 0.22));
+  drawCircle(buf, w, h, cx, cy, radius, 12, 42, 68, Math.round(alpha * 0.85));
+  drawCircle(buf, w, h, cx, cy, radius, 0, 240, 255, alpha, 1.5);
+  drawCircle(buf, w, h, cx, cy, radius * 0.45, 160, 252, 255, Math.round(alpha * 0.9), 1.0);
+}
+
+function drawHoloCube(buf, w, h, cx, cy, size, alpha) {
+  const hs = size * 0.5;
+  const dx = size * 0.35;
+  const dy = size * 0.22;
+  // Front face
+  drawRect(buf, w, h, cx - hs, cy - hs, size, size, 0, 229, 255, Math.round(alpha * 0.18));
+  const f = [
+    [cx - hs, cy - hs], [cx + hs, cy - hs],
+    [cx + hs, cy + hs], [cx - hs, cy + hs],
+  ];
+  const b = f.map(([x, y]) => [x + dx, y - dy]);
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    drawLine(buf, w, h, f[i][0], f[i][1], f[j][0], f[j][1], 0, 240, 255, alpha, 1.4);
+    drawLine(buf, w, h, b[i][0], b[i][1], b[j][0], b[j][1], 128, 248, 255, Math.round(alpha * 0.72), 1.2);
+    drawLine(buf, w, h, f[i][0], f[i][1], b[i][0], b[i][1], 90, 240, 255, Math.round(alpha * 0.8), 1.2);
+  }
+}
+
+function drawSweepArc(buf, w, h, cx, cy, radius, startAng, endAng, alpha) {
+  const steps = 28;
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const ang = startAng + (endAng - startAng) * t;
+    const fade = Math.sin(t * Math.PI);
+    const x = cx + Math.cos(ang) * radius;
+    const y = cy + Math.sin(ang) * radius;
+    drawCircle(buf, w, h, x, y, 2.2 * fade + 0.6, 80, 244, 255, Math.round(alpha * fade));
+  }
+}
+
 function sampleBilinearRgba(sprite, sx, sy) {
   const { width, height, data } = sprite;
   if (sx < 0 || sy < 0 || sx > width - 1 || sy > height - 1) return null;
@@ -518,6 +575,8 @@ function renderSpriteFrame(
   {
     dx = 0,
     dy = 0,
+    extraPitch = 0,
+    brightness = 1,
     swimAmp = 0,
     swimPhase = 0,
     bounds = null,
@@ -557,7 +616,7 @@ function renderSpriteFrame(
   // - Anterior body & dorsal fin remain anatomically solid with subtle counter-pitch.
   // - Joint 1 (peduncle behind dorsal fin) rotates the tail stock smoothly up & down.
   // - Joint 2 (mechanical fluke joint) feathers the tail fluke with natural water-drag lag.
-  if (swimAmp > 0) {
+  if (swimAmp > 0 || Math.abs(extraPitch) > 0.001 || brightness !== 1) {
     const box = bounds || getOpaqueBounds(sprite);
     const strength = Math.min(1.15, swimAmp / 14);
 
@@ -572,10 +631,10 @@ function renderSpriteFrame(
     // Angles: positive = clockwise -> left-facing tail sweeps UP; negative -> sweeps DOWN
     // Slight upward rest-bias (+0.045) balances the source pose's natural downward arch so
     // the upstroke glides sleekly upward and the downstroke delivers a crisp power stroke.
-    const bodyAngle = -0.042 * strength * Math.sin(swimPhase);
-    const peduncleAngle = (0.21 * Math.sin(swimPhase) + 0.045) * strength;
-    const flukeAngle = (0.25 * Math.sin(swimPhase - 0.68) + 0.03) * strength;
-    const heaveDy = -2.2 * strength * syScale * Math.sin(swimPhase);
+    const bodyAngle = -0.042 * strength * Math.sin(swimPhase) + extraPitch;
+    const peduncleAngle = swimAmp > 0 ? (0.21 * Math.sin(swimPhase) + 0.045) * strength : 0;
+    const flukeAngle = swimAmp > 0 ? (0.25 * Math.sin(swimPhase - 0.68) + 0.03) * strength : 0;
+    const heaveDy = swimAmp > 0 ? -2.2 * strength * syScale * Math.sin(swimPhase) : 0;
 
     const cosBody = Math.cos(-bodyAngle);
     const sinBody = Math.sin(-bodyAngle);
@@ -588,28 +647,37 @@ function renderSpriteFrame(
         const ty = y - dy - heaveDy;
         const [bx, by] = rotateAround(tx, ty, bodyCx, bodyCy, cosBody, sinBody);
 
-        // 2. Inverse Joint 1 (peduncle bend behind dorsal fin: u <= 0.40)
-        const u1 = (bx - box.x) * invW;
+        // 2. Inverse Joint 1 (peduncle bend behind dorsal fin: u <= 0.42)
         let qx = bx;
         let qy = by;
-        if (u1 < 0.42) {
-          const w1 = smoothstep(0.42, 0.20, u1);
-          const a1 = -w1 * peduncleAngle;
-          [qx, qy] = rotateAround(bx, by, peduncleCx, peduncleCy, Math.cos(a1), Math.sin(a1));
+        if (peduncleAngle !== 0) {
+          const u1 = (bx - box.x) * invW;
+          if (u1 < 0.42) {
+            const w1 = smoothstep(0.42, 0.20, u1);
+            const a1 = -w1 * peduncleAngle;
+            [qx, qy] = rotateAround(bx, by, peduncleCx, peduncleCy, Math.cos(a1), Math.sin(a1));
+          }
         }
 
-        // 3. Inverse Joint 2 (fluke feathering around mechanical tail joint: u <= 0.21)
-        const u2 = (qx - box.x) * invW;
+        // 3. Inverse Joint 2 (fluke feathering around mechanical tail joint: u <= 0.22)
         let sx = qx;
         let sy = qy;
-        if (u2 < 0.22) {
-          const w2 = smoothstep(0.22, 0.11, u2);
-          const a2 = -w2 * flukeAngle;
-          [sx, sy] = rotateAround(qx, qy, flukeCx, flukeCy, Math.cos(a2), Math.sin(a2));
+        if (flukeAngle !== 0) {
+          const u2 = (qx - box.x) * invW;
+          if (u2 < 0.22) {
+            const w2 = smoothstep(0.22, 0.11, u2);
+            const a2 = -w2 * flukeAngle;
+            [sx, sy] = rotateAround(qx, qy, flukeCx, flukeCy, Math.cos(a2), Math.sin(a2));
+          }
         }
 
         const px = sampleBilinearRgba(sprite, sx, sy);
-        if (px) blendPixel(out, w, h, x, y, px[0], px[1], px[2], px[3]);
+        if (px) {
+          const r = brightness === 1 ? px[0] : Math.round(px[0] * brightness);
+          const g = brightness === 1 ? px[1] : Math.round(px[1] * brightness);
+          const b = brightness === 1 ? px[2] : Math.round(px[2] * brightness);
+          blendPixel(out, w, h, x, y, r, g, b, px[3]);
+        }
       }
     }
   } else {
@@ -636,16 +704,18 @@ function renderSpriteFrame(
 
 function buildAnimApng(
   sprite,
-  { frameCount = 8, delayMs = 120, numPlays = 0, swimAmp = 0, motion, glowRgb, glowAlpha, overlay }
+  { frameCount = 8, delayMs = 120, numPlays = 0, swimAmp = 0, brightness = 1, motion, glowRgb, glowAlpha, overlay }
 ) {
-  const bounds = swimAmp > 0 ? getOpaqueBounds(sprite) : null;
+  const bounds = getOpaqueBounds(sprite);
   const frames = [];
   for (let i = 0; i < frameCount; i++) {
     const phase = (i / frameCount) * Math.PI * 2;
-    const { dx = 0, dy = 0 } = motion ? motion(phase, i, frameCount) : {};
+    const { dx = 0, dy = 0, pitch = 0 } = motion ? motion(phase, i, frameCount) : {};
     const data = renderSpriteFrame(sprite, {
       dx,
       dy,
+      extraPitch: pitch,
+      brightness,
       swimAmp,
       swimPhase: phase,
       bounds,
@@ -881,23 +951,13 @@ function main() {
       });
     };
 
+    // Use the single canonical Orcamon sprite across every state (full-size and 2x Retina Mini)
+    // so dragging, sleeping, working, and reactions always show the exact same cyber-orca.
     const sBase = loadPose("base", path.join(CHAR_DIR, "orcamon.png"), {
       padX: 20, padTop: 18, padBottom: 22,
     });
-    const sBuild = loadPose("building", path.join(POSES_DIR, "orcamon-building.jpg"));
-    const sJuggle = loadPose("juggling", path.join(POSES_DIR, "orcamon-juggling.jpg"));
-    const sSleep = loadPose("sleeping", path.join(POSES_DIR, "orcamon-sleeping.jpg"));
-    const sYawn = loadPose("yawning", path.join(POSES_DIR, "orcamon-yawning.jpg"));
-    const sSweep = loadPose("sweeping", path.join(POSES_DIR, "orcamon-sweeping.jpg"));
-    const sCarry = loadPose("carrying", path.join(POSES_DIR, "orcamon-carrying.jpg"));
-    const sDrag = loadPose("drag", path.join(POSES_DIR, "orcamon-drag.jpg"));
-    // 2x Retina (532x400) compact mini-mode sprites (~32% width) so Mini Mode is
-    // small, crisp, and never enlarged or pixelated when peeking from the edge.
     const sMiniBase = loadPose("mini-base", path.join(CHAR_DIR, "orcamon.png"), {
       canvasW: MINI_W, canvasH: MINI_H, padX: 184, padTop: 188, padBottom: 34, alignBottom: true,
-    });
-    const sMiniSleep = loadPose("mini-sleep", path.join(POSES_DIR, "orcamon-mini-sleep.jpg"), {
-      canvasW: MINI_W, canvasH: MINI_H, padX: 192, padTop: 196, padBottom: 28, alignBottom: true,
     });
 
     // 1. Self-contained eye-tracking idle SVG (embedded base64 PNG)
@@ -907,7 +967,15 @@ function main() {
       "utf8"
     );
 
-    // 2. Multi-frame transparent APNGs with natural articulated tail-fluke swimming motion
+    const drawFloatingZzz = (b, w, h, ph, baseX, baseY, scale = 1) => {
+      const t1 = (ph / (Math.PI * 2)) % 1;
+      const t2 = (t1 + 0.5) % 1;
+      drawZzz(b, w, h, baseX + t1 * 10 * scale, baseY - t1 * 22 * scale, 7 * scale, Math.round(215 * Math.sin(t1 * Math.PI)));
+      drawZzz(b, w, h, baseX + 10 * scale + t2 * 12 * scale, baseY - 6 * scale - t2 * 24 * scale, 9.5 * scale, Math.round(205 * Math.sin(t2 * Math.PI)));
+    };
+
+    // 2. Multi-frame transparent APNGs — all derived from canonical sBase / sMiniBase
+    //    with smooth 2-joint articulated tail swimming and crisp holographic overlays.
     const apngs = {
       "orcamon-idle-pulse.apng": buildAnimApng(sBase, {
         frameCount: 14, delayMs: 85, swimAmp: 9,
@@ -918,8 +986,8 @@ function main() {
         },
       }),
       "orcamon-thinking.apng": buildAnimApng(sBase, {
-        frameCount: 12, delayMs: 95, swimAmp: 7,
-        motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
+        frameCount: 12, delayMs: 90, swimAmp: 7,
+        motion: (ph) => ({ dy: Math.sin(ph) * 2.5, pitch: -0.025 }),
         overlay: (b, w, h, ph) => {
           drawCircle(b, w, h, 198, 34, 14, 0, 229, 255, 210, 2);
           drawCircle(b, w, h, 198 + Math.cos(ph) * 14, 34 + Math.sin(ph) * 14, 3.2, 160, 252, 255, 245);
@@ -927,7 +995,7 @@ function main() {
         },
       }),
       "orcamon-working-typing.apng": buildAnimApng(sBase, {
-        frameCount: 12, delayMs: 80, swimAmp: 8,
+        frameCount: 12, delayMs: 75, swimAmp: 8,
         motion: (ph) => ({ dy: Math.sin(ph) * 2.5 }),
         overlay: (b, w, h, ph) => {
           drawRect(b, w, h, 162, 152, 72, 14, 0, 229, 255, 80);
@@ -936,33 +1004,58 @@ function main() {
           drawRect(b, w, h, 196, 138 - Math.abs(Math.cos(ph)) * 10, 18, 2.5, 128, 248, 255, 220);
         },
       }),
-      "orcamon-working-building.apng": buildAnimApng(sBuild, {
-        frameCount: 10, delayMs: 105, swimAmp: 6,
-        motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
-      }),
-      "orcamon-working-juggling.apng": buildAnimApng(sJuggle, {
-        frameCount: 10, delayMs: 95, swimAmp: 7,
-        motion: (ph) => ({ dx: Math.cos(ph) * 2, dy: Math.sin(ph) * 3.5 }),
-      }),
-      "orcamon-working-conducting.apng": buildAnimApng(sJuggle, {
-        frameCount: 12, delayMs: 90, swimAmp: 8,
-        motion: (ph) => ({ dy: Math.sin(ph) * 4 }),
+      "orcamon-working-building.apng": buildAnimApng(sBase, {
+        frameCount: 12, delayMs: 85, swimAmp: 9,
+        motion: (ph) => ({ dy: Math.sin(ph) * 2.5, pitch: -0.04 }),
         overlay: (b, w, h, ph) => {
-          drawCircle(b, w, h, 140 + Math.cos(ph) * 84, 96 + Math.sin(ph) * 34, 4, 0, 240, 255, 240);
-          drawCircle(b, w, h, 140 - Math.cos(ph) * 84, 96 - Math.sin(ph) * 34, 3.5, 128, 244, 255, 220);
+          drawHoloCube(b, w, h, 224, 52 + Math.sin(ph) * 4, 16, 220);
+          drawHoloCube(b, w, h, 242, 74 - Math.cos(ph) * 3, 11, 180);
+          drawSparkle(b, w, h, 212, 34, 5, 128, 248, 255, Math.round(140 + 90 * Math.abs(Math.sin(ph))));
         },
       }),
-      "orcamon-working-sweeping.apng": buildAnimApng(sSweep, {
-        frameCount: 10, delayMs: 95, swimAmp: 10,
-        motion: (ph) => ({ dx: Math.sin(ph) * 4 }),
+      "orcamon-working-juggling.apng": buildAnimApng(sBase, {
+        frameCount: 14, delayMs: 75, swimAmp: 10,
+        motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
+        overlay: (b, w, h, ph) => {
+          for (let k = 0; k < 3; k++) {
+            const a = ph + (k * Math.PI * 2) / 3;
+            const ox = 196 + Math.cos(a) * 34;
+            const oy = 46 + Math.sin(a) * 18;
+            drawHoloOrb(b, w, h, ox, oy, 7.5, 235);
+          }
+        },
       }),
-      "orcamon-working-carrying.apng": buildAnimApng(sCarry, {
-        frameCount: 10, delayMs: 105, swimAmp: 9,
-        motion: (ph) => ({ dy: Math.sin(ph) * 3.5 }),
+      "orcamon-working-conducting.apng": buildAnimApng(sBase, {
+        frameCount: 14, delayMs: 75, swimAmp: 11,
+        motion: (ph) => ({ dy: Math.sin(ph) * 3.5, pitch: -0.03 * Math.cos(ph) }),
+        overlay: (b, w, h, ph) => {
+          drawHoloOrb(b, w, h, 140 + Math.cos(ph) * 78, 86 + Math.sin(ph) * 34, 6.5, 235);
+          drawHoloOrb(b, w, h, 140 - Math.cos(ph) * 78, 86 - Math.sin(ph) * 34, 6, 220);
+          drawHoloOrb(b, w, h, 140 + Math.cos(ph + 2.1) * 56, 48 + Math.sin(ph + 2.1) * 20, 5, 200);
+        },
+      }),
+      "orcamon-working-sweeping.apng": buildAnimApng(sBase, {
+        frameCount: 14, delayMs: 70, swimAmp: 13,
+        motion: (ph) => ({ dx: Math.sin(ph) * 3, dy: Math.cos(ph) * 2.5 }),
+        overlay: (b, w, h, ph) => {
+          const swing = Math.sin(ph) * 0.45;
+          drawSweepArc(b, w, h, 78, 118, 52, 2.0 + swing, 4.1 + swing, 210);
+          drawSweepArc(b, w, h, 78, 118, 62, 2.2 + swing, 3.8 + swing, 140);
+        },
+      }),
+      "orcamon-working-carrying.apng": buildAnimApng(sBase, {
+        frameCount: 12, delayMs: 85, swimAmp: 10,
+        motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
+        overlay: (b, w, h, ph) => {
+          const cy = 44 + Math.sin(ph) * 3.5;
+          drawHoloCube(b, w, h, 168, cy, 22, 235);
+          drawLine(b, w, h, 152, 74, 158, cy + 10, 0, 240, 255, 160, 1.2);
+          drawLine(b, w, h, 184, 72, 178, cy + 10, 0, 240, 255, 160, 1.2);
+        },
       }),
       "orcamon-happy.apng": buildAnimApng(sBase, {
-        frameCount: 12, delayMs: 80, swimAmp: 11,
-        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 10 }),
+        frameCount: 14, delayMs: 70, swimAmp: 13,
+        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 9, pitch: -0.07 * Math.abs(Math.sin(ph)) }),
         overlay: (b, w, h, ph) => {
           const a = Math.round(140 + 115 * Math.abs(Math.sin(ph)));
           drawSparkle(b, w, h, 52, 46, 8, 0, 240, 255, a);
@@ -970,8 +1063,8 @@ function main() {
         },
       }),
       "orcamon-notification.apng": buildAnimApng(sBase, {
-        frameCount: 8, delayMs: 120,
-        motion: (ph) => ({ dy: -Math.max(0, Math.sin(ph)) * 6 }),
+        frameCount: 12, delayMs: 85, swimAmp: 8,
+        motion: (ph) => ({ dy: -Math.max(0, Math.sin(ph)) * 5 }),
         overlay: (b, w, h, ph) => {
           const r = 13 + ((ph / (Math.PI * 2)) * 16);
           const pingA = Math.round(220 * (1 - ph / (Math.PI * 2)));
@@ -982,37 +1075,51 @@ function main() {
           drawCircle(b, w, h, 204, 42, 2.2, 0, 240, 255, 255);
         },
       }),
-      "orcamon-error.apng": buildAnimApng(sDrag, {
-        frameCount: 6, delayMs: 90,
-        motion: (ph) => ({ dx: Math.sin(ph * 2) * 4 }),
+      "orcamon-error.apng": buildAnimApng(sBase, {
+        frameCount: 10, delayMs: 70, swimAmp: 12,
+        motion: (ph) => ({ dx: Math.sin(ph * 2) * 3.5, pitch: 0.04 * Math.sin(ph * 2) }),
         glowRgb: [255, 87, 51],
         glowAlpha: 55,
-        overlay: (b, w, h) => {
+        overlay: (b, w, h, ph) => {
+          const pulse = Math.round(180 + 70 * Math.abs(Math.sin(ph)));
           drawCircle(b, w, h, 204, 36, 12, 42, 13, 10, 240);
-          drawCircle(b, w, h, 204, 36, 12, 255, 87, 51, 250, 2);
+          drawCircle(b, w, h, 204, 36, 12, 255, 87, 51, pulse, 2);
           drawRect(b, w, h, 202, 28, 4, 9, 255, 112, 67, 255);
           drawCircle(b, w, h, 204, 42, 2.2, 255, 112, 67, 255);
         },
       }),
-      "orcamon-yawning.apng": buildAnimApng(sYawn, {
-        frameCount: 6, delayMs: 220,
-        motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
+      "orcamon-yawning.apng": buildAnimApng(sBase, {
+        frameCount: 12, delayMs: 130, swimAmp: 5, brightness: 0.92,
+        motion: (ph) => ({ dy: Math.sin(ph) * 2.5, pitch: -0.075 * Math.max(0, Math.sin(ph)) }),
+        overlay: (b, w, h, ph) => {
+          const rise = (ph / (Math.PI * 2)) * 18;
+          drawCircle(b, w, h, 232, 92 - rise, 3, 120, 244, 255, Math.round(180 * Math.sin((ph / (Math.PI * 2)) * Math.PI)), 1.3);
+        },
       }),
-      "orcamon-dozing.apng": buildAnimApng(sSleep, {
-        frameCount: 6, delayMs: 260,
-        motion: (ph) => ({ dy: 3 + Math.sin(ph) * 2.5 }),
+      "orcamon-dozing.apng": buildAnimApng(sBase, {
+        frameCount: 12, delayMs: 145, swimAmp: 4.5, brightness: 0.86,
+        motion: (ph) => ({ dy: 3 + Math.sin(ph) * 2, pitch: 0.03 }),
+        overlay: (b, w, h, ph) => drawFloatingZzz(b, w, h, ph, 212, 58, 0.9),
       }),
-      "orcamon-collapsing.apng": buildAnimApng(sSleep, {
-        frameCount: 6, delayMs: 180,
-        motion: (_ph, i, n) => ({ dy: -3 + (i / (n - 1)) * 10 }),
+      "orcamon-collapsing.apng": buildAnimApng(sBase, {
+        frameCount: 10, delayMs: 105, swimAmp: 4, brightness: 0.88,
+        motion: (_ph, i, n) => {
+          const t = i / (n - 1);
+          return { dy: -2 + t * 9, pitch: t * 0.05 };
+        },
       }),
-      "orcamon-sleeping.apng": buildAnimApng(sSleep, {
-        frameCount: 8, delayMs: 260,
-        motion: (ph) => ({ dy: 5 + Math.sin(ph) * 2 }),
+      "orcamon-sleeping.apng": buildAnimApng(sBase, {
+        frameCount: 12, delayMs: 150, swimAmp: 4, brightness: 0.80,
+        glowAlpha: 22,
+        motion: (ph) => ({ dy: 5 + Math.sin(ph) * 1.8, pitch: 0.045 }),
+        overlay: (b, w, h, ph) => drawFloatingZzz(b, w, h, ph, 210, 56, 1.05),
       }),
       "orcamon-waking.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 140,
-        motion: (_ph, i, n) => ({ dy: 8 - (i / (n - 1)) * 10 }),
+        frameCount: 10, delayMs: 90, swimAmp: 9,
+        motion: (_ph, i, n) => {
+          const t = i / (n - 1);
+          return { dy: 7 - t * 9, pitch: 0.04 * (1 - t) - 0.03 * t };
+        },
       }),
       "orcamon-roam.apng": buildAnimApng(sBase, {
         frameCount: 16, delayMs: 65, swimAmp: 14,
@@ -1024,38 +1131,46 @@ function main() {
           drawCircle(b, w, h, 46 - drift * 0.5, 114, 1.8, 180, 252, 255, 145);
         },
       }),
-      "orcamon-react-drag.apng": buildAnimApng(sDrag, {
-        frameCount: 6, delayMs: 95,
-        motion: (ph) => ({ dx: Math.sin(ph) * 5, dy: Math.cos(ph) * 3 }),
+      "orcamon-react-drag.apng": buildAnimApng(sBase, {
+        frameCount: 14, delayMs: 60, swimAmp: 15,
+        motion: (ph) => ({ dx: Math.sin(ph) * 2.5, dy: Math.cos(ph) * 2.5, pitch: -0.075 + Math.sin(ph) * 0.035 }),
+        overlay: (b, w, h, ph) => {
+          drawCircle(b, w, h, 36, 128 - Math.sin(ph) * 8, 2.5, 110, 245, 255, 185, 1.2);
+          drawCircle(b, w, h, 26, 146 + Math.cos(ph) * 6, 2.0, 150, 250, 255, 165, 1.1);
+        },
       }),
       "orcamon-react-left.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 110,
-        motion: (ph) => ({ dx: -Math.abs(Math.sin(ph)) * 10 }),
+        frameCount: 10, delayMs: 70, swimAmp: 12,
+        motion: (ph) => ({ dx: -Math.abs(Math.sin(ph)) * 8, pitch: 0.05 * Math.sin(ph) }),
       }),
       "orcamon-react-right.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 110,
-        motion: (ph) => ({ dx: Math.abs(Math.sin(ph)) * 10 }),
+        frameCount: 10, delayMs: 70, swimAmp: 12,
+        motion: (ph) => ({ dx: Math.abs(Math.sin(ph)) * 8, pitch: -0.05 * Math.sin(ph) }),
       }),
       "orcamon-react-double.apng": buildAnimApng(sBase, {
-        frameCount: 8, delayMs: 100,
-        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 18 }),
-        overlay: (b, w, h, ph) => drawSparkle(b, w, h, 133, 28, 9, 0, 240, 255, Math.round(160 + 95 * Math.sin(ph))),
+        frameCount: 14, delayMs: 65, swimAmp: 14,
+        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 14, pitch: -0.11 * Math.sin(ph) }),
+        overlay: (b, w, h, ph) => {
+          const a = Math.round(150 + 100 * Math.abs(Math.sin(ph)));
+          drawSparkle(b, w, h, 133, 24, 9, 0, 240, 255, a);
+          drawSparkle(b, w, h, 212, 42, 6, 140, 248, 255, a);
+        },
       }),
       "orcamon-mini-idle.apng": buildAnimApng(sMiniBase, {
         frameCount: 12, delayMs: 105, swimAmp: 8, glowAlpha: 14,
         motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
       }),
       "orcamon-mini-peek.apng": buildAnimApng(sMiniBase, {
-        frameCount: 6, delayMs: 180, glowAlpha: 14,
-        motion: (ph) => ({ dy: 12 - Math.abs(Math.sin(ph)) * 14 }),
+        frameCount: 10, delayMs: 110, swimAmp: 7, glowAlpha: 14,
+        motion: (ph) => ({ dy: 12 - Math.abs(Math.sin(ph)) * 14, pitch: -0.05 * Math.abs(Math.sin(ph)) }),
       }),
       "orcamon-mini-typing.apng": buildAnimApng(sMiniBase, {
         frameCount: 10, delayMs: 85, swimAmp: 8, glowAlpha: 14,
         motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
       }),
       "orcamon-mini-alert.apng": buildAnimApng(sMiniBase, {
-        frameCount: 6, delayMs: 130, glowAlpha: 14,
-        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 9 }),
+        frameCount: 10, delayMs: 85, swimAmp: 10, glowAlpha: 14,
+        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 8 }),
         overlay: (b, w, h) => {
           drawCircle(b, w, h, 344, 178, 14, 6, 25, 46, 235);
           drawCircle(b, w, h, 344, 178, 14, 0, 240, 255, 245, 2.4);
@@ -1064,21 +1179,22 @@ function main() {
         },
       }),
       "orcamon-mini-happy.apng": buildAnimApng(sMiniBase, {
-        frameCount: 10, delayMs: 90, swimAmp: 10, glowAlpha: 14,
-        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 10 }),
+        frameCount: 10, delayMs: 85, swimAmp: 11, glowAlpha: 14,
+        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 10, pitch: -0.06 * Math.abs(Math.sin(ph)) }),
         overlay: (b, w, h) => drawSparkle(b, w, h, 348, 174, 10, 0, 240, 255, 240),
       }),
-      "orcamon-mini-sleep.apng": buildAnimApng(sMiniSleep, {
-        frameCount: 6, delayMs: 260, glowAlpha: 12,
-        motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
+      "orcamon-mini-sleep.apng": buildAnimApng(sMiniBase, {
+        frameCount: 12, delayMs: 150, swimAmp: 4, brightness: 0.80, glowAlpha: 10,
+        motion: (ph) => ({ dy: 4 + Math.sin(ph) * 2.5, pitch: 0.04 }),
+        overlay: (b, w, h, ph) => drawFloatingZzz(b, w, h, ph, 326, 212, 1.35),
       }),
       "orcamon-mini-enter.apng": buildAnimApng(sMiniBase, {
-        frameCount: 6, delayMs: 130, numPlays: 1, glowAlpha: 12,
-        motion: (_ph, i, n) => ({ dy: 36 - (i / (n - 1)) * 36 }),
+        frameCount: 8, delayMs: 95, numPlays: 1, swimAmp: 10, glowAlpha: 12,
+        motion: (_ph, i, n) => ({ dy: 34 - (i / (n - 1)) * 34 }),
       }),
-      "orcamon-mini-enter-sleep.apng": buildAnimApng(sMiniSleep, {
-        frameCount: 6, delayMs: 140, numPlays: 1, glowAlpha: 12,
-        motion: (_ph, i, n) => ({ dy: 32 - (i / (n - 1)) * 32 }),
+      "orcamon-mini-enter-sleep.apng": buildAnimApng(sMiniBase, {
+        frameCount: 8, delayMs: 105, numPlays: 1, swimAmp: 5, brightness: 0.84, glowAlpha: 10,
+        motion: (_ph, i, n) => ({ dy: 30 - (i / (n - 1)) * 30, pitch: 0.03 }),
       }),
       "orcamon-mini-swim.apng": buildAnimApng(sMiniBase, {
         frameCount: 12, delayMs: 75, swimAmp: 13, glowAlpha: 14,
