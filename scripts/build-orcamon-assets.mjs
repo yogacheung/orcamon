@@ -697,7 +697,7 @@ function writeThemeJson() {
     },
     miniMode: {
       supported: true,
-      offsetRatio: 0.486,
+      offsetRatio: 0.4,
       states: {
         "mini-idle": ["orcamon-mini-idle.apng"],
         "mini-peek": ["orcamon-mini-peek.apng"],
@@ -713,7 +713,7 @@ function writeThemeJson() {
         minDisplay: { "mini-alert": 4000, "mini-happy": 4000 },
         autoReturn: { "mini-alert": 4000, "mini-happy": 4000 },
       },
-      hitBox: { x: 24, y: 32, w: 218, h: 168 },
+      hitBox: { x: 56, y: 56, w: 154, h: 132 },
     },
   };
 
@@ -728,15 +728,15 @@ function main() {
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "orcamon-build-"));
   try {
-    const loadPose = (name, src, alignBottom = false) => {
+    const loadPose = (name, src, opts = {}) => {
       const resolved = fs.existsSync(src) ? src : path.join(CHAR_DIR, "orcamon.png");
       const raw = decodeToPngViaSips(resolved, tmpDir, name);
       removeWhiteBackground(raw);
       return fitOntoCanvas(raw, FRAME_W, FRAME_H, {
-        padX: 16,
-        padTop: alignBottom ? 14 : 16,
-        padBottom: alignBottom ? 0 : 18,
-        alignBottom,
+        padX: opts.padX ?? 16,
+        padTop: opts.padTop ?? 16,
+        padBottom: opts.padBottom ?? 18,
+        alignBottom: !!opts.alignBottom,
       });
     };
 
@@ -748,7 +748,13 @@ function main() {
     const sSweep = loadPose("sweeping", path.join(POSES_DIR, "orcamon-sweeping.jpg"));
     const sCarry = loadPose("carrying", path.join(POSES_DIR, "orcamon-carrying.jpg"));
     const sDrag = loadPose("drag", path.join(POSES_DIR, "orcamon-drag.jpg"));
-    const sMiniSleep = loadPose("mini-sleep", path.join(POSES_DIR, "orcamon-mini-sleep.jpg"), true);
+    // Compact mini-mode proportions (~54% of 266x200) so edge-peeking never looks enlarged
+    const sMiniBase = loadPose("mini-base", path.join(CHAR_DIR, "orcamon.png"), {
+      padX: 62, padTop: 58, padBottom: 14, alignBottom: true,
+    });
+    const sMiniSleep = loadPose("mini-sleep", path.join(POSES_DIR, "orcamon-mini-sleep.jpg"), {
+      padX: 66, padTop: 62, padBottom: 10, alignBottom: true,
+    });
 
     // 1. Self-contained eye-tracking idle SVG (embedded base64 PNG)
     fs.writeFileSync(
@@ -888,48 +894,48 @@ function main() {
         motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 18 }),
         overlay: (b, w, h, ph) => drawSparkle(b, w, h, 133, 28, 9, 0, 240, 255, Math.round(160 + 95 * Math.sin(ph))),
       }),
-      "orcamon-mini-idle.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 220,
-        motion: (ph) => ({ dy: 20 + Math.sin(ph) * 4 }),
+      "orcamon-mini-idle.apng": buildAnimApng(sMiniBase, {
+        frameCount: 6, delayMs: 220, glowAlpha: 20,
+        motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
       }),
-      "orcamon-mini-peek.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 180,
-        motion: (ph) => ({ dy: 28 - Math.abs(Math.sin(ph)) * 14 }),
+      "orcamon-mini-peek.apng": buildAnimApng(sMiniBase, {
+        frameCount: 6, delayMs: 180, glowAlpha: 20,
+        motion: (ph) => ({ dy: 8 - Math.abs(Math.sin(ph)) * 10 }),
       }),
-      "orcamon-mini-typing.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 110,
-        motion: (ph) => ({ dy: 18 + Math.sin(ph) * 3.5 }),
+      "orcamon-mini-typing.apng": buildAnimApng(sMiniBase, {
+        frameCount: 6, delayMs: 110, glowAlpha: 20,
+        motion: (ph) => ({ dy: Math.sin(ph) * 3 }),
       }),
-      "orcamon-mini-alert.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 130,
-        motion: (ph) => ({ dy: 18 - Math.abs(Math.sin(ph)) * 8 }),
+      "orcamon-mini-alert.apng": buildAnimApng(sMiniBase, {
+        frameCount: 6, delayMs: 130, glowAlpha: 20,
+        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 6 }),
         overlay: (b, w, h) => {
-          drawCircle(b, w, h, 204, 48, 11, 6, 25, 46, 235);
-          drawCircle(b, w, h, 204, 48, 11, 0, 240, 255, 245, 2);
-          drawRect(b, w, h, 202, 41, 4, 8, 0, 240, 255, 255);
-          drawCircle(b, w, h, 204, 53, 2, 0, 240, 255, 255);
+          drawCircle(b, w, h, 184, 62, 9, 6, 25, 46, 235);
+          drawCircle(b, w, h, 184, 62, 9, 0, 240, 255, 245, 1.8);
+          drawRect(b, w, h, 182.5, 56, 3, 6.5, 0, 240, 255, 255);
+          drawCircle(b, w, h, 184, 66, 1.6, 0, 240, 255, 255);
         },
       }),
-      "orcamon-mini-happy.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 130,
-        motion: (ph) => ({ dy: 18 - Math.abs(Math.sin(ph)) * 10 }),
-        overlay: (b, w, h) => drawSparkle(b, w, h, 208, 46, 8, 0, 240, 255, 240),
+      "orcamon-mini-happy.apng": buildAnimApng(sMiniBase, {
+        frameCount: 6, delayMs: 130, glowAlpha: 20,
+        motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 8 }),
+        overlay: (b, w, h) => drawSparkle(b, w, h, 188, 60, 6, 0, 240, 255, 240),
       }),
       "orcamon-mini-sleep.apng": buildAnimApng(sMiniSleep, {
-        frameCount: 6, delayMs: 260,
-        motion: (ph) => ({ dy: 8 + Math.sin(ph) * 2.5 }),
+        frameCount: 6, delayMs: 260, glowAlpha: 16,
+        motion: (ph) => ({ dy: Math.sin(ph) * 2 }),
       }),
-      "orcamon-mini-enter.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 130, numPlays: 1,
-        motion: (_ph, i, n) => ({ dy: 46 - (i / (n - 1)) * 26 }),
+      "orcamon-mini-enter.apng": buildAnimApng(sMiniBase, {
+        frameCount: 6, delayMs: 130, numPlays: 1, glowAlpha: 18,
+        motion: (_ph, i, n) => ({ dy: 24 - (i / (n - 1)) * 24 }),
       }),
       "orcamon-mini-enter-sleep.apng": buildAnimApng(sMiniSleep, {
-        frameCount: 6, delayMs: 140, numPlays: 1,
-        motion: (_ph, i, n) => ({ dy: 34 - (i / (n - 1)) * 26 }),
+        frameCount: 6, delayMs: 140, numPlays: 1, glowAlpha: 16,
+        motion: (_ph, i, n) => ({ dy: 22 - (i / (n - 1)) * 22 }),
       }),
-      "orcamon-mini-swim.apng": buildAnimApng(sBase, {
-        frameCount: 6, delayMs: 140,
-        motion: (ph) => ({ dy: 16 + Math.sin(ph) * 5 }),
+      "orcamon-mini-swim.apng": buildAnimApng(sMiniBase, {
+        frameCount: 6, delayMs: 140, glowAlpha: 20,
+        motion: (ph) => ({ dy: Math.sin(ph) * 4 }),
       }),
     };
 

@@ -176,7 +176,7 @@
   },
   "miniMode": {
     "supported": true,
-    "offsetRatio": 0.486,
+    "offsetRatio": 0.4,
     "states": {
       "mini-idle": [
         "orcamon-mini-idle.apng"
@@ -217,10 +217,10 @@
       }
     },
     "hitBox": {
-      "x": 24,
-      "y": 32,
-      "w": 218,
-      "h": 168
+      "x": 56,
+      "y": 56,
+      "w": 154,
+      "h": 132
     }
   }
 }

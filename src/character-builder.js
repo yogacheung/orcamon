@@ -387,7 +387,9 @@ function buildCharacterTheme({
   fs.rmSync(assetsDir, { recursive: true, force: true });
   fs.mkdirSync(assetsDir, { recursive: true });
 
-  const sBase = fitOntoCanvas(removeWhiteBackground(decodeImageFile(imagePath, { nativeImage })), FRAME_W, FRAME_H);
+  const decodedBase = removeWhiteBackground(decodeImageFile(imagePath, { nativeImage }));
+  const sBase = fitOntoCanvas(decodedBase, FRAME_W, FRAME_H);
+  const sMiniBase = fitOntoCanvas(decodedBase, FRAME_W, FRAME_H, { padX: 62, padTop: 58, padBottom: 14 });
   const resolvedPosesDir = posesDir
     || (fs.existsSync(path.join(path.dirname(imagePath), `${baseName}-poses`))
       ? path.join(path.dirname(imagePath), `${baseName}-poses`)
@@ -430,15 +432,15 @@ function buildCharacterTheme({
     [`${p}-react-left.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 110, motion: (ph) => ({ dx: -Math.abs(Math.sin(ph)) * 9 }) }),
     [`${p}-react-right.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 110, motion: (ph) => ({ dx: Math.abs(Math.sin(ph)) * 9 }) }),
     [`${p}-react-double.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 100, motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 16 }) }),
-    [`${p}-mini-idle.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 220, motion: (ph) => ({ dy: 20 + Math.sin(ph) * 4 }) }),
-    [`${p}-mini-peek.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 180, motion: (ph) => ({ dy: 28 - Math.abs(Math.sin(ph)) * 14 }) }),
-    [`${p}-mini-typing.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 110, motion: (ph) => ({ dy: 18 + Math.sin(ph) * 3.5 }) }),
-    [`${p}-mini-alert.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 130, motion: (ph) => ({ dy: 18 - Math.abs(Math.sin(ph)) * 8 }) }),
-    [`${p}-mini-happy.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 130, motion: (ph) => ({ dy: 18 - Math.abs(Math.sin(ph)) * 10 }) }),
-    [`${p}-mini-sleep.apng`]: buildMotionApng(sp("mini-sleep"), { frameCount: 6, delayMs: 260, motion: (ph) => ({ dy: 10 + Math.sin(ph) * 2.5 }) }),
-    [`${p}-mini-enter.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 130, numPlays: 1, motion: (_ph, i, n) => ({ dy: 44 - (i / (n - 1)) * 24 }) }),
-    [`${p}-mini-enter-sleep.apng`]: buildMotionApng(sp("mini-sleep"), { frameCount: 6, delayMs: 140, numPlays: 1, motion: (_ph, i, n) => ({ dy: 34 - (i / (n - 1)) * 24 }) }),
-    [`${p}-mini-swim.apng`]: buildMotionApng(sBase, { frameCount: 6, delayMs: 140, motion: (ph) => ({ dy: 16 + Math.sin(ph) * 5 }) }),
+    [`${p}-mini-idle.apng`]: buildMotionApng(sMiniBase, { frameCount: 6, delayMs: 220, motion: (ph) => ({ dy: Math.sin(ph) * 3 }) }),
+    [`${p}-mini-peek.apng`]: buildMotionApng(sMiniBase, { frameCount: 6, delayMs: 180, motion: (ph) => ({ dy: 8 - Math.abs(Math.sin(ph)) * 10 }) }),
+    [`${p}-mini-typing.apng`]: buildMotionApng(sMiniBase, { frameCount: 6, delayMs: 110, motion: (ph) => ({ dy: Math.sin(ph) * 3 }) }),
+    [`${p}-mini-alert.apng`]: buildMotionApng(sMiniBase, { frameCount: 6, delayMs: 130, motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 6 }) }),
+    [`${p}-mini-happy.apng`]: buildMotionApng(sMiniBase, { frameCount: 6, delayMs: 130, motion: (ph) => ({ dy: -Math.abs(Math.sin(ph)) * 8 }) }),
+    [`${p}-mini-sleep.apng`]: buildMotionApng(poseSprites["mini-sleep"] || sMiniBase, { frameCount: 6, delayMs: 260, motion: (ph) => ({ dy: Math.sin(ph) * 2 }) }),
+    [`${p}-mini-enter.apng`]: buildMotionApng(sMiniBase, { frameCount: 6, delayMs: 130, numPlays: 1, motion: (_ph, i, n) => ({ dy: 24 - (i / (n - 1)) * 24 }) }),
+    [`${p}-mini-enter-sleep.apng`]: buildMotionApng(poseSprites["mini-sleep"] || sMiniBase, { frameCount: 6, delayMs: 140, numPlays: 1, motion: (_ph, i, n) => ({ dy: 22 - (i / (n - 1)) * 22 }) }),
+    [`${p}-mini-swim.apng`]: buildMotionApng(sMiniBase, { frameCount: 6, delayMs: 140, motion: (ph) => ({ dy: Math.sin(ph) * 4 }) }),
   };
 
   for (const [filename, buf] of Object.entries(files)) {
@@ -502,7 +504,7 @@ function buildCharacterTheme({
     },
     miniMode: {
       supported: true,
-      offsetRatio: 0.486,
+      offsetRatio: 0.4,
       states: {
         "mini-idle": [`${p}-mini-idle.apng`],
         "mini-peek": [`${p}-mini-peek.apng`],
@@ -518,7 +520,7 @@ function buildCharacterTheme({
         minDisplay: { "mini-alert": 4000, "mini-happy": 4000 },
         autoReturn: { "mini-alert": 4000, "mini-happy": 4000 },
       },
-      hitBox: { x: 24, y: 32, w: 218, h: 168 },
+      hitBox: { x: 56, y: 56, w: 154, h: 132 },
     },
   };
 

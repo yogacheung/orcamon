@@ -288,12 +288,28 @@
     return categorized.connected.length > 0 ? "connected" : "discover";
   }
 
+  const GEMINI_SECTION_AGENT_IDS = new Set(["antigravity-cli", "gemini-cli"]);
+
   function renderConnectedSubtab(parent, categorized, noAgentsAtAll) {
     if (categorized.connected.length > 0) {
-      // No section title: the subtab pill already says "Connected".
-      const section = helpers.buildSection("", buildAgentRows(categorized.connected));
-      section.classList.add("agent-section", "agent-section-connected");
-      parent.appendChild(section);
+      const geminiConnected = categorized.connected.filter(
+        (agent) => agent && GEMINI_SECTION_AGENT_IDS.has(agent.id)
+      );
+      const otherConnected = categorized.connected.filter(
+        (agent) => !agent || !GEMINI_SECTION_AGENT_IDS.has(agent.id)
+      );
+
+      if (geminiConnected.length > 0) {
+        const geminiSection = helpers.buildSection("Gemini", buildAgentRows(geminiConnected));
+        geminiSection.classList.add("agent-section", "agent-section-connected", "agent-section-gemini");
+        parent.appendChild(geminiSection);
+      }
+      if (otherConnected.length > 0) {
+        const otherTitle = geminiConnected.length > 0 ? "Other Connected Tools" : "";
+        const section = helpers.buildSection(otherTitle, buildAgentRows(otherConnected));
+        section.classList.add("agent-section", "agent-section-connected");
+        parent.appendChild(section);
+      }
       return;
     }
     const empty = document.createElement("div");
