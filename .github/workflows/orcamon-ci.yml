@@ -1,0 +1,39 @@
+name: Orcamon CI & Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Validate built-in Orcamon theme
+        run: node scripts/validate-theme.js themes/orcamon
+      - name: Run repository asset policy audit
+        run: npm run audit:assets
+      - name: Audit production dependencies for CVEs
+        run: npm audit --omit=dev
+      - name: Run Orcamon core & security test suites
+        run: |
+          node --test \
+            test/orcamon-theme.test.js \
+            test/character-builder.test.js \
+            test/security-guards.test.js \
+            test/theme-loader.test.js \
+            test/state.test.js \
+            test/tick.test.js \
+            test/validate-theme-cli.test.js \
+            test/package-build-config.test.js \
+            test/icon-canonicalization.test.js \
+            test/default-sounds.test.js \
+            test/official-theme-main.test.js \
+            test/telegram-approval-runtime-status.test.js

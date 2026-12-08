@@ -1059,6 +1059,16 @@
     copyPromptBtn.addEventListener("click", handleCopyCharacterPrompt);
     userThemeGroup.buttons.appendChild(copyPromptBtn);
 
+    const exportCharBtn = helpers.buildButton({
+      label: "Export Active (.zip)",
+      size: "compact",
+      title: "Export the currently active character theme as a shareable .zip package",
+      disabled: !window.settingsAPI
+        || typeof window.settingsAPI.exportCharacterZip !== "function",
+    });
+    exportCharBtn.addEventListener("click", handleExportActiveCharacterZip);
+    userThemeGroup.buttons.appendChild(exportCharBtn);
+
     const importThemeBtn = helpers.buildButton({
       labelKey: "themeImportUserThemeZip",
       size: "compact",
@@ -1127,6 +1137,21 @@
       }
     } catch (err) {
       helpers.showToast((err && err.message) || "Failed to copy prompt template", "error");
+    }
+  }
+
+  async function handleExportActiveCharacterZip() {
+    if (!window.settingsAPI || typeof window.settingsAPI.exportCharacterZip !== "function") return;
+    try {
+      const result = await window.settingsAPI.exportCharacterZip();
+      if (!result || result.status === "cancel") return;
+      if (result.status !== "ok") {
+        helpers.showToast(result.message || "Failed to export character", "error");
+        return;
+      }
+      helpers.showToast(`Exported ${result.fileCount} files to zip`, "ok");
+    } catch (err) {
+      helpers.showToast((err && err.message) || "Failed to export character", "error");
     }
   }
 

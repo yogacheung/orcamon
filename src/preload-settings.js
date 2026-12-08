@@ -237,6 +237,8 @@ contextBridge.exposeInMainWorld("settingsAPI", {
   importUserThemeZip: () => ipcRenderer.invoke("settings:import-user-theme-zip"),
   createCharacterFromImage: () => ipcRenderer.invoke("settings:create-character-from-image"),
   copyCharacterPrompt: () => ipcRenderer.invoke("settings:copy-character-prompt"),
+  exportCharacterZip: (themeId) => ipcRenderer.invoke("settings:export-character-zip", themeId),
+  deleteUserCharacter: (themeId) => ipcRenderer.invoke("settings:delete-user-character", themeId),
   refreshCodexPets: () => ipcRenderer.invoke("settings:refresh-codex-pets"),
   openCodexPetsDir: () => ipcRenderer.invoke("settings:open-codex-pets-dir"),
   importCodexPetZip: () => ipcRenderer.invoke("settings:import-codex-pet-zip"),

@@ -1069,6 +1069,52 @@ function registerSettingsIpc(options = {}) {
     return { status: "ok", template };
   });
 
+  handle("settings:export-character-zip", async (event, themeId) => {
+    const rejected = rejectUntrustedSettingsEvent(event);
+    if (rejected) return rejected;
+    const activeTheme = getActiveTheme();
+    const targetId = (typeof themeId === "string" && themeId) || (activeTheme && activeTheme._id) || "orcamon";
+    const loaded = themeLoader.loadTheme(targetId);
+    if (!loaded || !loaded._themeDir) {
+      return { status: "error", message: `Theme "${targetId}" directory not found` };
+    }
+    let saveRes;
+    try {
+      saveRes = await dialog.showSaveDialog(getDialogParent(event), {
+        title: `Export ${loaded.name || targetId} Character Theme`,
+        defaultPath: `${targetId}.orcamon-theme.zip`,
+        filters: [{ name: "Orcamon Theme Zip", extensions: ["zip"] }],
+      });
+    } catch (err) {
+      return { status: "error", message: `export dialog failed: ${err && err.message}` };
+    }
+    if (!saveRes || saveRes.canceled || !saveRes.filePath) {
+      return { status: "cancel" };
+    }
+    try {
+      return characterBuilder.exportCharacterThemeZip(loaded._themeDir, saveRes.filePath);
+    } catch (err) {
+      return { status: "error", message: (err && err.message) || String(err) };
+    }
+  });
+
+  handle("settings:delete-user-character", async (event, themeId) => {
+    const rejected = rejectUntrustedSettingsEvent(event);
+    if (rejected) return rejected;
+    try {
+      const userThemesDir = typeof themeLoader.ensureUserThemesDir === "function"
+        ? themeLoader.ensureUserThemesDir()
+        : null;
+      const activeTheme = getActiveTheme();
+      if (activeTheme && activeTheme._id === themeId && settingsController) {
+        await settingsController.applyCommand("setThemeSelection", { themeId: "orcamon" });
+      }
+      return characterBuilder.deleteUserCharacterTheme(themeId, userThemesDir);
+    } catch (err) {
+      return { status: "error", message: (err && err.message) || String(err) };
+    }
+  });
+
   handle("settings:refresh-codex-pets", () => codexPetMain.refreshFromSettings());
   handle("settings:open-codex-pets-dir", () => codexPetMain.openCodexPetsDir());
   handle("settings:import-codex-pet-zip", (event) => codexPetMain.importCodexPetZip(event));

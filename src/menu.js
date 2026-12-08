@@ -284,6 +284,17 @@ module.exports = function initMenu(ctx) {
   function buildTrayMenu() {
     if (!ctx.tray) return;
     syncTrayToolTip();
+    if (process.platform === "darwin" && typeof ctx.tray.setTitle === "function") {
+      try {
+        let activeCount = 0;
+        if (ctx.sessions && typeof ctx.sessions.values === "function") {
+          for (const s of ctx.sessions.values()) {
+            if (s && s.state && s.state !== "idle" && s.state !== "sleeping") activeCount++;
+          }
+        }
+        ctx.tray.setTitle(activeCount > 0 ? ` ${activeCount}` : "");
+      } catch {}
+    }
 
     // Same grouping discipline as the context menu (see joinGroups), adapted
     // for the tray's larger item set: state / noise / work / system / app /

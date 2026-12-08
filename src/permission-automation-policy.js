@@ -1,6 +1,7 @@
 "use strict";
 
 const { isOpencodeFamily } = require("../agents/opencode-family");
+const { isHighRiskCommand } = require("./command-risk-guard");
 
 const PERMISSION_AUTOMATION_MODE = Object.freeze({
   OFF: "off",
@@ -393,7 +394,7 @@ function isValidInteraction(interaction) {
  * reminder (#1021); `reviewHold` is the optional external review command
  * (#995). Callers that do not pass them get today's behavior unchanged.
  */
-function evaluatePermissionAutomation({ mode, interaction, reminderHold, reviewHold } = {}) {
+function evaluatePermissionAutomation({ mode, interaction, reminderHold, reviewHold, command } = {}) {
   if (!Object.values(PERMISSION_AUTOMATION_MODE).includes(mode)) {
     return AUTOMATION_ACTION.DEFER;
   }
@@ -417,8 +418,10 @@ function evaluatePermissionAutomation({ mode, interaction, reminderHold, reviewH
     && interaction.capabilities.allowDeny
   ) {
     // The one place either hold applies: an ordinary tool request that
-    // automation would have allowed by itself.
-    return reminderHold === true || reviewHold === true
+    // automation would have allowed by itself. High-risk destructive shell
+    // commands are also downgraded to DEFER so a human must approve them.
+    const highRiskHold = typeof command === "string" && isHighRiskCommand(command);
+    return reminderHold === true || reviewHold === true || highRiskHold
       ? AUTOMATION_ACTION.DEFER
       : AUTOMATION_ACTION.AUTO_ALLOW;
   }

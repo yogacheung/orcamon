@@ -1,4 +1,6 @@
 "use strict";
+
+const { redactSecrets } = require("./secret-redactor");
 const { isLocalApprovalReminderSession, isTerminalWaitSession } = require("./approval-reminder-session");
 const { hasSubagentHoldEvidence } = require("./subagent-lifecycle");
 
@@ -515,7 +517,7 @@ function buildSessionSnapshotEntry(id, session, sessionAliases = {}, options = {
     hudHiddenByPreference,
     hasAlias: !!(alias && typeof alias.title === "string" && alias.title),
     sessionTitle: getEffectiveSessionTitle(id, session, options),
-    displayTitle: sessionDisplayTitle(id, session, sessionAliases, options),
+    displayTitle: redactSecrets(sessionDisplayTitle(id, session, sessionAliases, options)),
     displayFolder: sessionDisplayFolder(id, session),
     cwd: (session && session.cwd) || "",
     updatedAt: sessionUpdatedAt(session),

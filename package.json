@@ -3,6 +3,9 @@
   "version": "1.7.0",
   "description": "Orcamon — a biomechanical cyber-orca desktop pet that reacts to your AI coding agents in real time.",
   "main": "src/main.js",
+  "bin": {
+    "orcamon-run": "./scripts/orcamon-run.js"
+  },
   "scripts": {
     "start": "node launch.js",
     "build": "electron-builder --win",
@@ -34,6 +37,7 @@
     "install:ide-autostart": "node scripts/install-global-ide-autostart.js",
     "uninstall:ide-autostart": "node scripts/install-global-ide-autostart.js --uninstall",
     "monitor:tasks": "node scripts/monitor-tasks.js",
+    "monitor:cmd": "node scripts/orcamon-run.js",
     "demo:tasks": "node scripts/monitor-tasks.js --demo",
     "create-theme": "node scripts/create-theme.js",
     "export-agent-icons": "node scripts/export-agent-icons.js",
