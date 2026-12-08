@@ -169,6 +169,7 @@ scripts/manual/reasonix-hook-budget/*
 !scripts/create-character.js
 !scripts/build-orcamon-assets.mjs
 !scripts/ensure-orcamon-running.js
+!scripts/install-global-ide-autostart.js
 !scripts/monitor-tasks.js
 !scripts/export-agent-icons.js
 !scripts/verify-electron-install.js

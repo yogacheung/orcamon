@@ -31,6 +31,8 @@
     "build:orcamon-assets": "node scripts/build-orcamon-assets.mjs",
     "create-character": "node scripts/create-character.js",
     "ide:autostart": "node scripts/ensure-orcamon-running.js",
+    "install:ide-autostart": "node scripts/install-global-ide-autostart.js",
+    "uninstall:ide-autostart": "node scripts/install-global-ide-autostart.js --uninstall",
     "monitor:tasks": "node scripts/monitor-tasks.js",
     "demo:tasks": "node scripts/monitor-tasks.js --demo",
     "create-theme": "node scripts/create-theme.js",
