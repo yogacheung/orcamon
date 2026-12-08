@@ -4,7 +4,7 @@
 //
 // `ssh -G` expands the user's local OpenSSH configuration without opening a
 // network connection.  The resulting ProxyCommand is parsed as data only; it
-// is never evaluated or replayed by Clawd.
+// is never evaluated or replayed by Orcamon.
 
 const childProcess = require("child_process");
 const crypto = require("crypto");

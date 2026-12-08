@@ -119,7 +119,7 @@ function createMeetingModeController(options = {}) {
     return false;
   }
 
-  // The user showed the pet or woke Clawd themselves: that ends the meeting.
+  // The user showed the pet or woke Orcamon themselves: that ends the meeting.
   // Called by main.js before it applies the user's own action, so the restore
   // never fights it. Returns true when meeting mode was active.
   function noteUserOverride(reason) {

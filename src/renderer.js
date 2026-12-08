@@ -1212,8 +1212,8 @@ function startAccessoryFollow(context) {
 }
 
 // ── Juggling front layer ─────────────────────────────────────────────────
-// Only the built-in Clawd scene shares its ball geometry with this copy.
-// Clawd uses no media fades here, so one committed document drives the layer.
+// Only the built-in Orcamon scene shares its ball geometry with this copy.
+// Orcamon uses no media fades here, so one committed document drives the layer.
 const JUGGLING_SOURCE_URL = "../assets/svg/clawd-working-juggling.svg";
 const JUGGLING_FRONT_URL = "../assets/juggling/clawd-juggling-front.svg";
 // Allow a slow cold load. On timeout, the original balls keep playing behind

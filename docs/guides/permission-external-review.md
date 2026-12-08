@@ -1,6 +1,6 @@
 # External review command for automatic approvals
 
-Clawd can run one executable before it answers **allow** on its own. This is
+Orcamon can run one executable before it answers **allow** on its own. This is
 opt-in, empty by default, and only ever *narrows* what permission automation
 allows — it never turns an ask into an allow, rewrites the request, or grants
 session trust.
@@ -8,7 +8,7 @@ session trust.
 ## Configuration
 
 The setting lives in `clawd-prefs.json` (the Settings page has no entry for this
-command-only option yet). Quit Clawd, edit the file, and start it again:
+command-only option yet). Quit Orcamon, edit the file, and start it again:
 
 ```json
 {
@@ -25,7 +25,7 @@ command-only option yet). Quit Clawd, edit the file, and start it again:
 - `permissionReviewTimeoutMs` — how long one review may run. Default `5000`,
   allowed range `250`–`60000`.
 
-Use an **absolute path** for the executable. Clawd launched from Finder or a
+Use an **absolute path** for the executable. Orcamon launched from Finder or a
 desktop shortcut inherits a minimal `PATH`; a bare `python` / `node` then fails
 with `ENOENT`, and because that fails closed, every automatic allow would
 quietly turn into a card. The log records the command as `unavailable` when
@@ -103,26 +103,26 @@ Output is never parsed for an allow/deny decision.
 - **Bounded.** At most four reviews run at once; further requests pause for a
   human without starting a process. Captured stdout is capped at 64 KiB (stderr
   is drained and discarded), and stdin payloads above 1 MiB are refused.
-  In-flight reviews are terminated when Clawd quits and finish as
+  In-flight reviews are terminated when Orcamon quits and finish as
   `cancelled/app-quitting`, so they cannot create a card during shutdown.
 - **Trusted configuration.** The value is command-only at the settings
   controller boundary: a generic renderer `settings:update` cannot introduce an
   executable. In this first release the prefs file is the only writer. The
-  command runs with Clawd's own privileges and receives the tool input, so only
+  command runs with Orcamon's own privileges and receives the tool input, so only
   configure a program you trust.
-- **Process cleanup.** Clawd terminates the process group it started on timeout,
+- **Process cleanup.** Orcamon terminates the process group it started on timeout,
   cancellation, or quit: a negative PID on POSIX, `taskkill /T` on Windows. That
   reaches a shell wrapper's children; descendants that detach into a new group
   of their own are still the script's responsibility.
 
-Sessions that never send a `PermissionRequest` to Clawd — Claude Code with
+Sessions that never send a `PermissionRequest` to Orcamon — Claude Code with
 `--dangerously-skip-permissions` or `defaultMode: "auto"`, for example — are
-outside this feature. Those agents never ask Clawd, so there is nothing to
+outside this feature. Those agents never ask Orcamon, so there is nothing to
 review.
 
-For a Codex Auto request that Clawd would otherwise have claimed silently, a
+For a Codex Auto request that Orcamon would otherwise have claimed silently, a
 held review returns the request to Codex's own approval prompt instead of
-opening a Clawd card: that mode deliberately does not render Clawd bubbles.
+opening a Orcamon card: that mode deliberately does not render Orcamon bubbles.
 
 ## Example gate
 

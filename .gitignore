@@ -168,6 +168,8 @@ scripts/manual/reasonix-hook-budget/*
 !scripts/create-theme.js
 !scripts/create-character.js
 !scripts/build-orcamon-assets.mjs
+!scripts/ensure-orcamon-running.js
+!scripts/monitor-tasks.js
 !scripts/export-agent-icons.js
 !scripts/verify-electron-install.js
 !scripts/audit-repository-assets.js
@@ -194,7 +196,8 @@ scripts/manual/reasonix-hook-budget/*
 .cursor/
 
 # VS Code local config
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 
 # Local agent/skill definitions (machine-specific)
 .agents/

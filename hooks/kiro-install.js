@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd hooks into Kiro agent configs under ~/.kiro/agents/
+// Merge Orcamon hooks into Kiro agent configs under ~/.kiro/agents/
 // Kiro hooks are per-agent (no global hooks yet), so we inject into every
 // custom agent config file and maintain a dedicated "clawd" agent config.
 // Built-in agents are not backed by editable JSON files, so we cannot
@@ -24,7 +24,7 @@ const {
 } = require("./json-utils");
 const MARKER = "kiro-hook.js";
 const CLAWD_AGENT_NAME = "clawd";
-const CLAWD_AGENT_DESCRIPTION = "Clawd desktop pet hook integration";
+const CLAWD_AGENT_DESCRIPTION = "Orcamon desktop pet hook integration";
 const BUILTIN_DEFAULT_AGENT = "kiro_default";
 const DEFAULT_PARENT_DIR = path.join(os.homedir(), ".kiro");
 const DEFAULT_AGENTS_DIR = path.join(DEFAULT_PARENT_DIR, "agents");
@@ -38,7 +38,7 @@ const KIRO_HOOK_EVENTS = [
 ];
 
 /**
- * Inject Clawd hooks into a single agent config file.
+ * Inject Orcamon hooks into a single agent config file.
  * @param {string} filePath
  * @param {object} [options]
  * @returns {{ added: number, skipped: number, updated: number, created: boolean }}
@@ -66,7 +66,7 @@ function injectHooksIntoFile(filePath, options = {}) {
   if (created) {
     settings.description = baseName === CLAWD_AGENT_NAME
       ? CLAWD_AGENT_DESCRIPTION
-      : `${baseName} agent with Clawd desktop pet hooks`;
+      : `${baseName} agent with Orcamon desktop pet hooks`;
   }
 
   // Resolve node path; if detection fails, preserve existing absolute path
@@ -263,7 +263,7 @@ function syncClawdAgentFromBuiltin(filePath, options = {}) {
 }
 
 /**
- * Register Clawd hooks into Kiro agent configs under ~/.kiro/agents/
+ * Register Orcamon hooks into Kiro agent configs under ~/.kiro/agents/
  * @param {object} [options]
  * @param {boolean} [options.silent]
  * @returns {{ added: number, skipped: number, updated: number, files: string[] }}

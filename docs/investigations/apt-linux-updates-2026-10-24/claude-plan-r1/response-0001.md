@@ -58,7 +58,7 @@
 ### B3. 安装格式判定规则与仓库已有证据规则冲突（阻塞第 3 步）
 
 **证据**：
-- `hooks/install.js:578-584` 明确写：继承来的 `APPIMAGE`/`APPDIR` 不能证明当前进程是 Clawd 的 AppImage。`test/claude-appimage-hooks.test.js:152` 和 `:502` 覆盖了这个场景。
+- `hooks/install.js:578-584` 明确写：继承来的 `APPIMAGE`/`APPDIR` 不能证明当前进程是 Orcamon 的 AppImage。`test/claude-appimage-hooks.test.js:152` 和 `:502` 覆盖了这个场景。
 - `src/updater.js:945` 的 `autoUpdater` getter 会根据同一个 `package-type` marker 自己挑更新器。
 - `scripts/prepare-appimage-launcher.js:44-51` 往共享的 `appOutDir` 写文件，`release-process.md:185` 要求检查 deb 里的 AppRun。两者说明 AppImage 和 deb 是从同一个 `linux-unpacked` 打出来的。
 
@@ -106,7 +106,7 @@
    - deb 路由下替换 "Download and install now?" 文案，七种语言都要改。
    - 打开指南后要清掉 `activeCheck`，否则托盘菜单会一直灰掉（`:1451, 1600-1603`）。
    - pending 状态靠重启后的 `reconcilePendingOnStartup` 清除（`:468-482`）。
-3. **运行中升级**：指南和通知文案要写"先退出 Clawd → 执行 APT 命令 → 重新打开"。APT 会在应用运行时直接替换磁盘文件，其中包括 asarUnpack 出来的 hooks、agents、themes（`package.json:186-194`）。
+3. **运行中升级**：指南和通知文案要写"先退出 Orcamon → 执行 APT 命令 → 重新打开"。APT 会在应用运行时直接替换磁盘文件，其中包括 asarUnpack 出来的 hooks、agents、themes（`package.json:186-194`）。
 4. **Pin**：
    - 写法：`Pin: origin "rullerzhou-afk.github.io"`。wiki 要求用用户可控的标签，不能用 Release 文件里的字段。
    - 优先级：`Package: *` 设负值或 1；两个白名单包设 100 或 500，不得 ≥1000。
@@ -140,7 +140,7 @@
   - `.pref` 纳入同一生命周期测试；
   - remove 之后 `apt update` 仍然成功；
   - 不带 force 参数的交互升级不出现 conffile 提示。
-- **运行中升级**：Clawd 正在运行时被升级的实际表现。
+- **运行中升级**：Orcamon 正在运行时被升级的实际表现。
 - **真实 Pages 环境**：https、CDN 新旧版本过渡、整站替换。
 - **触发链路**：dispatcher 确实能触发 main 上的 run，且只允许 main 的环境确实拒绝 tag ref。
 - **AppImage**：应用内更新全链路（下载、Restart Now、Later）仍然正常，且产物里确实没有 marker。

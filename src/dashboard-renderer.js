@@ -1651,7 +1651,7 @@ function sessionAutomationUnavailableText(session) {
 function appendSessionAutomation(container, session) {
   if (!container || !session) return;
   // Explain Codex's unavailable per-session settings, but do not imply that
-  // state-only/manual-only agents inherit Clawd permission automation.
+  // state-only/manual-only agents inherit Orcamon permission automation.
   if (session.canConfigureSessionAutomation !== true
     && !session.sessionAutomationGrantId && session.agentId !== "codex") return;
   const row = document.createElement("div");

@@ -128,7 +128,7 @@ function destinationSignature(transport, config, secrets) {
 //
 // The formatter redacts what it renders, but only sendMessage knows the
 // *currently configured* credentials, and only here is the complete body
-// visible. A webhook URL is a bearer credential for the very channel Clawd is
+// visible. A webhook URL is a bearer credential for the very channel Orcamon is
 // posting to, so a value that slipped through an unsanitised field — or a
 // future caller that builds its own message — would publish the key to the
 // people it protects against. Substring replacement over the serialised body

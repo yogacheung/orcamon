@@ -1,6 +1,6 @@
 // Pi agent configuration
-// Perception via Pi extension: lifecycle event hook -> HTTP POST to Clawd.
-// Pi remains state-only here; Clawd must not add a permission layer on top of
+// Perception via Pi extension: lifecycle event hook -> HTTP POST to Orcamon.
+// Pi remains state-only here; Orcamon must not add a permission layer on top of
 // Pi's default YOLO execution model.
 
 module.exports = {

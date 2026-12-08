@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Clawd — KiroCrew gateway hook bridge.
+// Orcamon — KiroCrew gateway hook bridge.
 //
 // KiroCrew runs agents through a background MCP gateway and fires chat
 // lifecycle hooks. Each hook runs a shell command with the hook-event JSON on
 // stdin and KIROCREW_HOOK_EVENT in the environment. This script is that
-// command: it maps the event onto a Clawd pet state and posts it to the
+// command: it maps the event onto a Orcamon pet state and posts it to the
 // running pet's local state server.
 //
 // Registered in ~/.kiro/crew/hooks.json by hooks/kirocrew-install.js on four

@@ -4,7 +4,7 @@
 
 - **Telegram remote approval** - Approve Claude Code / CodeBuddy / Codex / Pi permission requests from your phone via a Telegram bot. New Settings → Remote Approval tab covers bot token entry, recipient pairing, sidecar status, and a manual test send. Local approval bubbles remain the primary surface; Telegram is an opt-in remote channel that falls back gracefully when offline, disabled, or under Do Not Disturb. Full guide at `docs/guides/telegram-approval.md`.
 - **Pinned sidecar binary distribution** - The Telegram approval sidecar (`cc-connect-clawd`) is now fetched from a pinned GitHub release tag with sha256 checksum verification. Both source launches (`npm start`) and packaged builds use the same pinned per-platform binaries. Windows x64, Windows arm64, macOS x64, macOS arm64, and Linux x64 are covered.
-- **Refreshed Clawd thinking animation** - New thinking bubble (v25) with softer edge-flow pixels and a regenerated GIF preview.
+- **Refreshed Orcamon thinking animation** - New thinking bubble (v25) with softer edge-flow pixels and a regenerated GIF preview.
 - **Normalized agent icons** - All twelve agent icons (`claude-code`, `codex`, `copilot-cli`, `cursor-agent`, `gemini-cli`, `hermes`, `kimi-cli`, `codebuddy`, `opencode`, `openclaw`, `pi`, `kiro-cli`) are now exported at a consistent 64×64 PNG runtime spec with sources tracked under `assets/source/agent-icons/` and a stable manifest hash.
 
 ### Bug Fixes

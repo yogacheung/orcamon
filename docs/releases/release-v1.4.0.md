@@ -1,6 +1,6 @@
 ## v1.4.0
 
-Clawd v1.4.0 reorganizes Settings into five focused tabs, reduces idle CPU use
+Orcamon v1.4.0 reorganizes Settings into five focused tabs, reduces idle CPU use
 with sleep-aware rendering, and adds KiroCrew and Qoder CN integrations. It also
 adds opt-in external permission review, read-only phone approval summaries,
 local OpenCode/MiMo question answers, and herdr pane focus.
@@ -25,10 +25,10 @@ local OpenCode/MiMo question answers, and herdr pane focus.
 - **Deep sleep pauses by default** (#1212) — collapsing and sleeping pause even
   when the optional low-power switch is off. The paused segment measured about
   0.3% on macOS and 0.13% on Windows at 175 Hz, compared with about 5–6% and
-  22% before. These are whole-tree, single-core CPU percentages from the Clawd
+  22% before. These are whole-tree, single-core CPU percentages from the Orcamon
   theme; the macOS measurements used a 50 Hz display.
 - **Object-channel rendering and 24-step sampling** (#1210, #1213, #1214;
-  test coverage #1216) — moves Clawd's thinking, long-lived, typing, and building
+  test coverage #1216) — moves Orcamon's thinking, long-lived, typing, and building
   visuals through the Electron-verified `<object>` path and a 24-step sampling
   grid without changing their appearance. On macOS, CPU fell about 57–73% for
   active visuals and about 30% for idle visuals; on Windows at 175 Hz, idle fell
@@ -38,7 +38,7 @@ local OpenCode/MiMo question answers, and herdr pane focus.
   switches to a static image on sleep; Calico and the official Hash Sage and
   Whale-chan themes keep playing; third-party object-channel sleep visuals freeze
   after roughly five seconds. These optimizations are enabled by default for
-  Clawd; external themes can opt in through `rendering.objectChannelFiles` /
+  Orcamon; external themes can opt in through `rendering.objectChannelFiles` /
   `rendering.svgChannel` and `rendering.discreteSampling` in their rendering
   declarations.
 
@@ -52,20 +52,20 @@ local OpenCode/MiMo question answers, and herdr pane focus.
   return to Codex's native approval. It cannot approve an ask, deny a request,
   rewrite input, or grant session trust. The feature is off by default and
   command-only: edit `permissionReviewCommand` and `permissionReviewTimeoutMs`
-  in prefs after quitting Clawd. DND, disabling the agent, disabling that
-  agent's approval takeover, or quitting Clawd returns an in-flight request to
+  in prefs after quitting Orcamon. DND, disabling the agent, disabling that
+  agent's approval takeover, or quitting Orcamon returns an in-flight request to
   native flow; turning off only the global local bubble does not when a
   Telegram/Feishu remote-only channel remains available. Thanks to @hanzhe-one.
 - **Codex Auto for WSL and Remote Bash/apply_patch** (#1188; issue #1186) —
-  Clawd answers a request immediately when its global automation would already
+  Orcamon answers a request immediately when its global automation would already
   allow it; requests that still need a person remain in Codex, and Auto does not
-  show a blocking Clawd bubble for these non-local requests. Because Clawd cannot
+  show a blocking Orcamon bubble for these non-local requests. Because Orcamon cannot
   read a remote transcript, this exception overrides Codex's automatic reviewer.
   Thanks to @V1staz for the report.
 - **Local OpenCode and MiMo v1 questions** (#1163, #1177; issue #757) — for
   OpenCode 1.18.31+ in the 1.x line and MiMo 0.1.15+ in the 0.1.x line, local
   question bubbles can return ordered answers to the native client. DND, a
-  closed or disconnected bubble, Clawd shutdown, remote sessions, child sessions,
+  closed or disconnected bubble, Orcamon shutdown, remote sessions, child sessions,
   and OpenCode 2.x leave the question in the native UI. They are never answered
   by permission automation. Thanks to @200780381.
 - **Read-only phone approval summaries** (#1181; based on #893) — adds a
@@ -85,7 +85,7 @@ local OpenCode/MiMo question answers, and herdr pane focus.
   startup sync until Install or Doctor Repair explicitly reopens it. Thanks to
   @zero-or-one.
 - **Qoder CN** (#1219) — shares the Qoder agent entry while handling
-  `~/.qoder/settings.json` and `~/.qoder-cn/settings.json` independently. Clawd
+  `~/.qoder/settings.json` and `~/.qoder-cn/settings.json` independently. Orcamon
   does not create a directory for an edition that is not installed. Qoder CN
   state hooks were tested on Windows with worker runtime 1.1.69; CN on macOS and
   Linux was not tested. Thanks to @quantai1314.
@@ -94,7 +94,7 @@ local OpenCode/MiMo question answers, and herdr pane focus.
   empty settings object, without writing integration files automatically. Thanks
   to @200780381.
 - **OpenCode 2.x registration** (#1182, #1187) — a confirmed v2 host receives
-  Clawd's entry under `plugins` and Clawd-owned legacy entries are removed from
+  Orcamon's entry under `plugins` and Orcamon-owned legacy entries are removed from
   `plugin`; user entries and options remain untouched. v1 hosts and unknown host
   detection keep their previous behavior. Restart `opencode service` after an
   update so the shared service loads the new plugin. Thanks to @gzx19990101.
@@ -122,7 +122,7 @@ local OpenCode/MiMo question answers, and herdr pane focus.
 - **Stable random visual pools** (#1170) — `thinking`, `working`, `juggling`,
   and tier entries may list multiple files; the selected file stays stable within
   a state and rerolls only when the state, tier, theme, or candidate list changes.
-  Older Clawd versions still need the `file` field. Thanks to @integrasoft-c.
+  Older Orcamon versions still need the `file` field. Thanks to @integrasoft-c.
 - **Safer SVG processing-instruction handling** (#1178; follow-up #1223) —
   preserves a valid XML declaration, removes other processing instructions such
   as external stylesheet references, and re-cleans cached themes after upgrade.
@@ -154,13 +154,13 @@ local OpenCode/MiMo question answers, and herdr pane focus.
   changes to a static sleeping image, while Calico and the official Hash Sage
   and Whale-chan themes keep playing their sleep poses.
 - After updating, run `opencode service restart` for a confirmed OpenCode 2.x
-  host; for OpenCode 1.x and MiMo, restart the running process. Clawd writes
+  host; for OpenCode 1.x and MiMo, restart the running process. Orcamon writes
   `plugins` for v2 and removes its own old `plugin` entries; do not add a
   legacy `plugin` entry by hand.
-- With Codex Auto and global automation enabled, Clawd answers remote/WSL
+- With Codex Auto and global automation enabled, Orcamon answers remote/WSL
   Bash/apply_patch requests that would be immediately allowed globally, even
   over Codex's automatic reviewer. To leave those WSL/remote requests to
-  Codex's automatic reviewer, turn off Clawd's global automatic allow. Requests
+  Codex's automatic reviewer, turn off Orcamon's global automatic allow. Requests
   needing a person remain in Codex.
 - KiroCrew is not installed by default. Stop its gateway before Install or
   Uninstall, then restart the gateway.
@@ -170,7 +170,7 @@ local OpenCode/MiMo question answers, and herdr pane focus.
   keys. Back up prefs before downgrading and recheck them after upgrading.
 - Tier `files` and multi-file random pools are supported from v1.4.0 onward.
   Keep the older `file` field as well when a theme must remain compatible with
-  older Clawd versions.
+  older Orcamon versions.
 
 ### Contributors
 

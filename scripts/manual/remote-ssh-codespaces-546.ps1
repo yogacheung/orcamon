@@ -185,9 +185,9 @@ try {
     Write-Host "Temporary SSH alias: $alias"
     Write-Host "Evidence directory: $EvidenceRoot"
     Write-Host ""
-    Write-Host "Clawd will start with a temporary USERPROFILE and Electron userData directory."
+    Write-Host "Orcamon will start with a temporary USERPROFILE and Electron userData directory."
     Write-Host "In Settings > Remote SSH, create a profile whose Host is '$alias', then run V3-V14 from README.md."
-    Write-Host "Exit Clawd normally when the checklist is complete; do not kill Terminal, ssh.exe, gh.exe, cmd.exe, OpenConsole, or conhost."
+    Write-Host "Exit Orcamon normally when the checklist is complete; do not kill Terminal, ssh.exe, gh.exe, cmd.exe, OpenConsole, or conhost."
     $previousUserProfile = $env:USERPROFILE
     $previousSshConfigFile = $env:CLAWD_REMOTE_SSH_CONFIG_FILE
     try {

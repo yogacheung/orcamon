@@ -19,10 +19,10 @@ function checkLocalServer(serverApi) {
       level: "critical",
       detail,
       textHint: denied
-        ? "Restart Clawd. EACCES can mean reserved ports, permission policies or exclusive listeners. On Windows, inspect (read-only): netsh interface ipv4 show excludedportrange protocol=tcp."
+        ? "Restart Orcamon. EACCES can mean reserved ports, permission policies or exclusive listeners. On Windows, inspect (read-only): netsh interface ipv4 show excludedportrange protocol=tcp."
         : failure && failure.stage === "bind"
-          ? "Restart Clawd and check the reported bind errors and local port availability."
-          : "Restart Clawd. If the issue persists, check ~/.clawd/ permissions.",
+          ? "Restart Orcamon and check the reported bind errors and local port availability."
+          : "Restart Orcamon. If the issue persists, check ~/.clawd/ permissions.",
       runtime: status,
       fixAction: { type: "restart-clawd" },
     };
@@ -31,7 +31,7 @@ function checkLocalServer(serverApi) {
   // #681: the same warning branch now also covers runtime IDENTITY, not just
   // the port. Hooks gate their process-tree snapshot on a readable app +
   // ownerPid whose owner is alive; a file that is missing ownerPid, or names a
-  // dead/foreign owner, reads as "Clawd is offline" to every hook — so terminal
+  // dead/foreign owner, reads as "Orcamon is offline" to every hook — so terminal
   // focus silently stops working for new sessions even though this server is
   // listening. Same level, same Fix, one extra sentence of detail.
   const identityBroken = !status.runtimeIdentityValid || !status.runtimeOwnerAlive;
@@ -45,7 +45,7 @@ function checkLocalServer(serverApi) {
       status: "fail",
       level: "warning",
       detail: `Listening on 127.0.0.1:${status.port}; runtime port is ${status.runtimePort || "missing"}${identityDetail}`,
-      textHint: "Restart Clawd to regenerate the runtime file.",
+      textHint: "Restart Orcamon to regenerate the runtime file.",
       runtime: status,
       fixAction: { type: "local-server" },
     };

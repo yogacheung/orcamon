@@ -9,7 +9,7 @@
 可以直接接入 APT，**不需要先让旧版应用内更新成功**。原有用户配置会保留。
 
 1. 运行 `dpkg --print-architecture`，确认结果是 `amd64`。
-2. 退出 Clawd。旧版可能在退出时请求安装已下载的更新；取消该授权提示即可。
+2. 退出 Orcamon。旧版可能在退出时请求安装已下载的更新；取消该授权提示即可。
 3. 打开 [APT 接入页面](https://apt.clawdondesk.com/#chinese)，下载 `clawd-apt-source_<version>_all.deb`，按页面显示的完整 SHA-256 校验。首次安装也可将公钥完整指纹与[维护者启用记录](apt-maintenance.md#activation-record)核对。
 4. 在下载目录执行，第一行需替换成实际下载的文件名：
 
@@ -19,26 +19,26 @@ sudo apt update
 sudo apt install orcamon
 ```
 
-5. 重新打开 Clawd。新机器也使用相同步骤。
+5. 重新打开 Orcamon。新机器也使用相同步骤。
 
 接入包没有安装脚本，只管理 `/etc/apt` 下自己的公钥、软件源和包范围限制，不开启无人值守升级。首次信任来自 HTTPS 接入页面；同站校验值不能独立防范整个网站被攻破。
 
 ## 后续更新
 
-先退出 Clawd，更新完成后再打开：
+先退出 Orcamon，更新完成后再打开：
 
 ```sh
 sudo apt update
 sudo apt install --only-upgrade orcamon clawd-apt-source
 ```
 
-`.deb` 应用会提示新版并打开指南，不自行运行提权安装器，也不在退出时安装更新。应用通知可能早于软件源发布，可运行 `apt-cache policy orcamon` 查看候选版本，稍后重试 `apt update`。APT 会直接替换磁盘文件，因此请先退出正在运行的 Clawd。
+`.deb` 应用会提示新版并打开指南，不自行运行提权安装器，也不在退出时安装更新。应用通知可能早于软件源发布，可运行 `apt-cache policy orcamon` 查看候选版本，稍后重试 `apt update`。APT 会直接替换磁盘文件，因此请先退出正在运行的 Orcamon。
 
 ## 停用或移除
 
 若只想暂停，在 `/etc/apt/sources.list.d/orcamon.sources` 中添加 `Enabled: no`。软件源包升级会保留管理员修改，也会保留主动删除配置文件的选择。
 
-移除软件源和公钥、保留 Clawd 本体：
+移除软件源和公钥、保留 Orcamon 本体：
 
 ```sh
 sudo apt purge clawd-apt-source
@@ -53,6 +53,6 @@ sudo apt update
 
 - **索引过旧、旧包地址返回 404：**先执行 `sudo apt update`。软件源保留最近三个版本，不是完整历史归档。
 - **签名错误或密钥过期：**停止安装，检查官方接入页面与仓库。到期前可通过正常升级接入包获得交叠的新公钥；已过期时，从 HTTPS 页面重新下载、核验并安装新版本接入包。不要关闭认证或使用 `trusted=yes`。
-- **软件源不可用：**可保留当前版本或暂时停用源。也可退出 Clawd 后，使用官方文件执行 `sudo apt install ./Orcamon-VERSION-amd64.deb` 手动升级。
+- **软件源不可用：**可保留当前版本或暂时停用源。也可退出 Orcamon 后，使用官方文件执行 `sudo apt install ./Orcamon-VERSION-amd64.deb` 手动升级。
 
 [English](apt-setup.md) · [维护与发布流程](apt-maintenance.md)

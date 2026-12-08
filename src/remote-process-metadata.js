@@ -2,7 +2,7 @@
 
 // Server-side half of the "no foreign process metadata" rule. A PID / HWND /
 // process-tree field only names a process on the machine that reported it, so
-// Clawd must never let another machine's numbers into local session state:
+// Orcamon must never let another machine's numbers into local session state:
 // liveness probes, session focus and the Windows process-chain paths would all
 // point at whatever local process happens to share the number.
 //
@@ -12,7 +12,7 @@
 //     once they latch secure mode, but the ingress must not depend on a client
 //     behaving.
 //   - WSL: the hook runs inside the Linux VM and resolves PID / process-tree
-//     fields with Linux `ps`, yet the request lands on the Windows Clawd over
+//     fields with Linux `ps`, yet the request lands on the Windows Orcamon over
 //     loopback. Windows ignores the low two bits when opening a process, so a
 //     Linux PID can alias an unrelated live Windows process — a false-positive
 //     liveness result that deletes or retains sessions for the wrong reason.

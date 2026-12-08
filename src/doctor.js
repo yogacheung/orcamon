@@ -58,7 +58,7 @@ function checkRemoteSshIsolation(prefs) {
   if (isolated.length > 0 || pendingSwitchCount > 0) {
     detail = [
       `Experimental isolated runtimes: ${activeCount} active, ${inactiveCount} awaiting verified wrapper use; pending mode switches: ${pendingSwitchCount}.`,
-      "This separates managed CLI config, sessions, and Clawd routing only.",
+      "This separates managed CLI config, sessions, and Orcamon routing only.",
       "The same Unix UID can read every profile; project-local config and some caches remain shared; macOS Claude subscription auth remains shared through Keychain.",
     ].join(" ");
   }

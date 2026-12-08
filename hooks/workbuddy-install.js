@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd WorkBuddy hooks into the active WorkBuddy settings.json
+// Merge Orcamon WorkBuddy hooks into the active WorkBuddy settings.json
 // (current WorkBuddy AI: ~/.workbuddy-ai; legacy WorkBuddy: ~/.workbuddy).
 // WorkBuddy uses Claude Code-compatible hook format: { matcher, hooks: [{ type, command }] }
 
@@ -78,7 +78,7 @@ const WORKBUDDY_HOOK_EVENTS = [
 ];
 
 /**
- * Register Clawd hooks into the active WorkBuddy settings.json.
+ * Register Orcamon hooks into the active WorkBuddy settings.json.
  * Uses Claude Code-compatible nested format: { matcher, hooks: [{ type, command }] }
  * @param {object} [options]
  * @param {boolean} [options.silent]
@@ -178,7 +178,7 @@ function registerWorkBuddyHooks(options = {}) {
 
   // Legacy cleanup (state + Notification only, #618): earlier builds of this
   // installer registered a blocking PermissionRequest HTTP hook pointing at
-  // Clawd's /permission endpoint. Desktop WorkBuddy resolves permissions in its
+  // Orcamon's /permission endpoint. Desktop WorkBuddy resolves permissions in its
   // own native sandbox + GUI and never calls that endpoint, so we no longer
   // register it — and anyone who ran an old installer should have the dead
   // managed URL pruned. This is strictly marker-scoped: only URLs WE wrote
@@ -201,7 +201,7 @@ function registerWorkBuddyHooks(options = {}) {
   }
 
   // Only after the active config was read and (if needed) written successfully,
-  // migrate marker-scoped Clawd hooks away from the inactive generation. This
+  // migrate marker-scoped Orcamon hooks away from the inactive generation. This
   // preserves foreign hooks and prevents Settings from leaving a temporary
   // checkout reference in ~/.workbuddy after installing the live hooks into
   // ~/.workbuddy-ai. Once the active write succeeds, inactive cleanup errors
@@ -311,7 +311,7 @@ function unregisterWorkBuddyHooksAtPath(settingsPath, options = {}) {
 }
 
 /**
- * Remove marker-scoped Clawd hooks from WorkBuddy config(s). Default: current
+ * Remove marker-scoped Orcamon hooks from WorkBuddy config(s). Default: current
  * and legacy generations. options.settingsPaths/settingsPath can narrow it.
  */
 function unregisterWorkBuddyHooks(options = {}) {

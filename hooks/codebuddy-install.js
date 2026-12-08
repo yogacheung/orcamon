@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd CodeBuddy hooks into ~/.codebuddy/settings.json (append-only, idempotent)
+// Merge Orcamon CodeBuddy hooks into ~/.codebuddy/settings.json (append-only, idempotent)
 // CodeBuddy uses Claude Code-compatible hook format: { matcher, hooks: [{ type, command }] }
 
 const fs = require("fs");
@@ -124,7 +124,7 @@ function parsePermissionTargetArgv(argv) {
 }
 
 /**
- * Register Clawd hooks into ~/.codebuddy/settings.json
+ * Register Orcamon hooks into ~/.codebuddy/settings.json
  * Uses Claude Code-compatible nested format: { matcher, hooks: [{ type, command }] }
  * @param {object} [options]
  * @param {boolean} [options.silent]

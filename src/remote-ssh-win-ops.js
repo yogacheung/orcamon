@@ -477,7 +477,7 @@ async function windowsOperation(args, deps = {}) {
     const runtime = readJson(runtimePath, "runtime_invalid");
     if (runtime !== null) {
       if (!Number.isSafeInteger(runtime.ownerPid) || runtime.ownerPid <= 0 || runtime.ownerPid > 2147483647) {
-        refuse("runtime_owner_unknown", runtimePath, "exit the local Clawd first");
+        refuse("runtime_owner_unknown", runtimePath, "exit the local Orcamon first");
       }
       let alive = true;
       try { kill(runtime.ownerPid, 0); } catch (err) { if (err.code === "ESRCH") alive = false; }
@@ -598,7 +598,7 @@ async function windowsOperation(args, deps = {}) {
   } else if (operation === "readClaudePermission") {
     // Use the installer's ownership test instead of "the first URL containing
     // 127.0.0.1:". A third-party tool can also host its approval hook on
-    // loopback and list it before Clawd's entry; a substring check would then
+    // loopback and list it before Orcamon's entry; a substring check would then
     // read back that foreign hook and fail the nonce comparison.
     const serverConfigPath = safePath(p.join(layout.claudeHooksDir, "server-config.js"));
     let serverConfig;
@@ -818,7 +818,7 @@ async function windowsOperation(args, deps = {}) {
       '<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">',
       "  <RegistrationInfo>",
       `    <Author>${xmlEscape("Orcamon")}</Author>`,
-      `    <Description>${xmlEscape(`Clawd DeepSeek Harness installer ${operationId}`)}</Description>`,
+      `    <Description>${xmlEscape(`Orcamon DeepSeek Harness installer ${operationId}`)}</Description>`,
       "  </RegistrationInfo>",
       "  <Triggers>",
       // A past one-shot boundary can never fire on its own; only /run starts it.

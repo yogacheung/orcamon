@@ -1011,7 +1011,7 @@ function createRemoteSshTransportCoordinator(deps = {}) {
           try { child.stdin.end(); } catch {}
         } else {
           // Final app shutdown may terminate the exact top-level child that
-          // Clawd owns. No later transport work is admitted in this process.
+          // Orcamon owns. No later transport work is admitted in this process.
           try { child.kill(); } catch {}
         }
       }

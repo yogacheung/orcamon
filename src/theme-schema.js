@@ -507,7 +507,7 @@ function hasStateBinding(entry) {
 
 // A working/juggling tier names its visual with `file` (one visual) and/or
 // `files` (a pool the runtime draws from). `files` wins when it is present;
-// a theme may keep `file` next to it for Clawd builds that only read `file`.
+// a theme may keep `file` next to it for Orcamon builds that only read `file`.
 function getTierFiles(tier) {
   if (!isPlainObject(tier)) return [];
   if (Array.isArray(tier.files)) {

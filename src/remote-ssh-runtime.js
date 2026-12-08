@@ -272,7 +272,7 @@ function shouldSuggestGatewayMode(profile, step, stderr, exitCode) {
 // The probe is a single ssh + node-e GET against the remote forward port.
 // Exit codes are defined by buildProbeCommand below:
 //   0   header match + status 200 (connected)
-//   1   header match + non-200    (local Clawd server unhealthy)
+//   1   header match + non-200    (local Orcamon server unhealthy)
 //   2   http.get error event       (forward up but server unresponsive)
 //   3   header mismatch            (port hijacked by another HTTP service)
 //   4   req.setTimeout fired       (server accepted TCP but hung)
@@ -383,7 +383,7 @@ function checkWindowsRemoteHooks({ layout, steps, routingNonce, dshInstalled, in
       }
       if (raw !== null) {
         // Windows Codex rejects the whole file on a BOM; that is repairable
-        // by redeployment, not a sign that local Clawd took the hooks over.
+        // by redeployment, not a sign that local Orcamon took the hooks over.
         if (raw.startsWith("\uFEFF")) owned = false;
         else {
           codex = JSON.parse(raw);

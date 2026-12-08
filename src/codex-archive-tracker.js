@@ -4,7 +4,7 @@
 //
 // Codex's official archive contract moves a thread's persisted rollout JSONL
 // out of the live sessions tree into <CODEX_HOME>/archived_sessions and emits
-// thread/archived. Clawd does not own an app-server connection, so this tracker
+// thread/archived. Orcamon does not own an app-server connection, so this tracker
 // observes only the local filesystem: a regular rollout-*.jsonl file under the
 // archive root whose bounded session_meta identifies the exact canonical task.
 //

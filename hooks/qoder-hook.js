@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Clawd — Qoder hook (Phase 1: state-only).
+// Orcamon — Qoder hook (Phase 1: state-only).
 //
 // Registered in Qoder / Qoder CN settings.json by hooks/qoder-install.js. Reads the
 // hook payload from stdin (JSON with hook_event_name), POSTs a state event to
-// the running Clawd server, and ALWAYS writes `{}` to stdout. Clawd never
+// the running Orcamon server, and ALWAYS writes `{}` to stdout. Orcamon never
 // answers a Qoder permission decision in Phase 1, so PermissionRequest /
 // PermissionDenied are observed as passive `notification` state only and
 // Qoder's native permission flow stays in control.
@@ -19,7 +19,7 @@ const TOOL_MATCH_ARRAY_MAX = 16;
 const TOOL_MATCH_OBJECT_KEYS_MAX = 32;
 const TOOL_MATCH_DEPTH_MAX = 6;
 
-// Qoder hook event → { state, event } for the Clawd state machine. Every
+// Qoder hook event → { state, event } for the Orcamon state machine. Every
 // event returns `{}` (no gating) in Phase 1.
 const HOOK_MAP = {
   SessionStart:       { state: "idle",         event: "SessionStart" },
@@ -33,11 +33,11 @@ const HOOK_MAP = {
   PostToolUseFailure: { state: "working",      event: "PostToolUseFailure" },
   Stop:               { state: "attention",    event: "Stop" },
   Notification:       { state: "notification", event: "Notification" },
-  // State-only: Qoder's permission events are surfaced as a passive Clawd
-  // Notification (event: "Notification"), NOT as a Clawd PermissionRequest.
+  // State-only: Qoder's permission events are surfaced as a passive Orcamon
+  // Notification (event: "Notification"), NOT as a Orcamon PermissionRequest.
   // That keeps them on the normal notification path so they (a) honor the
   // per-agent notification-hook mute toggle in state.js and (b) write session
-  // bookkeeping consistently — Clawd never answers the decision and the hook
+  // bookkeeping consistently — Orcamon never answers the decision and the hook
   // still returns `{}`. Phase 1 does not distinguish the originating Qoder
   // event, so both collapse to a single Notification cue.
   PermissionRequest:  { state: "notification", event: "Notification" },

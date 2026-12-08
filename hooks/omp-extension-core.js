@@ -31,14 +31,14 @@ const NESTED_TERMINAL_ENV = [
 // Difference 1 vs the Pi core: completion is a two-event commit. `session_stop`
 // marks a main-session candidate only; OMP then aggregates every extension's
 // stop result and emits `agent_end` with `willContinue: true` when any built-in
-// or extension continuation was scheduled. Clawd commits the candidate only on
+// or extension continuation was scheduled. Orcamon commits the candidate only on
 // the following non-continuing `agent_end`. This preserves session_stop's
 // main-agent/subagent boundary without announcing completion before another
 // extension's continuation decision is known.
 //
 // Difference 2: `session_switch` and `session_branch` are reported. OMP can move
 // an interactive session without a shutdown/start pair, and without these the
-// entry in Clawd keeps pointing at the conversation the user left.
+// entry in Orcamon keeps pointing at the conversation the user left.
 const DEFAULT_EVENT_BINDINGS = Object.freeze([
   Object.freeze(["session_start", "SessionStart", "idle"]),
   Object.freeze(["session_switch", "SessionStart", "idle"]),
@@ -149,7 +149,7 @@ function basename(value) {
 }
 
 // Difference 3: a title is always sent. Several interactive OMP sessions
-// legitimately share one working directory, and Clawd falls back to the folder
+// legitimately share one working directory, and Orcamon falls back to the folder
 // name — so without this the list (and every jump target in it) shows the same
 // label several times over. OMP's own session name is preferred; the folder is
 // only the fallback.
@@ -255,7 +255,7 @@ function chainDelivery(chains, key, task) {
 // the last thing the process will say. Awaiting only the shutting-down
 // session's chain lets the process exit with another chain still queued,
 // including the synthetic SessionEnd for the conversation this terminal
-// switched away from, which lives on the *old* session's chain. Clawd would
+// switched away from, which lives on the *old* session's chain. Orcamon would
 // then keep a live row for a session nothing will ever report on again. So the
 // shutdown awaits every tail the extension still owes. Tails are read after
 // the shutdown itself is enqueued, and each tail already carries its own
@@ -305,7 +305,7 @@ function attach(omp, deps = {}) {
   function dispatchPayload(payload, waitForDelivery = false, drainAll = false) {
     // session_switch / session_branch move the terminal to another
     // conversation without a shutdown for the one being left. Retire it
-    // explicitly, or Clawd keeps a live row for a session nothing will report
+    // explicitly, or Orcamon keeps a live row for a session nothing will report
     // on again.
     if (current && payload && current.session_id !== payload.session_id) {
       deliver({ ...current, event: "SessionEnd", state: "sleeping" }, false);
@@ -383,7 +383,7 @@ function attach(omp, deps = {}) {
   omp.on("tool_result", (nativeEvent, ctx) => {
     const isError = !!(nativeEvent && nativeEvent.isError);
     // Await failed tool delivery so a following lifecycle event cannot hide
-    // the error state before Clawd receives it.
+    // the error state before Orcamon receives it.
     return send(
       isError ? "error" : "working",
       isError ? "PostToolUseFailure" : "PostToolUse",

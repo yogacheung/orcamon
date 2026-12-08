@@ -164,7 +164,7 @@ const SCHEMA = {
   manageClaudeHooksAutomatically: { type: "boolean", default: true },
   autoStartWithClaude: { type: "boolean", default: false },
   // Fresh installs require an explicit opt-in before a local Codex
-  // SessionStart hook may cold-launch Clawd. The v17 -> v18 migration pins
+  // SessionStart hook may cold-launch Orcamon. The v17 -> v18 migration pins
   // this on for existing users so an upgrade does not change prior behavior.
   autoStartWithCodex: { type: "boolean", default: false },
   // Codex approval awareness depends entirely on the official PermissionRequest
@@ -197,7 +197,7 @@ const SCHEMA = {
   },
   sessionHudEnabled: { type: "boolean", default: true },
   sessionHudShowStateLabels: { type: "boolean", default: true },
-  sessionHudShowElapsed: { type: "boolean", default: false },
+  sessionHudShowElapsed: { type: "boolean", default: true },
   sessionHudShowContextUsage: { type: "boolean", default: true },
   // Display-only and opt-in: completed ordinary ephemeral side chats are also
   // collapsed; the Dashboard remains the complete session list.
@@ -229,7 +229,7 @@ const SCHEMA = {
   // Claude Code exposes the reported context window and subscription limits
   // through its visible, single-slot statusline. The historical key name is
   // retained for compatibility, but it authorizes the whole local Claude
-  // statusline metadata stream. Keep it opt-in so a fresh Clawd install never
+  // statusline metadata stream. Keep it opt-in so a fresh Orcamon install never
   // changes the user's terminal UI without an explicit choice.
   claudeQuotaCollectionEnabled: { type: "boolean", default: false },
   // Kimi quota uses a separately encrypted API Key owned by the main process.
@@ -239,7 +239,7 @@ const SCHEMA = {
   deepseekBalanceCollectionEnabled: { type: "boolean", default: false },
   quotaMergeSources: { type: "boolean", default: false },
   sessionHudCleanupDetached: { type: "boolean", default: true },
-  sessionHudPinned: { type: "boolean", default: false },
+  sessionHudPinned: { type: "boolean", default: true },
   // Stale-cleanup intervals (ms). Defaults match the historical constants in
   // state-stale-cleanup.js so upgrading users see no behavioral change.
   // sessionStaleMs = 0 means "never drop a session by idle age".
@@ -502,7 +502,7 @@ const SCHEMA = {
       "copilot-cli": { integrationInstalled: false, enabled: false, permissionsEnabled: true, notificationHookEnabled: true },
       "cursor-agent": { integrationInstalled: false, enabled: false, permissionsEnabled: true, notificationHookEnabled: true },
       "gemini-cli": { integrationInstalled: false, enabled: false, permissionsEnabled: true, notificationHookEnabled: true },
-      // Antigravity is state-only post-D2 — Clawd never surfaces a permission
+      // Antigravity is state-only post-D2 — Orcamon never surfaces a permission
       // bubble for agy regardless of this flag (see server-route-permission.js
       // antigravity branch). Default kept as false so legacy reads don't see a
       // stale "true" implying bubbles are enabled.
@@ -519,7 +519,7 @@ const SCHEMA = {
       // TraeCode is state-only: hook protocol is Claude Code-compatible but it
       // has no PermissionRequest event, so permission bubbles default off.
       "traecode": { integrationInstalled: false, enabled: false, permissionsEnabled: false, notificationHookEnabled: true },
-      // MiniMax Code is state-only via a Clawd-owned local plugin under
+      // MiniMax Code is state-only via a Orcamon-owned local plugin under
       // ~/.minimax/plugins/clawd-state. PermissionRequest is not registered
       // (the plugin-hook runner's 1–10s timeout budget makes blocking approval
       // impossible) and there is no Notification event, so both flags default
@@ -793,7 +793,7 @@ function normalizeStaleTriple(out) {
 // v2 → v3: raise passive notification bubble default from 3s to 6s. Users
 //   who explicitly chose 3s in v2 are indistinguishable from defaulted-3 and
 //   are migrated too; other non-default values are preserved.
-// v3 → v4: Pi returns to a state-only integration. Clawd no longer inserts a
+// v3 → v4: Pi returns to a state-only integration. Orcamon no longer inserts a
 //   permission prompt into Pi's default YOLO flow, so the Pi permission subgate
 //   is reset off.
 // v15 → v16: preserve the legacy meaning of literal `Control` shortcut tokens
@@ -944,7 +944,7 @@ function migrate(raw) {
   }
   // v10 -> v11: agent integrations are installed on demand. Entries that were
   // actually present in an old prefs file predate `integrationInstalled`, so
-  // keep them managed by Clawd. Missing entries fall through to v11 defaults
+  // keep them managed by Orcamon. Missing entries fall through to v11 defaults
   // instead of pretending that a never-seen/newer agent was installed.
   if (out.version < 11) {
     if (out.agents && typeof out.agents === "object") {
@@ -1292,7 +1292,7 @@ function normalizeAgents(value, defaultsValue) {
     }
     if (id === "claude-code" && Object.prototype.hasOwnProperty.call(entry, "configDirs")) {
       // Extra Claude config folders (CLAUDE_CONFIG_DIR profiles) whose
-      // settings.json also gets Clawd's hooks; see claude-config-dirs.js.
+      // settings.json also gets Orcamon's hooks; see claude-config-dirs.js.
       merged.configDirs = normalizeClaudeConfigDirEntries(entry.configDirs);
       touched = true;
     }

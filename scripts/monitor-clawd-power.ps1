@@ -242,7 +242,7 @@ function New-OutputRow {
 }
 
 if (-not $Quiet) {
-  Write-Host "Monitoring Clawd power/resource proxy metrics."
+  Write-Host "Monitoring Orcamon power/resource proxy metrics."
   Write-Host "Output: $OutputPath"
   Write-Host "Pattern: $Pattern"
   if ($RootPid) {

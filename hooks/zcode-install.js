@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd ZCode hooks into ~/.zcode/cli/config.json.
+// Merge Orcamon ZCode hooks into ~/.zcode/cli/config.json.
 //
 // ZCode (智谱/Z.ai) is an Electron desktop ADE. Legacy 3.4.x builds spawned a
 // standalone `zcode-cli`; current macOS 3.5.x builds run Resources/glm/zcode.cjs
@@ -67,7 +67,7 @@ const MARKER = "zcode-hook.js";
 // ~/.zcode/cli/config.json. Because clawd-hook.js hardcodes agent_id="claude-code"
 // (it does not detect the host process), a ZCode session would then produce a
 // spurious Claude-Code-attributed session alongside the correct zcode one. We
-// strip ONLY these Clawd-owned Claude entries from the zcode config — third-party
+// strip ONLY these Orcamon-owned Claude entries from the zcode config — third-party
 // hooks are untouched, and ~/.claude/settings.json is NEVER modified.
 const CLAUDE_MARKER = "clawd-hook.js";
 const DEFAULT_PARENT_DIR = path.join(os.homedir(), ".zcode");
@@ -116,7 +116,7 @@ function timeoutMsForZcodeEvent(event) {
   return 8000;
 }
 
-// ZCode treats a missing / empty / "*" matcher as match-all. Clawd's hooks do
+// ZCode treats a missing / empty / "*" matcher as match-all. Orcamon's hooks do
 // not filter by tool name — including PermissionRequest, where the match value
 // is the tool name and we intentionally answer for every tool — so omit the
 // matcher everywhere.
@@ -167,7 +167,7 @@ function extractZcodeHookTarget(hook, marker = MARKER) {
   };
 }
 
-// Detect Clawd's Claude hook (clawd-hook.js) that was imported into the zcode
+// Detect Orcamon's Claude hook (clawd-hook.js) that was imported into the zcode
 // config. Matches both raw and PowerShell -EncodedCommand forms, like
 // isClawdHookCommand does for the zcode marker.
 function isClaudeHookCommand(command) {
@@ -188,13 +188,13 @@ function isClawdClaudeHook(hook) {
   );
 }
 
-// Strip Clawd's Claude hook entries (clawd-hook.js) migrated into the zcode
+// Strip Orcamon's Claude hook entries (clawd-hook.js) migrated into the zcode
 // config's hooks.events.* by a ZCode Claude-config import. This is a pure
 // subtraction: clawd-hook.js uses an un-prefixed session_id + agent_id
 // "claude-code", so removing it cannot merge into or corrupt any zcode
 // session. Third-party hooks in the same entry are preserved.
 //
-// Returns { changed, removed } — removed counts stripped Clawd Claude commands
+// Returns { changed, removed } — removed counts stripped Orcamon Claude commands
 // (used only for reporting; it is NOT mixed into the register() added/updated
 // counters, which track the zcode hooks specifically).
 function stripMigratedClaudeHooks(events) {
@@ -266,7 +266,7 @@ function buildZcodeHookEntry(desiredHook, event, options = {}) {
     args: Array.isArray(desiredHook.args) ? [...desiredHook.args] : desiredHook.args,
   };
   // `enabled` belongs on each hook object in ZCode's schema. Preserve an
-  // explicit user opt-out when normalizing a stale Clawd command; omitting the
+  // explicit user opt-out when normalizing a stale Orcamon command; omitting the
   // field is the canonical enabled form.
   if (options.enabled === false) hook.enabled = false;
   const entry = {
@@ -502,7 +502,7 @@ function registerZcodeHooks(options = {}) {
     changed = true;
   }
   if (settings.hooks.enabled === false) {
-    warnings.push("hooks.enabled=false; Clawd preserves this ZCode-wide user setting, so config-file hooks will not fire.");
+    warnings.push("hooks.enabled=false; Orcamon preserves this ZCode-wide user setting, so config-file hooks will not fire.");
   }
   if (!settings.hooks.events || typeof settings.hooks.events !== "object") {
     settings.hooks.events = {};
@@ -510,9 +510,9 @@ function registerZcodeHooks(options = {}) {
   const events = settings.hooks.events;
 
   // Migration (#734): if the user imported their Claude config into ZCode,
-  // Clawd's Claude hook (clawd-hook.js) may already be in hooks.events.* and
+  // Orcamon's Claude hook (clawd-hook.js) may already be in hooks.events.* and
   // would fire alongside zcode-hook.js — producing a spurious Claude-Code
-  // session for a real ZCode session. Strip those Clawd-owned entries first
+  // session for a real ZCode session. Strip those Orcamon-owned entries first
   // (third-party hooks preserved, ~/.claude/settings.json untouched).
   const migrated = stripMigratedClaudeHooks(events);
   if (migrated.changed) changed = true;
@@ -523,7 +523,7 @@ function registerZcodeHooks(options = {}) {
   const disabledManagedEvents = [];
 
   // Phase 1 opt-out inheritance: when every Phase 1 managed state hook exists
-  // and is explicitly enabled:false, the user opted out of Clawd's ZCode
+  // and is explicitly enabled:false, the user opted out of Orcamon's ZCode
   // hooks. The new blocking PermissionRequest hook must not silently re-enter
   // the loop — especially not as a 600s blocking hook. (Evaluated per event
   // AFTER the six state events have been normalized above, so the check sees
@@ -535,15 +535,15 @@ function registerZcodeHooks(options = {}) {
       const intent = managedHookIntent(events[event]);
       // Every Phase 1 event must have at least one managed hook, and every
       // managed hook for that event must be explicitly disabled. A partial or
-      // foreign-only config is not evidence of a six-event Clawd opt-out.
+      // foreign-only config is not evidence of a six-event Orcamon opt-out.
       if (intent.found === 0 || intent.enabled) return false;
     }
     return true;
   };
 
   // Foreign PermissionRequest conflict: ZCode runs same-event hooks serially
-  // and the LAST permissionRequestResult wins, so a Clawd hook appended after
-  // the user's own hook would let a Clawd allow override that hook's deny
+  // and the LAST permissionRequestResult wins, so a Orcamon hook appended after
+  // the user's own hook would let a Orcamon allow override that hook's deny
   // (and vice versa). Never silently register ours on top of a foreign hook.
   const foreignPermissionRequestHooks = () => {
     const foreign = [];
@@ -572,11 +572,11 @@ function registerZcodeHooks(options = {}) {
       if (foreign.length > 0) {
         const managedIntent = managedHookIntent(events.PermissionRequest);
         if (managedIntent.found > 0) {
-          // A foreign hook may be added after Clawd was already installed. A
+          // A foreign hook may be added after Orcamon was already installed. A
           // warning alone still leaves the unsafe last-wins chain active, so
-          // remove only Clawd-owned hooks and preserve every foreign entry.
+          // remove only Orcamon-owned hooks and preserve every foreign entry.
           // When the foreign owner is later removed, a normal sync installs
-          // Clawd again; no ambiguous auto-disabled state is persisted.
+          // Orcamon again; no ambiguous auto-disabled state is persisted.
           const removedManaged = removeMatchingZcodeHooks(
             events.PermissionRequest,
             isClawdZcodeHook
@@ -587,11 +587,11 @@ function registerZcodeHooks(options = {}) {
             updated++;
           }
           warnings.push(
-            "foreign PermissionRequest hook detected; removed Clawd's blocking permission hook to prevent last-wins decisions from overriding the existing hook's deny. Remove the foreign hook and re-sync if Clawd should own PermissionRequest."
+            "foreign PermissionRequest hook detected; removed Orcamon's blocking permission hook to prevent last-wins decisions from overriding the existing hook's deny. Remove the foreign hook and re-sync if Orcamon should own PermissionRequest."
           );
         } else {
           warnings.push(
-            "foreign PermissionRequest hook detected; Clawd's blocking permission hook NOT registered — ZCode runs same-event hooks serially with last-wins decisions, so a Clawd allow could override the existing hook's deny. Remove the other hook (or Clawd's) and re-sync to resolve."
+            "foreign PermissionRequest hook detected; Orcamon's blocking permission hook NOT registered — ZCode runs same-event hooks serially with last-wins decisions, so a Orcamon allow could override the existing hook's deny. Remove the other hook (or Orcamon's) and re-sync to resolve."
           );
         }
         continue;
@@ -641,7 +641,7 @@ function registerZcodeHooks(options = {}) {
     changed = true;
   }
   if (disabledManagedEvents.length > 0) {
-    warnings.push(`Clawd ZCode hooks remain disabled for: ${disabledManagedEvents.join(", ")}`);
+    warnings.push(`Orcamon ZCode hooks remain disabled for: ${disabledManagedEvents.join(", ")}`);
   }
 
   if (changed) {
@@ -696,7 +696,7 @@ function unregisterZcodeHooks(options = {}) {
     else delete events[event];
   }
 
-  // Also strip any Clawd Claude hooks (clawd-hook.js) imported from a Claude
+  // Also strip any Orcamon Claude hooks (clawd-hook.js) imported from a Claude
   // config — they only ever produce spurious Claude-Code sessions here, so
   // uninstalling the ZCode integration removes them too. Third-party hooks
   // remain; ~/.claude/settings.json is never touched.
@@ -706,7 +706,7 @@ function unregisterZcodeHooks(options = {}) {
     changed = true;
   }
 
-  // If Clawd was the only config-file hook source, clean up the now-empty
+  // If Orcamon was the only config-file hook source, clean up the now-empty
   // hooks wrapper (drop the enabled flag + empty events object) so the user's
   // config.json is left pristine, not carrying a stale "enabled": true.
   if (changed) {

@@ -259,7 +259,7 @@ Update \`${PACKAGE_IDENTIFIER}\` to **${plan.version}** from the published [${pl
 
 Preserves all four installer combinations: x64 and arm64, each with user and machine scope. Installer URLs and SHA256 values match the published release assets. Retains the NSIS ProductCode, \`/currentuser\` and \`/allusers\` switches, and \`--updated\` upgrade switch.
 
-Generated, normalized, and fail-closed validated by [Clawd's WinGet release workflow](${runUrl}). The output gate rewrites the license and version-pinned metadata to their canonical values, then asserts those values together with the exact package/version, four-entry architecture/scope matrix, release URLs and hashes, switches, ProductCode and AppsAndFeatures metadata before this PR can be created.
+Generated, normalized, and fail-closed validated by [Orcamon's WinGet release workflow](${runUrl}). The output gate rewrites the license and version-pinned metadata to their canonical values, then asserts those values together with the exact package/version, four-entry architecture/scope matrix, release URLs and hashes, switches, ProductCode and AppsAndFeatures metadata before this PR can be created.
 
 ## ✅ Checklist
 - [ ] Signed the Contributor License Agreement (Microsoft CLA bot to verify the submitting account)

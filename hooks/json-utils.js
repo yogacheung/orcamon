@@ -747,7 +747,7 @@ function isDirectClawdHookPath(value) {
 /**
  * Recognize only the externally evidenced POSIX env-indirected Claude state
  * hook command. This is syntax recognition, not ownership: callers must also
- * prove settings.env.CLAWD_HOOK_PATH resolves to the Clawd marker.
+ * prove settings.env.CLAWD_HOOK_PATH resolves to the Orcamon marker.
  */
 function parseClaudeEnvStateHookCommand(command, event) {
   if (typeof event !== "string" || !event) return null;

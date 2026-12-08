@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Merge Clawd QwenWork hooks into ~/.QwenWorkCN/settings.json (append-only, idempotent).
+// Merge Orcamon QwenWork hooks into ~/.QwenWorkCN/settings.json (append-only, idempotent).
 //
-// Phase 1 is state-only: the registered hook script posts state to Clawd and
+// Phase 1 is state-only: the registered hook script posts state to Orcamon and
 // always returns `{}`, so QwenWork's native permission flow stays in control.
 
 const fs = require("fs");
@@ -98,7 +98,7 @@ function normalizeQwenWorkHookEntries(entries, desiredCommand) {
     const entry = entries[index];
     if (!entry || typeof entry !== "object") continue;
 
-    // Legacy flat Clawd entry ({ command }) — normalize into the nested shape.
+    // Legacy flat Orcamon entry ({ command }) — normalize into the nested shape.
     if (isClawdHookCommand(entry.command)) {
       matched = true;
       if (dedicatedIndex === -1) {
@@ -126,7 +126,7 @@ function normalizeQwenWorkHookEntries(entries, desiredCommand) {
     if (clawdHookCount === 0) continue;
 
     matched = true;
-    // The entry mixes a Clawd hook with user hooks — strip ours, keep theirs.
+    // The entry mixes a Orcamon hook with user hooks — strip ours, keep theirs.
     if (otherHooks.length > 0) {
       entry.hooks = otherHooks;
       changed = true;
@@ -163,7 +163,7 @@ function normalizeQwenWorkHookEntries(entries, desiredCommand) {
 }
 
 // QwenWork's `hooksConfig.disabled` list can name a hook group by id ("clawd")
-// or by raw command. Collapse Clawd command references into the "clawd" id and
+// or by raw command. Collapse Orcamon command references into the "clawd" id and
 // de-duplicate so Doctor can reliably see whether our group is disabled.
 function normalizeQwenWorkDisabledHooks(settings) {
   const hooksConfig = settings && typeof settings === "object" ? settings.hooksConfig : null;
@@ -210,7 +210,7 @@ function readSettings(settingsPath) {
 }
 
 /**
- * Register Clawd hooks into ~/.QwenWorkCN/settings.json
+ * Register Orcamon hooks into ~/.QwenWorkCN/settings.json
  * @param {object} [options]
  * @param {boolean} [options.silent]
  * @param {string} [options.settingsPath]
@@ -288,7 +288,7 @@ function registerQwenWorkHooks(options = {}) {
 }
 
 /**
- * Remove Clawd hook entries from ~/.QwenWorkCN/settings.json
+ * Remove Orcamon hook entries from ~/.QwenWorkCN/settings.json
  * @param {object} [options]
  * @param {boolean} [options.silent]
  * @param {string} [options.settingsPath]

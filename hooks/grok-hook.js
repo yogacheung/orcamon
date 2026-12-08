@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd — Grok Build state hook (Phase 1, state-only).
+// Orcamon — Grok Build state hook (Phase 1, state-only).
 // Registered in $GROK_HOME/hooks/orcamon.json by hooks/grok-install.js.
 //
 // Contract pinned to the official upstream source
@@ -16,7 +16,7 @@
 //     /permission and never emits allow/deny/ask/block output.
 //   - stdout is ALWAYS exactly `{}` followed by a newline, exit code 0, for
 //     every input: parse failure, missing identity, unsupported event,
-//     disabled/offline Clawd, and intentionally ignored events.
+//     disabled/offline Orcamon, and intentionally ignored events.
 //   - The local state POST is best-effort and short-bounded.
 //   - No prompt, tool input/result, error detail, assistant output, task
 //     description, cron prompt, session title, PID chain, or free-form
@@ -335,7 +335,7 @@ function run() {
         decision = { post: false, reason: "adapter-error" };
       }
       // stdout is written before the best-effort POST so a slow or offline
-      // Clawd can never delay the host command hook.
+      // Orcamon can never delay the host command hook.
       writePassiveOutput();
       if (!decision.post) {
         finish();

@@ -520,7 +520,7 @@ const updateRegistry = {
   hideBubbles: requireBoolean("hideBubbles"),
   permissionBubblesEnabled: requireBoolean("permissionBubblesEnabled"),
   destructiveActionReminder: requireBoolean("destructiveActionReminder"),
-  // Names an executable that Clawd runs when automation is about to allow a
+  // Names an executable that Orcamon runs when automation is about to allow a
   // tool request. Command-only for the same reason the automation modes are:
   // a generic settings:update must not be able to introduce process execution.
   // The prefs file is the only writer in this first release (#995).
@@ -686,7 +686,7 @@ const updateRegistry = {
     if (!value && snapshot && snapshot.showDock === false) {
       return {
         status: "error",
-        message: "Cannot hide Menu Bar while Dock is also hidden — Clawd would become unquittable.",
+        message: "Cannot hide Menu Bar while Dock is also hidden — Orcamon would become unquittable.",
       };
     }
     return { status: "ok" };
@@ -698,7 +698,7 @@ const updateRegistry = {
     if (!value && snapshot && snapshot.showTray === false) {
       return {
         status: "error",
-        message: "Cannot hide Dock while Menu Bar is also hidden — Clawd would become unquittable.",
+        message: "Cannot hide Dock while Menu Bar is also hidden — Orcamon would become unquittable.",
       };
     }
     return { status: "ok" };
@@ -2727,7 +2727,7 @@ async function cleanupIntegrationsCommand(_payload, deps = {}) {
   let agentsChanged = false;
 
   // Step 1: always disable every managed target so a failed disk cleanup can
-  // never keep receiving Clawd events or be re-synced at startup.
+  // never keep receiving Orcamon events or be re-synced at startup.
   for (const agentId of MANAGED_CLEANUP_AGENT_IDS) {
     const flagDeps = {
       ...deps,

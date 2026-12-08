@@ -3,14 +3,14 @@
 // managedMaterialization:true (#1026).
 //
 // WHY THIS EXISTS
-//   The packaged Clawd app ships its hooks under app.asar.unpacked next to
+//   The packaged Orcamon app ships its hooks under app.asar.unpacked next to
 //   Program Files. opencode 1.18.31 silently skips plugin dirs it cannot read
 //   there. The fix is not to copy files once, but to maintain a single,
 //   content-addressed, verified generation under the target home and register
 //   THAT. Content addressing keeps the bundle (four files, plus the opencode
 //   v2 entry file) from tearing across
 //   versions; the target owner record lets the plugin itself detect orphaned
-//   generations after Clawd is deleted and go inert.
+//   generations after Orcamon is deleted and go inert.
 //
 // LAYOUT (per target home):
 //   <homeDir>/.clawd/integrations/opencode-family/<agentId>/
@@ -354,7 +354,7 @@ function inspectGeneration(genDir, cfg, agentId, options = {}) {
   }
   // Exactly the contract paths — no extra, no missing. The pre-#1039 four-file
   // set remains a valid historical generation shape (owned-stale): registered
-  // targets written by older Clawd versions must keep classifying as
+  // targets written by older Orcamon versions must keep classifying as
   // owned-managed-stale so register can migrate them; anything else is a
   // tampered/incoherent manifest and fails closed.
   const manifestKeys = Object.keys(manifest.files).sort();

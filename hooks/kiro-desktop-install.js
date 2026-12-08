@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 "use strict";
-// This dedicated hooks file is only mutated by Clawd. Atomic replacement is
+// This dedicated hooks file is only mutated by Orcamon. Atomic replacement is
 // sufficient here, without a shared-store lock across unrelated Kiro settings.
 // KiroCrew's parser recognizes the same simple Node launcher shape, so reuse
 // its strict token parsing while keeping the IDE's script ownership separate.
@@ -66,7 +66,7 @@ function registerKiroDesktopHooks(options = {}) {
       + "the Node or script path contains unsupported characters, such as ! or %");
   }
   const hooks = KIRO_DESKTOP_HOOK_EVENTS.map(trigger => ({
-    name: `Clawd ${trigger}`, trigger, action: { type: "command", command },
+    name: `Orcamon ${trigger}`, trigger, action: { type: "command", command },
   }));
   const desired = { ...settings, version: "v1", hooks: [...settings.hooks.filter(entry => !isOwnedEntry(entry)), ...hooks] };
   const current = isDeepStrictEqual(settings, desired);

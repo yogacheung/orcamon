@@ -355,7 +355,7 @@
     return empty;
   }
 
-  // A catalog of what Clawd supports, not a to-do list — collapsed by default
+  // A catalog of what Orcamon supports, not a to-do list — collapsed by default
   // so the two actionable blocks above it stay in view, and searchable because
   // it is long enough that scanning it by eye is the slow path.
   function buildUnavailableSection(agents) {
@@ -1456,7 +1456,7 @@
     container.appendChild(row);
   }
 
-  // Copy-only by design: the command mutates the user's DSH install, so Clawd
+  // Copy-only by design: the command mutates the user's DSH install, so Orcamon
   // hands it over instead of running it.
   async function copyDshNoticeCommands(notice, button) {
     helpers.setButtonState(button, { pending: true });
@@ -1549,7 +1549,7 @@
         label.textContent = agent.name || agent.id;
         text.appendChild(label);
         text.appendChild(buildAgentStatusLine(agent).element);
-        // TraeCode requires a manual enable step inside Trae that Clawd cannot
+        // TraeCode requires a manual enable step inside Trae that Orcamon cannot
         // do for the user — surface it right on the card once the integration
         // is installed so nobody installs it and sees "nothing happens".
         if (!agent.custom && agent.id === "traecode" && readers.readAgentIntegrationInstalled(agent.id)) {
@@ -2816,7 +2816,7 @@
             const warnings = [];
             if (typeof result.warning === "string" && result.warning) warnings.push(result.warning);
             if (result.wslConnectivity === false) {
-              // Hooks installed, but the distro cannot reach Clawd (NAT
+              // Hooks installed, but the distro cannot reach Orcamon (NAT
               // networking) — sessions would silently never appear.
               warnings.push(t("agentInstancePairedNoConnectivity"));
             }

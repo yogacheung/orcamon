@@ -60,7 +60,7 @@ function entryIsExactManagedPlugin(entry, pluginDir) {
   return typeof entry === "string" && normalizePluginEntry(entry) === normalizePluginEntry(pluginDir);
 }
 
-// Ownership rule shared by register AND unregister: Clawd owns the exact
+// Ownership rule shared by register AND unregister: Orcamon owns the exact
 // managed path plus any ABSOLUTE entry whose directory basename matches the
 // plugin dir (a stale install at another location). Register updates such
 // entries in place; unregister must remove them too — an asymmetric sweep
@@ -97,7 +97,7 @@ function parseJsoncStrict(text, configPath) {
 }
 
 function freshConfigText(cfg, pluginDir) {
-  // A null pluginDir creates the default config with NO Clawd v1 entry. The
+  // A null pluginDir creates the default config with NO Orcamon v1 entry. The
   // sweep-only register path (a detected opencode v2 host, where the v1
   // function entry fails the strict v2 loader) creates the file so the v2
   // `plugins` key has an object-root config to land in.

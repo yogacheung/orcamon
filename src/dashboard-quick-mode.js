@@ -4,7 +4,7 @@
 //
 // There is exactly one Dashboard page. Pressing the shortcut moves that same
 // `WebContentsView` into a non-activating quick host so the user can press 1–9
-// without Clawd entering the Cmd+Tab / Alt+Tab return chain, then moves it back.
+// without Orcamon entering the Cmd+Tab / Alt+Tab return chain, then moves it back.
 // Nothing about the page, its DOM state, drafts or scroll is rebuilt.
 //
 // Ordering that the native probe proved and this owner must keep:
@@ -158,7 +158,7 @@ function createDashboardQuickMode(ctx = {}) {
       alwaysOnTop: false,
       // Windows tool windows take keyboard focus without entering Alt+Tab;
       // macOS panels take key focus without activating the app, which keeps
-      // Clawd out of the Cmd+Tab return chain even with a visible Dock tile.
+      // Orcamon out of the Cmd+Tab return chain even with a visible Dock tile.
       skipTaskbar: platform !== "darwin",
       ...(platform === "win32" ? { type: "toolbar" } : {}),
       ...(platform === "darwin" ? { type: "panel" } : {}),

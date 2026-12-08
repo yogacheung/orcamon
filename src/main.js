@@ -308,14 +308,14 @@ const _captureForegroundWindowsTerminal = createForegroundWindowsTerminalProbe({
 
 // ── Windows: switch the dev console to UTF-8 ──
 //
-// `npm start` attaches Clawd to a parent PowerShell/cmd console. That
+// `npm start` attaches Orcamon to a parent PowerShell/cmd console. That
 // console defaults to the system codepage (CP936 on zh-CN), so any
 // Chinese string we console.log lands as mojibake — the strings are
 // already UTF-8 in memory (after the GBK stderr decode fix), but the
 // console interprets the bytes as GBK on the way out.
 //
 // SetConsoleOutputCP(65001) tells the attached console to interpret
-// stdout/stderr as UTF-8 while Clawd is running. Packaged builds run under
+// stdout/stderr as UTF-8 while Orcamon is running. Packaged builds run under
 // the Windows GUI subsystem with no console attached, so this call is a
 // no-op there.
 let _restoreConsoleOutputCP = null;
@@ -707,7 +707,7 @@ _settingsController.subscribeKey("agents", (_agents, snapshot) => {
   // A readable future-version prefs file may still change in memory for the
   // current process. An unreadable prefs file rejects mutations earlier in the
   // controller. In both locked cases, publishing ephemeral values would let a
-  // retained hook cold-launch Clawd against a different durable prefs truth.
+  // retained hook cold-launch Orcamon against a different durable prefs truth.
   if (_settingsController.isLocked()) return;
   _syncCodexAutoStartGate(snapshot, "settings");
 });
@@ -2794,7 +2794,7 @@ function disableDoNotDisturbAndObserveQuota() {
 
 // #1382: meeting mode drives the manual pet hide and DND. Its own restore
 // calls the raw setters below; the user-facing setters above end the meeting
-// first when the user shows the pet or wakes Clawd.
+// first when the user shows the pet or wakes Orcamon.
 const meetingMode = createMeetingModeController({
   hidePet: () => {
     prepManualPetVisibility();
@@ -3152,7 +3152,7 @@ sendDashboardI18n = () => {
 // `will-quit` never arrives. Tear it down while the app is still deciding to
 // quit; the `will-quit` call stays as an idempotent backstop for a host created
 // after that point.
-// A review process still running after Clawd exits has no reader left, and its
+// A review process still running after Orcamon exits has no reader left, and its
 // verdict can no longer reach a permission decision. Stop it before the rest of
 // the quit path runs. Kept as its own listener so the quick-host teardown below
 // stays a single, directly testable line.
@@ -3525,7 +3525,7 @@ function enqueueMobilePreviewReconcile(snapshot = _settingsController.getSnapsho
       await startMobilePreviewServerSafely(server, {
         source: "settings-reconcile",
         onError: (err) => console.warn(
-          "Clawd mobile preview: start failed:",
+          "Orcamon mobile preview: start failed:",
           err && err.message ? err.message : err,
         ),
       });
@@ -5401,7 +5401,7 @@ const {
 notifyUpdaterSilentExit = () => { try { updaterOnSilentModeExit(); } catch {} };
 
 // #329: react to the autoUpdateCheck toggle in real time so users see
-// the scheduler start/stop without restarting Clawd.
+// the scheduler start/stop without restarting Orcamon.
 try {
   _settingsController.subscribeKey("autoUpdateCheck", (value) => {
     try {
@@ -6516,7 +6516,7 @@ if (!gotTheLock) {
     // so the very first menu/tray render is already in the user's language.
     hydrateFreshInstallLanguage();
     // Remote SSH installation identity is intentionally lazy. Loading it uses
-    // macOS Keychain through safeStorage, so ordinary Clawd startup must not
+    // macOS Keychain through safeStorage, so ordinary Orcamon startup must not
     // request credential access when no Remote SSH action is being performed.
     // Explicit Remote SSH status/actions and connect-on-launch profiles load it
     // through the single-flight provider injected into remote-ssh-ipc above.

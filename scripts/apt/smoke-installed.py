@@ -29,7 +29,7 @@ def main():
         gpg_home.mkdir(mode=0o700)
         os.environ["GNUPGHOME"] = str(gpg_home)
         os.environ["DEBIAN_FRONTEND"] = "noninteractive"
-        repo.run("gpg", "--batch", "--pinentry-mode", "loopback", "--passphrase", "", "--quick-generate-key", "Clawd CI <ci@example.invalid>", "rsa3072", "sign", "1d")
+        repo.run("gpg", "--batch", "--pinentry-mode", "loopback", "--passphrase", "", "--quick-generate-key", "Orcamon CI <ci@example.invalid>", "rsa3072", "sign", "1d")
         keys = repo.run("gpg", "--with-colons", "--list-keys").decode()
         fingerprint = next(line.split(":")[9] for line in keys.splitlines() if line.startswith("fpr:"))
         public = work / "public.asc"
@@ -82,7 +82,7 @@ def main():
             subprocess.run(["apt-get", "update", "--error-on=any"], check=True)
             subprocess.run(["apt-get", "purge", "-y", "clawd-apt-source"], check=True)
             assert not Path("/etc/apt/sources.list.d/orcamon.sources").exists()
-            print(f"PASS actual Clawd {old['version']} -> {new['version']}; profile retained; sandbox/AppArmor payload verified; remove refresh and purge passed")
+            print(f"PASS actual Orcamon {old['version']} -> {new['version']}; profile retained; sandbox/AppArmor payload verified; remove refresh and purge passed")
         finally:
             server.shutdown()
             server.server_close()

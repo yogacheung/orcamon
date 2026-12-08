@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd — TraeCode hook (stdin JSON with hook_event_name; stdout JSON for gating hooks)
+// Orcamon — TraeCode hook (stdin JSON with hook_event_name; stdout JSON for gating hooks)
 // Registered in ~/.trae-cn/hooks.json by hooks/traecode-install.js
 // TraeCode uses Claude Code-compatible hook format with identical event names.
 
@@ -17,7 +17,7 @@ const {
   processAlive,
 } = require("./shared-process");
 
-// TraeCode hook event → { state, event } for the Clawd state machine
+// TraeCode hook event → { state, event } for the Orcamon state machine
 const HOOK_MAP = {
   SessionStart:     { state: "idle",         event: "SessionStart" },
   UserPromptSubmit: { state: "thinking",     event: "UserPromptSubmit" },
@@ -129,7 +129,7 @@ const SAFETY_TIMEOUT_MS = 800;
 
 // Everything that runs the real hook lifecycle — reading stdin, arming the
 // safety timer, answering TraeCode on stdout, the fire-and-forget POST to
-// Clawd, and process exit — lives inside main(), which only runs when this
+// Orcamon, and process exit — lives inside main(), which only runs when this
 // file is the entry point. Importing the module for tests must not read stdin,
 // arm timers, write stdout, or exit.
 function main(deps = {}) {
@@ -141,7 +141,7 @@ function main(deps = {}) {
 
   // Write the stdout response exactly once. Kept separate from process exit so
   // the hook can answer TraeCode immediately yet still let the fire-and-forget
-  // POST to Clawd leave the process before it exits. Exit in the write callback
+  // POST to Orcamon leave the process before it exits. Exit in the write callback
   // so a pipe-backed stdout actually flushes before the process terminates —
   // exiting immediately after write() can truncate the response TraeCode is
   // waiting on.
@@ -225,7 +225,7 @@ function main(deps = {}) {
       const body = { state, session_id: sessionId, event };
       body.agent_id = "traecode";
       if (cwd) body.cwd = cwd;
-      // Trae stores the session title server-side, so Clawd derives it from the
+      // Trae stores the session title server-side, so Orcamon derives it from the
       // first prompt line (matching Trae's constant session title). The server
       // keeps the FIRST successful title per session (state.js first-wins for
       // traecode), so a title that fails to post is not permanently claimed and

@@ -10,7 +10,7 @@
 // long the launch command was: `kimi` stays "kimi", `kimi -c` becomes
 // "kimi-co", and `kimi --yolo` or a full-path launch "kimi-code" (0.42.0,
 // macOS; Linux gets the same cut name through prctl). Every cut is listed, so
-// one flag more or less does not decide whether Clawd sees the agent. Only a
+// one flag more or less does not decide whether Orcamon sees the agent. Only a
 // launch command shorter than `kimi` (a bare symlink `k`) cuts the title below
 // `kimi` and goes unrecognized; `k -c` already shows "kimi".
 // "kimi" is also the legacy Python CLI. The TUI runs the agent engine

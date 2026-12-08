@@ -22,7 +22,7 @@ pwsh -NoProfile -File scripts/manual/kimi-quota-phase0-smoke.ps1 `
 
 The wrapper uses hidden input and passes the key to the Node child only through
 stdin. The helper has a compiled-in `https://api.kimi.com/coding/v1/usages`
-endpoint, rejects redirects by construction, uses a real `Clawd/...` user
+endpoint, rejects redirects by construction, uses a real `Orcamon/...` user
 agent, caps the body at 64 KiB, and writes only a sanitized report to the OS
 temporary directory. It does not accept a key on argv, from an environment
 variable, or from a file. Do not paste the key into chat, a shell command, a
@@ -41,7 +41,7 @@ manual-only unless Kimi gives public or written permission.
 
 This harness validates the Windows OpenSSH + `gh cs ssh --stdio` boundary that unit tests cannot prove. It creates (or accepts) one exact Codespace, generates an isolated SSH config under a timestamped evidence directory, runs the sequential control and effective-transport checks, then starts the development app with a temporary `USERPROFILE` so the user's real `~/.ssh/config` is not edited.
 
-Run it from an elevated/out-of-sandbox PowerShell whose `gh auth status` includes the `codespace` scope. The development app receives an explicit temporary OpenSSH `-F` config through `CLAWD_REMOTE_SSH_CONFIG_FILE` and a temporary Electron `--user-data-dir`, so neither SSH config nor Clawd prefs are read from or written to the user's normal profile. (`USERPROFILE` alone does not redirect Windows OpenSSH.)
+Run it from an elevated/out-of-sandbox PowerShell whose `gh auth status` includes the `codespace` scope. The development app receives an explicit temporary OpenSSH `-F` config through `CLAWD_REMOTE_SSH_CONFIG_FILE` and a temporary Electron `--user-data-dir`, so neither SSH config nor Orcamon prefs are read from or written to the user's normal profile. (`USERPROFILE` alone does not redirect Windows OpenSSH.)
 
 ```powershell
 pwsh -NoProfile -File scripts/manual/remote-ssh-codespaces-546.ps1 `
@@ -74,11 +74,11 @@ Create one Remote SSH profile using the alias printed by the script. Do not copy
 - V7 — Start Deploy, click Disconnect during it, and confirm no tunnel resumes.
 - V8 — Use a test profile with deliberately stale detected Node metadata; confirm rediscovery happens only after the prior tunnel closes.
 - V9 — Use a test-owned remote port holder created by a completed sequential SSH command. Connect must surface `ExitOnForwardFailure`, never Connected. Stop the holder only after Connect has ended.
-- V10 — Run the dedicated readiness contract against a test-only identity under `/tmp/clawd-546-<challenge>`; never edit a production Clawd identity or bypass lease/fencing.
+- V10 — Run the dedicated readiness contract against a test-only identity under `/tmp/clawd-546-<challenge>`; never edit a production Orcamon identity or bypass lease/fencing.
 - V11 — Add a second profile for the same Codespace. Its Connect must return busy and start no second ProxyCommand chain.
 - V12 — Open Terminal must be blocked while the serialized managed session is non-idle, and work after explicit Disconnect.
 - V13 — Stay Connected for at least 60 seconds (two ServerAlive intervals), send one real supported hook event, and observe the local state transition.
-- V14 — Disconnect and quit Clawd normally. The harness checks for exact Codespace-related `ssh.exe`/`gh.exe` residue after app exit.
+- V14 — Disconnect and quit Orcamon normally. The harness checks for exact Codespace-related `ssh.exe`/`gh.exe` residue after app exit.
 
 Record each observed result in the issue/PR alongside `evidence.json`. The evidence deliberately excludes raw SSH config, ProxyCommand, argv, identity data, paths, tokens, and routing nonces.
 
@@ -164,10 +164,10 @@ Settings and the verified existing installation binding; this was a module
 composition smoke, not a Settings GUI smoke.
 
 - Standard-home Deploy verified the plugin hashes, secure marker, enable entry
-  and identity commit. Hermes CLI reported Clawd 0.3.0 enabled. The local
+  and identity commit. Hermes CLI reported Orcamon 0.3.0 enabled. The local
   `enabled` flag changed only after success; `integrationInstalled` stayed intact.
 - A real API-backed Hermes session executed `printf PR975_PI_SMOKE` and returned
-  `PR975_PI_OK`. Clawd received SessionStart, UserPromptSubmit, PreToolUse,
+  `PR975_PI_OK`. Orcamon received SessionStart, UserPromptSubmit, PreToolUse,
   PostToolUse, Stop and SessionEnd with the correct profile and no remote process
   metadata. The ordinary SSH connection stayed healthy beyond 60 seconds.
 - Connected Repair succeeded and the plugin remained enabled. Cleanup with a

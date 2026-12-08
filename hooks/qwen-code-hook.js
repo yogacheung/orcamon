@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd - Qwen Code lifecycle and permission hook.
+// Orcamon - Qwen Code lifecycle and permission hook.
 // Registered in ~/.qwen/settings.json by hooks/qwen-code-install.js
 
 const crypto = require("crypto");

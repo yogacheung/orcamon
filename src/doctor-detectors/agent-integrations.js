@@ -55,9 +55,9 @@ const REPAIRABLE_AGENT_STATUSES = new Set([
   "legacy-path",
   "duplicate-entry",
 ]);
-const GEMINI_HOOKS_DISABLED_DETAIL = "Gemini hooks are disabled in settings.json; Clawd preserves this user setting and will not receive hook events";
-const ANTIGRAVITY_HOOKS_DISABLED_DETAIL = "Antigravity Clawd hooks are disabled in hooks.json; Clawd preserves this user setting and will not receive hook events";
-const QWEN_HOOKS_DISABLED_DETAIL = "Qwen Code hooks are disabled in settings.json; Clawd preserves this user setting and will not receive hook events";
+const GEMINI_HOOKS_DISABLED_DETAIL = "Gemini hooks are disabled in settings.json; Orcamon preserves this user setting and will not receive hook events";
+const ANTIGRAVITY_HOOKS_DISABLED_DETAIL = "Antigravity Orcamon hooks are disabled in hooks.json; Orcamon preserves this user setting and will not receive hook events";
+const QWEN_HOOKS_DISABLED_DETAIL = "Qwen Code hooks are disabled in settings.json; Orcamon preserves this user setting and will not receive hook events";
 
 function dirExists(fsImpl, dirPath) {
   try {
@@ -109,7 +109,7 @@ function readJsonc(fsImpl, filePath) {
 
 function withAgentBubbleNote(detail, prefs, agentId) {
   // State-only agents (capabilities.permissionApproval === false) never
-  // surface a Clawd bubble in the first place, so annotating them as
+  // surface a Orcamon bubble in the first place, so annotating them as
   // "permission bubbles disabled" would be misleading. Antigravity, Pi,
   // and OpenClaw are current examples.
   const agent = getAgent(agentId);
@@ -173,7 +173,7 @@ function withClaudeHookGuardNotice(detail, descriptor, options) {
       ...detail,
       status: "source-script-missing",
       level: "warning",
-      detail: "The current Clawd installation's Claude hook script is missing. Reinstall or re-extract Clawd to restore automatic hook repair.",
+      detail: "The current Orcamon installation's Claude hook script is missing. Reinstall or re-extract Orcamon to restore automatic hook repair.",
       claudeHookRuntimeStatus: {
         status: runtimeHealth.status,
         degradedReason: runtimeHealth.degradedReason,
@@ -198,8 +198,8 @@ function withClaudeHookGuardNotice(detail, descriptor, options) {
       status: detail.status === "ok" ? "needs-review" : detail.status,
       level: "warning",
       detail: unresolvedNode
-        ? "Clawd preserved an env-indirected Claude hook because settings.env does not provide a usable absolute Node path. Check CLAWD_NODE_BIN, then use Fix."
-        : "Clawd found an env-indirected Claude hook but settings.env does not prove that it belongs to Clawd. Review CLAWD_HOOK_PATH before changing it.",
+        ? "Orcamon preserved an env-indirected Claude hook because settings.env does not provide a usable absolute Node path. Check CLAWD_NODE_BIN, then use Fix."
+        : "Orcamon found an env-indirected Claude hook but settings.env does not prove that it belongs to Orcamon. Review CLAWD_HOOK_PATH before changing it.",
       claudeHookRuntimeStatus: {
         status: runtimeHealth.status,
         degradedReason: runtimeHealth.degradedReason,
@@ -214,7 +214,7 @@ function withClaudeHookGuardNotice(detail, descriptor, options) {
   if (guard && guard.type === "suspicious-shrink") {
     return {
       ...detail,
-      detail: "Clawd paused automatic Claude hook repair after settings.json shrank during an external rewrite. Use Fix or restart Clawd to reinstall Clawd hooks.",
+      detail: "Orcamon paused automatic Claude hook repair after settings.json shrank during an external rewrite. Use Fix or restart Orcamon to reinstall Orcamon hooks.",
       claudeHookGuard: {
         type: guard.type,
         at: guard.at || null,
@@ -227,7 +227,7 @@ function withClaudeHookGuardNotice(detail, descriptor, options) {
   if (runtimeHealth && runtimeHealth.status === "guarded") {
     return {
       ...detail,
-      detail: "Clawd paused automatic Claude hook repair because settings.json shrank suspiciously. Use Fix or restart Clawd to reinstall Clawd hooks.",
+      detail: "Orcamon paused automatic Claude hook repair because settings.json shrank suspiciously. Use Fix or restart Orcamon to reinstall Orcamon hooks.",
       claudeHookRuntimeStatus: {
         status: runtimeHealth.status,
         issueSignature: runtimeHealth.issueSignature || null,
@@ -239,7 +239,7 @@ function withClaudeHookGuardNotice(detail, descriptor, options) {
   if (runtimeHealth && runtimeHealth.status === "manual-fix-required") {
     return {
       ...detail,
-      detail: "Clawd's automatic Claude hook repair failed 3 times in a row and stopped retrying. Use Fix to try once more, or check the hook script manually.",
+      detail: "Orcamon's automatic Claude hook repair failed 3 times in a row and stopped retrying. Use Fix to try once more, or check the hook script manually.",
       claudeHookRuntimeStatus: {
         status: runtimeHealth.status,
         issueSignature: runtimeHealth.issueSignature || null,
@@ -255,7 +255,7 @@ function withClaudeHookGuardNotice(detail, descriptor, options) {
 
 // TraeCode carries an extra manual step beyond registering hooks.json: the
 // hooks only fire after the user enables them inside Trae (Settings → Hooks)
-// and picks a run mode — the IDE holds that switch in private storage Clawd
+// and picks a run mode — the IDE holds that switch in private storage Orcamon
 // cannot read. The check cannot detect it, so when the integration looks
 // healthy we surface an informational note instead. Never masks a primary
 // finding — the note only annotates an "ok" status.
@@ -293,7 +293,7 @@ function withAgentFixAction(detail, descriptor) {
   ) {
     // Stale legacy install (missing events / retired env-prefix mode /
     // missing --permission-mode flag): re-running the integration installer
-    // strips and rewrites every Clawd block in the current canonical form.
+    // strips and rewrites every Orcamon block in the current canonical form.
     return { ...detail, fixAction: { type: "agent-integration", agentId: descriptor.agentId } };
   }
   if (!descriptor.autoInstall || !REPAIRABLE_AGENT_STATUSES.has(detail.status)) return detail;
@@ -341,7 +341,7 @@ function withAgentFixAction(detail, descriptor) {
     && detail.supplementary.key === "zcode_hooks"
     && detail.supplementary.value === "permission-conflict"
   ) {
-    // A Fix would re-register Clawd's blocking hook next to the user's own
+    // A Fix would re-register Orcamon's blocking hook next to the user's own
     // PermissionRequest hook — the exact last-wins override the conflict
     // report exists to prevent. Resolution is manual by design.
     return detail;
@@ -374,10 +374,10 @@ function withAgentFixAction(detail, descriptor) {
     && (detail.supplementary.value.startsWith("disabled")
         || detail.supplementary.value === "permission-user-hook")
   ) {
-    // disabled-*: user set disableAllHooks; Clawd must not override.
+    // disabled-*: user set disableAllHooks; Orcamon must not override.
     // permission-user-hook: user (or a sibling *.json) owns permissionRequest;
     // running Fix would re-trigger the same safe-v1 skip — surface a warning
-    // without a button so the user wires Clawd in manually if they want it.
+    // without a button so the user wires Orcamon in manually if they want it.
     return detail;
   }
   const fixAction = { type: "agent-integration", agentId: descriptor.agentId };
@@ -982,14 +982,14 @@ function validateCopilotHookEvents(descriptor, settings, settingsJson, options) 
   if (settings && settings.disableAllHooks === true) {
     return makeDetail(descriptor, "not-connected", {
       level: "warning",
-      detail: `${descriptor.configPath} has disableAllHooks=true; Clawd hooks will not run`,
+      detail: `${descriptor.configPath} has disableAllHooks=true; Orcamon hooks will not run`,
       supplementary: { key: "copilot_hooks", value: "disabled-file" },
     });
   }
   if (settingsJson && settingsJson.disableAllHooks === true) {
     return makeDetail(descriptor, "not-connected", {
       level: "warning",
-      detail: `${descriptor.settingsPath || "settings.json"} has disableAllHooks=true; Clawd hooks will not run`,
+      detail: `${descriptor.settingsPath || "settings.json"} has disableAllHooks=true; Orcamon hooks will not run`,
       supplementary: { key: "copilot_hooks", value: "disabled-global" },
     });
   }
@@ -1248,7 +1248,7 @@ function getGeminiHooksSupplementary(settings, descriptor) {
     return {
       key: "gemini_hooks",
       value: "enabled",
-      detail: "hooksConfig allows Clawd Gemini hooks",
+      detail: "hooksConfig allows Orcamon Gemini hooks",
     };
   }
 
@@ -1272,7 +1272,7 @@ function getGeminiHooksSupplementary(settings, descriptor) {
   return {
     key: "gemini_hooks",
     value: "enabled",
-    detail: "hooksConfig allows Clawd Gemini hooks",
+    detail: "hooksConfig allows Orcamon Gemini hooks",
   };
 }
 
@@ -1319,7 +1319,7 @@ function applyDisabledHookGroup(detail, descriptor, settings) {
     ...detail,
     status: "not-connected",
     level: "warning",
-    detail: `${descriptor.agentName} hooks are disabled in settings.json; Clawd preserves this user setting and will not receive hook events`,
+    detail: `${descriptor.agentName} hooks are disabled in settings.json; Orcamon preserves this user setting and will not receive hook events`,
     supplementary,
   };
 }
@@ -1335,7 +1335,7 @@ function getQwenHooksSupplementary(settings) {
   return {
     key: "qwen_hooks",
     value: "enabled",
-    detail: "settings.json allows Clawd Qwen hooks",
+    detail: "settings.json allows Orcamon Qwen hooks",
   };
 }
 
@@ -1421,12 +1421,12 @@ function getZcodeHooksSupplementary(settings, descriptor) {
   if (disabledEvents.length > 0) {
     // Order is intentional: explicit user opt-outs (enabled=false) are
     // reported before a foreign PermissionRequest conflict — under a full
-    // opt-out Clawd's own hooks (the would-be conflicting side) are inactive,
+    // opt-out Orcamon's own hooks (the would-be conflicting side) are inactive,
     // so the disabled-events report is the actionable one.
     return {
       key: "zcode_hooks",
       value: "disabled-events",
-      detail: `Clawd hooks have enabled=false for: ${disabledEvents.join(", ")}`,
+      detail: `Orcamon hooks have enabled=false for: ${disabledEvents.join(", ")}`,
       disabledEvents,
     };
   }
@@ -1435,7 +1435,7 @@ function getZcodeHooksSupplementary(settings, descriptor) {
     return {
       key: "zcode_hooks",
       value: "invalid-wrapper",
-      detail: `Clawd hook wrapper has unsupported fields for: ${uniqueEvents.join(", ")}`,
+      detail: `Orcamon hook wrapper has unsupported fields for: ${uniqueEvents.join(", ")}`,
       invalidWrapperEvents: uniqueEvents,
     };
   }
@@ -1443,7 +1443,7 @@ function getZcodeHooksSupplementary(settings, descriptor) {
   // Foreign PermissionRequest conflict (mirrors the installer gate in
   // hooks/zcode-install.js): ZCode runs same-event hooks serially with
   // last-wins decisions, so a non-Clawd hook owning PermissionRequest means
-  // Clawd's blocking hook must stay unregistered — and a Fix that silently
+  // Orcamon's blocking hook must stay unregistered — and a Fix that silently
   // created the overlap would let one hook override the other's deny.
   const permissionEntries = Array.isArray(events.PermissionRequest) ? events.PermissionRequest : [];
   let foreignPermissionHook = false;
@@ -1467,15 +1467,15 @@ function getZcodeHooksSupplementary(settings, descriptor) {
       key: "zcode_hooks",
       value: "permission-conflict",
       detail: managedPermissionHook
-        ? "a foreign PermissionRequest hook coexists with Clawd's; ZCode executes same-event hooks with last-wins decisions — keep exactly one owner for PermissionRequest"
-        : "a foreign PermissionRequest hook owns the event; Clawd's blocking permission hook is intentionally not registered (last-wins would override the existing hook's deny)",
+        ? "a foreign PermissionRequest hook coexists with Orcamon's; ZCode executes same-event hooks with last-wins decisions — keep exactly one owner for PermissionRequest"
+        : "a foreign PermissionRequest hook owns the event; Orcamon's blocking permission hook is intentionally not registered (last-wins would override the existing hook's deny)",
     };
   }
 
   return {
     key: "zcode_hooks",
     value: "enabled",
-    detail: "config.json allows Clawd ZCode hooks",
+    detail: "config.json allows Orcamon ZCode hooks",
   };
 }
 
@@ -1488,7 +1488,7 @@ function applyZcodeSupplementary(detail, descriptor, settings) {
       ...detail,
       status: "not-connected",
       level: "warning",
-      detail: "ZCode config-file hooks are disabled globally; Clawd preserves hooks.enabled=false and will not receive hook events",
+      detail: "ZCode config-file hooks are disabled globally; Orcamon preserves hooks.enabled=false and will not receive hook events",
       supplementary,
     };
   }
@@ -1497,7 +1497,7 @@ function applyZcodeSupplementary(detail, descriptor, settings) {
       ...detail,
       status: "not-connected",
       level: "warning",
-      detail: `Clawd ZCode hooks are disabled for ${supplementary.disabledEvents.join(", ")}; Clawd preserves each enabled=false setting`,
+      detail: `Orcamon ZCode hooks are disabled for ${supplementary.disabledEvents.join(", ")}; Orcamon preserves each enabled=false setting`,
       supplementary,
     };
   }
@@ -1506,7 +1506,7 @@ function applyZcodeSupplementary(detail, descriptor, settings) {
       ...detail,
       status: "not-connected",
       level: "warning",
-      detail: "ZCode config-file hooks require hooks.enabled=true before Clawd can receive events",
+      detail: "ZCode config-file hooks require hooks.enabled=true before Orcamon can receive events",
       supplementary,
     };
   }
@@ -1515,7 +1515,7 @@ function applyZcodeSupplementary(detail, descriptor, settings) {
       ...detail,
       status: "not-connected",
       level: "warning",
-      detail: `ZCode rejected unsupported fields on Clawd hook wrappers for ${supplementary.invalidWrapperEvents.join(", ")}`,
+      detail: `ZCode rejected unsupported fields on Orcamon hook wrappers for ${supplementary.invalidWrapperEvents.join(", ")}`,
       supplementary,
     };
   }
@@ -1550,7 +1550,7 @@ function getAntigravityHooksSupplementary(settings) {
   return {
     key: "antigravity_hooks",
     value: "enabled",
-    detail: "hooks.json allows Clawd Antigravity hooks",
+    detail: "hooks.json allows Orcamon Antigravity hooks",
   };
 }
 
@@ -1786,7 +1786,7 @@ function checkGrokHooksMode(descriptor, options) {
   if (inspected.health === "healthy") {
     detail = makeDetail(descriptor, "ok", {
       level: null,
-      detail: `Verified structured Clawd handler in ${inspected.configPath}`,
+      detail: `Verified structured Orcamon handler in ${inspected.configPath}`,
       ...base,
     });
   } else if (inspected.health === "incomplete") {
@@ -1794,11 +1794,11 @@ function checkGrokHooksMode(descriptor, options) {
     // so this stays a repairable "broken-path" (with a Fix action).
     detail = makeDetail(descriptor, "broken-path", {
       level: "warning",
-      detail: inspected.detail || "Clawd-managed Grok handlers are incomplete",
+      detail: inspected.detail || "Orcamon-managed Grok handlers are incomplete",
       ...base,
     });
   } else if (inspected.health === "needs-review") {
-    // Stale PR-preview `clawd.json`: Clawd must not mutate either file, so no
+    // Stale PR-preview `clawd.json`: Orcamon must not mutate either file, so no
     // Fix action is offered. Settings Install is blocked by the installer's
     // needs-review result.
     detail = makeDetail(descriptor, "needs-review", {
@@ -1811,7 +1811,7 @@ function checkGrokHooksMode(descriptor, options) {
   } else if (inspected.health === "foreign-file") {
     detail = makeDetail(descriptor, "needs-review", {
       level: "warning",
-      detail: `${inspected.configPath} exists but is not owned by Clawd; Clawd will not modify it`,
+      detail: `${inspected.configPath} exists but is not owned by Orcamon; Orcamon will not modify it`,
       ...base,
       supplementary: { key: "grok_hooks", value: "foreign-file" },
     });
@@ -1959,7 +1959,7 @@ function validateCodewhaleHookEvents(descriptor, text, options) {
   if (codewhaleHooksExplicitlyDisabled(text)) {
     return makeDetail(descriptor, "not-connected", {
       level: "warning",
-      detail: "CodeWhale hooks are disabled in config.toml; Clawd will not receive hook events",
+      detail: "CodeWhale hooks are disabled in config.toml; Orcamon will not receive hook events",
       supplementary: {
         key: "codewhale_hooks",
         value: "disabled",
@@ -2160,7 +2160,7 @@ function checkKiroDirMode(descriptor, options) {
     parentDirExists: true,
     configFileExists: true,
     configPath: agentsDir,
-    detail: "No Kiro agent config contains a valid Clawd hook",
+    detail: "No Kiro agent config contains a valid Orcamon hook",
     kiroScan: scan,
   });
 }
@@ -2304,11 +2304,11 @@ function checkMinimaxPluginMode(descriptor, options) {
       configFileExists: true,
       configPath: pluginDir,
       supplementary: { key: "minimax_plugin", value: "uninspectable" },
-      detail: `${pluginDir} could not be inspected; Clawd cannot verify the plugin or repair it`,
+      detail: `${pluginDir} could not be inspected; Orcamon cannot verify the plugin or repair it`,
     });
   }
   if (!ownership.owned) {
-    // Still running Clawd's hook without a provable owner (for example a
+    // Still running Orcamon's hook without a provable owner (for example a
     // pre-release install written before the ownership marker existed): the
     // only safe recovery is a manual delete followed by Install.
     const runsClawdHook = minimaxInstall.hooksReferenceClawdHook(pluginDir, options.fs) === true;
@@ -2319,8 +2319,8 @@ function checkMinimaxPluginMode(descriptor, options) {
       configPath: pluginDir,
       supplementary: { key: "minimax_plugin", value: "foreign" },
       detail: runsClawdHook
-        ? `${pluginDir} runs Clawd's hook but Clawd cannot prove it owns the directory (${ownership.reason}); Clawd will not modify or delete it — delete it manually, then use Install`
-        : `${pluginDir} exists but is not a verifiably Clawd-managed plugin (${ownership.reason}); Clawd will not modify or delete it. Installation will refuse to write there until you remove or rename that directory`,
+        ? `${pluginDir} runs Orcamon's hook but Orcamon cannot prove it owns the directory (${ownership.reason}); Orcamon will not modify or delete it — delete it manually, then use Install`
+        : `${pluginDir} exists but is not a verifiably Orcamon-managed plugin (${ownership.reason}); Orcamon will not modify or delete it. Installation will refuse to write there until you remove or rename that directory`,
     });
   }
 
@@ -2359,7 +2359,7 @@ function checkMinimaxPluginMode(descriptor, options) {
       configFileExists: true,
       configPath: pluginDir,
       supplementary: { key: "minimax_plugin", value: "outdated" },
-      detail: `${pluginDir} Clawd plugin files are outdated or were modified (${drifted.join(", ")}); repair rewrites them`,
+      detail: `${pluginDir} Orcamon plugin files are outdated or were modified (${drifted.join(", ")}); repair rewrites them`,
     });
   }
 
@@ -2368,7 +2368,7 @@ function checkMinimaxPluginMode(descriptor, options) {
     parentDirExists: true,
     configFileExists: true,
     configPath: pluginDir,
-    detail: `${pluginDir} Clawd plugin verified (ownership marker, manifest, events, node and script paths)`,
+    detail: `${pluginDir} Orcamon plugin verified (ownership marker, manifest, events, node and script paths)`,
   });
 }
 
@@ -2606,7 +2606,7 @@ function checkOpenClawPluginMode(descriptor, options) {
       parentDirExists: true,
       configFileExists: true,
       configPath: descriptor.configPath,
-      detail: `OpenClaw config is not strict JSON; Clawd startup sync will skip direct edits (${err && err.message ? err.message : "parse failed"})`,
+      detail: `OpenClaw config is not strict JSON; Orcamon startup sync will skip direct edits (${err && err.message ? err.message : "parse failed"})`,
     });
   }
 
@@ -2616,7 +2616,7 @@ function checkOpenClawPluginMode(descriptor, options) {
       parentDirExists: true,
       configFileExists: true,
       configPath: descriptor.configPath,
-      detail: "OpenClaw config uses include directives; Clawd startup sync will not edit it directly",
+      detail: "OpenClaw config uses include directives; Orcamon startup sync will not edit it directly",
     });
   }
 
@@ -2645,7 +2645,7 @@ function checkOpenClawPluginMode(descriptor, options) {
       parentDirExists: true,
       configFileExists: true,
       configPath: descriptor.configPath,
-      detail: "OpenClaw Clawd plugin is registered but disabled",
+      detail: "OpenClaw Orcamon plugin is registered but disabled",
       openclawEntry: entry,
     });
   }
@@ -2681,7 +2681,7 @@ function readJsonIfPresent(fsImpl, filePath) {
   }
 }
 
-// Pi and OMP install the same shape: a Clawd-managed directory holding the
+// Pi and OMP install the same shape: a Orcamon-managed directory holding the
 // entry file, the core it imports next to it, and an ownership marker. The
 // integration id lives in the config mode ("pi-extension" → "pi",
 // "omp-extension" → "omp"), so one checker serves both instead of a copy per
@@ -2727,7 +2727,7 @@ function checkExtensionMode(descriptor, options) {
       configPath: standaloneBridge,
       extensionDir,
       standaloneBridge,
-      detail: `${standaloneBridge} community bridge is active; the Clawd-managed OMP extension is intentionally absent`,
+      detail: `${standaloneBridge} community bridge is active; the Orcamon-managed OMP extension is intentionally absent`,
     });
   }
 
@@ -2752,7 +2752,7 @@ function checkExtensionMode(descriptor, options) {
       extensionDir,
       markerPath,
       standaloneBridge,
-      detail: `${extensionDir} and ${standaloneBridge} are both active; Fix retires Clawd's managed copy to prevent duplicate OMP events`,
+      detail: `${extensionDir} and ${standaloneBridge} are both active; Fix retires Orcamon's managed copy to prevent duplicate OMP events`,
     });
   }
   if (!isExtensionManagedMarker(marker, integrationId)) {
@@ -2765,8 +2765,8 @@ function checkExtensionMode(descriptor, options) {
       markerPath,
       standaloneBridge,
       detail: standaloneBridge
-        ? `${extensionDir} is not Clawd-managed and ${standaloneBridge} also exists; OMP may report duplicate events`
-        : `${extensionDir} exists but is not Clawd-managed`,
+        ? `${extensionDir} is not Orcamon-managed and ${standaloneBridge} also exists; OMP may report duplicate events`
+        : `${extensionDir} exists but is not Orcamon-managed`,
     });
   }
 
@@ -2815,15 +2815,15 @@ const DSH_DOCTOR_STATUS_RANK = Object.freeze({
   ok: 0,
 });
 const DSH_DOCTOR_REVIEW_DETAILS = Object.freeze({
-  "foreign-package": "A foreign or conflicting DeepSeek Harness plugin uses the Clawd bridge package name; Clawd will not replace it",
-  "profile-entry-foreign-or-conflicting": "A foreign or conflicting DeepSeek Harness plugin uses the Clawd bridge package name; Clawd will not replace it",
+  "foreign-package": "A foreign or conflicting DeepSeek Harness plugin uses the Orcamon bridge package name; Orcamon will not replace it",
+  "profile-entry-foreign-or-conflicting": "A foreign or conflicting DeepSeek Harness plugin uses the Orcamon bridge package name; Orcamon will not replace it",
   "integrity-failed": "The managed DeepSeek Harness bridge bytes no longer match their ownership marker; inspect them manually",
   "generation-integrity-failed": "The managed DeepSeek Harness bridge bytes no longer match their ownership marker; inspect them manually",
-  "source-unavailable": "Clawd's packaged DeepSeek Harness bridge source is unavailable; repair the Clawd installation",
-  "profile-corrupt": "The DeepSeek Harness {profile} profile manifest is unreadable; Clawd will not rewrite it automatically",
-  "carrier-unavailable": "The DeepSeek Harness desktop app was not found, but its profile still has a Clawd registration; install or locate the app and Repair",
-  "desktop-unverifiable": "Clawd could not verify whether the DeepSeek Harness desktop app is installed; manual inspection is required",
-  "multiple-desktop-installs": "More than one DeepSeek Harness desktop app was found; Clawd will not guess which one to use",
+  "source-unavailable": "Orcamon's packaged DeepSeek Harness bridge source is unavailable; repair the Orcamon installation",
+  "profile-corrupt": "The DeepSeek Harness {profile} profile manifest is unreadable; Orcamon will not rewrite it automatically",
+  "carrier-unavailable": "The DeepSeek Harness desktop app was not found, but its profile still has a Orcamon registration; install or locate the app and Repair",
+  "desktop-unverifiable": "Orcamon could not verify whether the DeepSeek Harness desktop app is installed; manual inspection is required",
+  "multiple-desktop-installs": "More than one DeepSeek Harness desktop app was found; Orcamon will not guess which one to use",
 });
 const DSH_DOCTOR_NOT_APPLICABLE_DETAILS = Object.freeze({
   "web-not-used": "not used",
@@ -2865,7 +2865,7 @@ function dshSideDetail(target, status) {
       || (target.discovery && target.discovery.staticVersion)
       || "or its bridge marker";
     const range = (target.health && target.health.supportedDshRange) || "the supported range";
-    return `DeepSeek Harness ${detected} is outside ${range}; Clawd will not activate it automatically`;
+    return `DeepSeek Harness ${detected} is outside ${range}; Orcamon will not activate it automatically`;
   }
   const template = DSH_DOCTOR_REVIEW_DETAILS[target.reason];
   if (template) return template.replace("{profile}", target.profile);
@@ -3134,7 +3134,7 @@ function checkAgent(descriptor, options) {
 // command (--permission-mode), a stale legacy install — retired env-prefix
 // form (not executed on Windows), missing flag, or missing events — silently
 // means "no cues at all" for legacy sessions. Assert completeness here
-// whenever the legacy directory carries Clawd hooks, whichever target the
+// whenever the legacy directory carries Orcamon hooks, whichever target the
 // primary check judged.
 function withKimiLegacyPermissionModeSupplement(detail, descriptor, options) {
   // Never mask a primary finding — the supplement only tightens an "ok".
@@ -3153,7 +3153,7 @@ function withKimiLegacyPermissionModeSupplement(detail, descriptor, options) {
     return detail;
   }
   const commands = findKimiHookCommands(text, descriptor.marker);
-  // No Clawd hooks on legacy at all: connection status is the primary
+  // No Orcamon hooks on legacy at all: connection status is the primary
   // check's business (when legacy is active) or a deliberate non-install.
   if (!commands.length) return detail;
 
@@ -3187,18 +3187,18 @@ function withKimiLegacyPermissionModeSupplement(detail, descriptor, options) {
     ...detail,
     status: "needs-review",
     level: "warning",
-    detail: `${legacyTarget.configPath}: ${issues.join("; ")} — Fix rewrites Clawd's Kimi hooks in the current format`,
+    detail: `${legacyTarget.configPath}: ${issues.join("; ")} — Fix rewrites Orcamon's Kimi hooks in the current format`,
     supplementary: { key: "kimi_legacy_mode", value: "stale" },
     kimiLegacyConfigPath: legacyTarget.configPath,
   };
 }
 
-// Clawd installs into the ONE OMP agent directory it resolves for its own
+// Orcamon installs into the ONE OMP agent directory it resolves for its own
 // environment. A machine that also runs OMP under another profile (including
 // the default profile) therefore has sessions that load nothing from it — the
 // extension directory is per-profile.
-// Reporting a bare "verified" there is a claim Clawd cannot make, so the note
-// names the unmanaged profiles (setting OMP_PROFILE for Clawd, or re-running
+// Reporting a bare "verified" there is a claim Orcamon cannot make, so the note
+// names the unmanaged profiles (setting OMP_PROFILE for Orcamon, or re-running
 // the installer from that profile's shell, is the fix). Never masks a finding.
 function withOmpProfileNotice(detail, options) {
   if (detail.status !== "ok" && detail.status !== "manual-managed") return detail;
@@ -3211,7 +3211,7 @@ function withOmpProfileNotice(detail, options) {
   const names = unmanaged.map((entry) => entry.profile).join(", ");
   return {
     ...detail,
-    detail: `${detail.detail}; ${unmanaged.length} other OMP profile(s) are not managed here (${names}) — Clawd resolves one OMP agent directory per environment`,
+    detail: `${detail.detail}; ${unmanaged.length} other OMP profile(s) are not managed here (${names}) — Orcamon resolves one OMP agent directory per environment`,
     unmanagedOmpProfiles: unmanaged.map((entry) => entry.profile),
   };
 }

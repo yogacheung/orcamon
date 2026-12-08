@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Register the Clawd pet bridge into KiroCrew's chat lifecycle hooks.
+// Register the Orcamon pet bridge into KiroCrew's chat lifecycle hooks.
 //
 // KiroCrew stores hooks in ~/.kiro/crew/hooks.json as { "hooks": [ ... ] }.
 // Each entry fires one of four gateway events and runs a shell command with the
@@ -8,7 +8,7 @@
 // to KiroCrew gateway activity the same way it reacts to kiro-cli.
 //
 // This is idempotent: entries are matched only when they have the exact simple
-// Node + kirocrew-hook.js command shape Clawd emits. A marker substring alone
+// Node + kirocrew-hook.js command shape Orcamon emits. A marker substring alone
 // never authorizes updates or removal.
 //
 // Docs: KiroCrew "Steering files, prompts and hooks" (chat lifecycle hooks).
@@ -170,7 +170,7 @@ function acquireStoreLocks(hooksPath, options = {}) {
 function makeHookEntry(event, command) {
   return {
     id: shortId(),
-    name: `Clawd pet — ${event}`,
+    name: `Orcamon pet — ${event}`,
     event,
     matcher: "", // every tool / every message
     matcher_mode: "glob",
@@ -182,13 +182,13 @@ function makeHookEntry(event, command) {
 }
 
 /**
- * Register the Clawd bridge into KiroCrew's hooks.json.
+ * Register the Orcamon bridge into KiroCrew's hooks.json.
  * @param {object} [options]
  * @param {string} [options.hooksPath]
  * @param {string} [options.nodeBin]
  * @param {string} [options.platform]
  * @param {boolean} [options.silent]
- * @param {boolean} [options.preserveDisabled] keep existing disabled Clawd hooks disabled
+ * @param {boolean} [options.preserveDisabled] keep existing disabled Orcamon hooks disabled
  * @returns {{ added: number, updated: number, skipped: number, hooksPath: string }}
  */
 function registerKiroCrewHooks(options = {}) {
@@ -307,7 +307,7 @@ function registerKiroCrewHooks(options = {}) {
 }
 
 /**
- * Remove the Clawd bridge from KiroCrew's hooks.json.
+ * Remove the Orcamon bridge from KiroCrew's hooks.json.
  * @param {object} [options]
  * @returns {{ removed: number, changed: boolean, hooksPath: string, gatewayRunning: boolean, blocked?: string }}
  */

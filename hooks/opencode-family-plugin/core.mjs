@@ -2,7 +2,7 @@
 //
 // Shared runtime for opencode-derived hosts (opencode, mimocode, …). Runs
 // inside the host process (Bun CLI/TUI or Node-based Desktop sidecar) and forwards session/tool events to
-// the Clawd loopback server (runtime.json, then legacy 23333-23337).
+// the Orcamon loopback server (runtime.json, then legacy 23333-23337).
 //
 // This module is IMPORTED by the thin per-agent entries
 // (hooks/opencode-plugin/index.mjs, hooks/mimocode-plugin/index.mjs) and is
@@ -19,7 +19,7 @@
 //
 // Design invariants (unchanged from the original opencode plugin):
 //   - Zero dependencies (runtime fetch + Node built-ins + Bun.serve when present)
-//   - fire-and-forget: event hook never awaits the fetch, so slow/broken Clawd
+//   - fire-and-forget: event hook never awaits the fetch, so slow/broken Orcamon
 //     cannot stall the host
 //   - same-state dedup — consecutive identical states skip POST
 //   - self-healing state port discovery: cache hit skips I/O; on miss we read
@@ -39,12 +39,12 @@
 //   not be able to route them back to this machine; resolveLoopbackBaseUrl()
 //   rewrites the wildcard host to loopback per call (0.0.0.0 → 127.0.0.1,
 //   [::] → [::1]) so replies take the same 127.0.0.1 path the plugin's own
-//   Clawd POSTs use.
-//   Clawd cannot call the host's REST API directly from outside the process in
-//   either mode: the default TUI binds no listener Clawd could reach, and under
-//   `serve` / `web` Clawd neither knows the listen address nor holds the server
+//   Orcamon POSTs use.
+//   Orcamon cannot call the host's REST API directly from outside the process in
+//   either mode: the default TUI binds no listener Orcamon could reach, and under
+//   `serve` / `web` Orcamon neither knows the listen address nor holds the server
 //   password. So both modes go through a tiny loopback bridge started here:
-//   Clawd POSTs decisions to the bridge, and the bridge calls
+//   Orcamon POSTs decisions to the bridge, and the bridge calls
 //   ctx.client._client.post() — the same router that `opencode serve` exposes
 //   externally. CLI/TUI uses Bun.serve(); Desktop's Electron utilityProcess runs
 //   the sidecar under Node, so it uses node:http with the same Web Request
@@ -85,18 +85,18 @@ const CONTEXT_LIMIT_CACHE_MS = 60 * 1000;
 // _lastStatePerSession itself is intentionally unbounded.
 const MAX_CONTEXT_USAGE_ENTRIES = 1024;
 // Resume hydration reads one recent page. Bootstrap examines at most 20
-// directory-owned root sessions; it never creates Clawd lifecycle activity.
+// directory-owned root sessions; it never creates Orcamon lifecycle activity.
 const CONTEXT_HISTORY_LIMIT = 20;
 const CONTEXT_BOOTSTRAP_LIMIT = 20;
 const CONTEXT_HISTORY_TIMEOUT_MS = 2000;
 const CONTEXT_HISTORY_RETRY_MS = 30 * 1000;
 const CONTEXT_HISTORY_MAX_CONCURRENT = 4;
 // Fire-and-forget: the IIFE never blocks the event hook's return value, so a
-// generous timeout is safe. 200ms was too tight when Clawd's IPC roundtrip
+// generous timeout is safe. 200ms was too tight when Orcamon's IPC roundtrip
 // (main → renderer → main) ran under load and silently timed out.
 const POST_TIMEOUT_MS = 1000;
 // A native host reply is a completion signal for an already-forwarded
-// permission. Retry only long enough to cover a transient Clawd restart; the
+// permission. Retry only long enough to cover a transient Orcamon restart; the
 // request-scoped queue keeps every attempt behind the original asked POST.
 const PERMISSION_LIFECYCLE_MAX_ATTEMPTS = 3;
 const PERMISSION_LIFECYCLE_RETRY_DELAYS_MS = [100, 400];
@@ -158,8 +158,8 @@ export function readRuntimePort() {
 // Permission payloads contain the one-time reverse-bridge bearer token (v1)
 // and an awaited blocking decision (v2). A full port scan is acceptable for
 // state telemetry, but must never disclose either to an arbitrary listener
-// which merely copies Clawd's static response header. Pin permission delivery
-// to the runtime identity written by a live Clawd process, and require
+// which merely copies Orcamon's static response header. Pin permission delivery
+// to the runtime identity written by a live Orcamon process, and require
 // owner-only bytes on POSIX.
 export function readPermissionRuntimePort() {
   try {
@@ -219,7 +219,7 @@ const TERMINAL_NAMES_LINUX = new Set([
 const SYSTEM_BOUNDARY_WIN = new Set(["explorer.exe", "services.exe", "winlogon.exe", "svchost.exe"]);
 const SYSTEM_BOUNDARY_MAC = new Set(["launchd", "init", "systemd"]);
 const SYSTEM_BOUNDARY_LINUX = new Set(["systemd", "init"]);
-// Editor detection drives URI-scheme tab focus (code://, cursor://) in Clawd.
+// Editor detection drives URI-scheme tab focus (code://, cursor://) in Orcamon.
 // Antigravity is NOT listed here — it's treated as a plain terminal window.
 const EDITOR_MAP_WIN = { "code.exe": "code", "cursor.exe": "cursor" };
 const EDITOR_MAP_MAC = { "code": "code", "cursor": "cursor" };
@@ -293,7 +293,7 @@ function getWindowsProcessSnapshot() {
 
 // Normalize ctx.serverUrl into a string with a trailing slash. The host passes
 // a URL object in practice but we coerce defensively in case future versions
-// hand us a plain string. Trailing slash lets Clawd concat cleanly:
+// hand us a plain string. Trailing slash lets Orcamon concat cleanly:
 //   `${server_url}permission/${request_id}/reply`
 function normalizeServerUrl(raw) {
   if (!raw) return "";
@@ -321,7 +321,7 @@ function readClientBaseUrl(client) {
 // listen address, not a destination: when the host process sets HTTP_PROXY, Bun
 // routes such requests through the proxy, and neither wildcard is auto-bypassed
 // by a NO_PROXY that only lists localhost/127.0.0.1 — and the proxy may not be
-// able to route the request back here. The plugin already POSTs to Clawd over
+// able to route the request back here. The plugin already POSTs to Orcamon over
 // 127.0.0.1, so a wildcard baseUrl is rewritten to loopback per call to take
 // the same path. Every other host (including the TUI's in-process placeholder
 // `localhost`) is left untouched.
@@ -351,7 +351,7 @@ export function resolveLoopbackBaseUrl(client) {
 // reasoning, cache: { read, write } }. The host's own "Context view" shows
 // the component sum INCLUDING reasoning (cache read + write, no `total` —
 // `total` is an internal SessionV1 aggregate, never a message-token field),
-// and Clawd mirrors that exact figure. Values are coerced like
+// and Orcamon mirrors that exact figure. Values are coerced like
 // hooks/antigravity-context-usage.js (hosts may deliver JSON numbers as
 // strings). Returns null when the payload has no usable numbers.
 export function extractContextUsageUsed(tokens) {
@@ -378,7 +378,7 @@ export function extractContextUsageUsed(tokens) {
 // A managed generation under <home>/.clawd/integrations/opencode-family/<agent>/
 // homes/<configHash>/generations/<bundleHash>/opencode-family-plugin/core.mjs
 // is only "live" while its target owner record exists and points back at a
-// still-present app source marker. If Clawd is deleted/moved without cleanup,
+// still-present app source marker. If Orcamon is deleted/moved without cleanup,
 // the copied core must go inert — BEFORE the debug log is truncated, the PID
 // tree is walked, the reverse bridge is started or any event handler is
 // registered. This runs inside the host-invoked initializer, so the entry
@@ -458,7 +458,7 @@ function managedOwnerProblem(owner, agentHome, config) {
   return null;
 }
 
-// Standalone canonical identity (the copied core cannot import Clawd modules).
+// Standalone canonical identity (the copied core cannot import Orcamon modules).
 // realpath resolves aliases; failure falls back to the lexical form, which is
 // fine here because liveness already requires the marker to be a real file.
 function managedCanonicalPath(value) {
@@ -600,7 +600,7 @@ export function createOpencodeFamilyPlugin(config) {
   let _cachedPort = null;
   // Per-session last-state tracking. Keyed by sessionId so that subagent
   // sessions (spawned by the `task` tool) don't clobber the root session's
-  // dedup state. Each value is the last Clawd state sent for that session.
+  // dedup state. Each value is the last Orcamon state sent for that session.
   const _lastStatePerSession = new Map();
   // Per-session /state delivery tails. State bodies are serialized when they
   // are enqueued, then delivered in causal order for that canonical session.
@@ -617,7 +617,7 @@ export function createOpencodeFamilyPlugin(config) {
   let _lastSeenSessionId = null;
   let _reqCounter = 0;
   // Phase 3: host subtasks are full child sessions (not subtask parts). When
-  // session.created carries event.properties.info.parentID, Clawd treats the
+  // session.created carries event.properties.info.parentID, Orcamon treats the
   // child as background/headless work owned by its parent: no HUD/focus/fanout,
   // and child session.idle maps to SessionEnd instead of the root happy path.
   // Root session fallback used for legacy idle/permission association.
@@ -664,7 +664,7 @@ export function createOpencodeFamilyPlugin(config) {
   const _contextStateByInstance = new Map();
   const _contextLimitCacheByClient = new WeakMap();
   let _contextGenerationCounter = 0;
-  // Permission requests outlive the event callback: Clawd replies later over
+  // Permission requests outlive the event callback: Orcamon replies later over
   // the reverse bridge. OpenCode invokes this factory once per directory, so
   // bind each request to the exact SDK client + directory that emitted it.
   // Using the most recently initialized client here routes interleaved replies
@@ -676,7 +676,7 @@ export function createOpencodeFamilyPlugin(config) {
   const _permissionPostTailByRequestId = new Map();
   // OpenCode V2 loads one plugin instance per location and fans every event
   // out to all of them, so the same permission.asked arrives once per
-  // instance. A request must produce exactly ONE Clawd bubble: the first
+  // instance. A request must produce exactly ONE Orcamon bubble: the first
   // delivery owns it and later duplicates are dropped. Completion delivery
   // stays untouched — a duplicate permission.replied is an idempotent cleanup
   // delivery by contract (see opencode-family-bridge.test.js).
@@ -684,7 +684,7 @@ export function createOpencodeFamilyPlugin(config) {
   const PERMISSION_SEEN_LIMIT = 256;
   const _questionsById = new Map();
   const _questionSettledIds = new Set();
-  // Reverse bridge state. Set by startBridge() at plugin init. Clawd receives
+  // Reverse bridge state. Set by startBridge() at plugin init. Orcamon receives
   // _bridgeUrl + _bridgeToken with every /permission forward and POSTs back.
   let _bridgeUrl = "";
   let _bridgeTokenHex = "";
@@ -753,7 +753,7 @@ export function createOpencodeFamilyPlugin(config) {
 
   // Walks past the first terminal match to pick the OUTERMOST terminal —
   // matters for Electron terminals like Antigravity where the chain shows
-  // renderer→main and we want the main process so Clawd activates the right
+  // renderer→main and we want the main process so Orcamon activates the right
   // window. Cached after first call.
   function getStablePid() {
     if (_stablePid) return _stablePid;
@@ -963,7 +963,7 @@ export function createOpencodeFamilyPlugin(config) {
     const prevTitle = _sessionTitleById.get(sessionId);
     // OpenCode assigns a placeholder title ("New session") at creation and
     // later replaces it with the real summary-based title via session.updated.
-    // That event maps to no Clawd state, so without an explicit push the HUD
+    // That event maps to no Orcamon state, so without an explicit push the HUD
     // keeps showing the placeholder forever. Forward a title change as a
     // metadata-only POST — the server updates sessionTitle without disturbing
     // the lifecycle state (mirrors how clawd-hook statusline refreshes work).
@@ -1313,7 +1313,7 @@ export function createOpencodeFamilyPlugin(config) {
           && res.headers.get(CLAWD_METADATA_ACCEPTED_HEADER) === "1";
         debugLog(`POST[${snapshot.reqId}] ${snapshot.logTag} port=${port} status=${res.status} header=${header} metadataAccepted=${metadataAccepted} elapsed=${elapsed}ms`);
         // Port range is unprivileged so another app could answer — require the
-        // Clawd identity header before trusting the response.
+        // Orcamon identity header before trusting the response.
         if (header === CLAWD_SERVER_ID) {
           _cachedPort = port;
           try { await res.text(); } catch {}
@@ -1562,7 +1562,7 @@ export function createOpencodeFamilyPlugin(config) {
     return current;
   }
 
-  // Fire-and-forget permission forward. Clawd decides allow/deny/always in its
+  // Fire-and-forget permission forward. Orcamon decides allow/deny/always in its
   // bubble UI and replies through the reverse bridge (POST /reply with the
   // request_id + decision). The event hook never awaits this settled promise;
   // it is returned for ordering and deterministic tests only.
@@ -1759,7 +1759,7 @@ export function createOpencodeFamilyPlugin(config) {
     return body;
   }
 
-  // Clawd uses PascalCase event names matching Claude Code's hook vocabulary so
+  // Orcamon uses PascalCase event names matching Claude Code's hook vocabulary so
   // state.js transition rules (e.g. SubagentStop → working whitelist) are
   // reusable across agents.
   const TOOL_LIFECYCLE_EVENTS = new Set(["PreToolUse", "PostToolUse", "PostToolUseFailure"]);
@@ -1810,8 +1810,8 @@ export function createOpencodeFamilyPlugin(config) {
     postStateToClawd(body);
   }
 
-  // Translate a host event into a Clawd (state, eventName) pair, or null
-  // if Clawd should ignore it. Event shape (from runtime dumps):
+  // Translate a host event into a Orcamon (state, eventName) pair, or null
+  // if Orcamon should ignore it. Event shape (from runtime dumps):
   //   { type: "session.status", properties: { sessionID, status: { type } } }
   //   { type: "message.part.updated", properties: { part: { type, tool, state: { status } } } }
   function translateEvent(event) {
@@ -1859,7 +1859,7 @@ export function createOpencodeFamilyPlugin(config) {
 
       case "session.idle": {
         // Phase 3 headless: child sessions (identified by parentID in
-        // _sessionParentById) end with SessionEnd so Clawd removes them
+        // _sessionParentById) end with SessionEnd so Orcamon removes them
         // from its tracking map — no happy flash, no menu pollution.
         if (isChildSessionId(sessionId, _sessionParentById)) {
           return { state: "sleeping", event: "SessionEnd" };
@@ -2408,7 +2408,7 @@ export function createOpencodeFamilyPlugin(config) {
   // sessionID; legacy hosts may omit it, in which case we retain the existing
   // _lastSeenSessionId → _rootSessionId fallback.
   // Phase 1 dedup/state machine logic does not run for permission events — they
-  // ride a parallel channel and never translate to a Clawd state transition.
+  // ride a parallel channel and never translate to a Orcamon state transition.
   // Bound the duplicate-ask memory without deleting history: entries only
   // matter while a request is pending or shortly after it was resolved, so
   // dropping the oldest past the cap cannot resurrect a bubble.
@@ -2459,7 +2459,7 @@ export function createOpencodeFamilyPlugin(config) {
       session_id: sessionId,
       request_id: requestId,
       server_url: instance.serverUrl, // debug only, not used for replies
-      bridge_url: _bridgeUrl,         // ← Clawd POSTs decisions here
+      bridge_url: _bridgeUrl,         // ← Orcamon POSTs decisions here
       bridge_token: _bridgeTokenHex,  // ← and authenticates with this
     });
   }
@@ -2504,7 +2504,7 @@ export function createOpencodeFamilyPlugin(config) {
     }
 
     // Native resolution makes the reverse bridge target stale immediately.
-    // Delete before any network wait so a late Clawd click receives 404 and
+    // Delete before any network wait so a late Orcamon click receives 404 and
     // never calls the host SDK a second time.
     _permissionTargetByRequestId.delete(requestId);
 
@@ -2677,7 +2677,7 @@ export function createOpencodeFamilyPlugin(config) {
     }
   }
 
-  // Handle POST /reply from Clawd. Reads { request_id, reply } and forwards to
+  // Handle POST /reply from Orcamon. Reads { request_id, reply } and forwards to
   // the host via ctx.client._client.post(). The default TUI forwards in-process;
   // `serve` / `web` make this a real HTTP request to the host's listening
   // address, subject to the host process's HTTP_PROXY / NO_PROXY, so a wildcard
@@ -3026,7 +3026,7 @@ export function createOpencodeFamilyPlugin(config) {
 
           // #796: lifecycle info is the only authoritative session-directory
           // source. Capture before translate/drop because session.updated does
-          // not map to a Clawd state and info-only deleted events need its id.
+          // not map to a Orcamon state and info-only deleted events need its id.
           if (event.type === "server.instance.disposed") {
             disposeInstance(event);
             // Instance disposal is cleanup-only. Some host versions may attach
@@ -3078,7 +3078,7 @@ export function createOpencodeFamilyPlugin(config) {
           }
 
           // permission.asked rides a parallel channel and shares a request FIFO
-          // with permission.replied. Clawd replies through the reverse bridge
+          // with permission.replied. Orcamon replies through the reverse bridge
           // only when its own bubble wins the race.
           if (event.type === "permission.asked") {
             handlePermissionAsked(event, {
@@ -3094,7 +3094,7 @@ export function createOpencodeFamilyPlugin(config) {
           // hold the session-level totals. Forward as a metadata-only
           // contextUsage POST (same dedup/no-decision semantics as the
           // agents/antigravity plugin path). The event itself never maps to a
-          // Clawd state transition.
+          // Orcamon state transition.
           if (event.type === "message.updated") {
             handleContextUsageEvent(event, { client: instanceClient, instanceToken });
             return;
@@ -3159,12 +3159,12 @@ export function createOpencodeFamilyPlugin(config) {
 //   - Permission has a native evaluate hook: `ctx.permission.hook("evaluate")`
 //     runs for allow/ask rules, its callback may await external work, and it
 //     decides by mutating `event.effect`. That replaces the v1 reverse bridge
-//     entirely: on an `ask` we block on a long POST to Clawd's /permission and
+//     entirely: on an `ask` we block on a long POST to Orcamon's /permission and
 //     the decision comes back as the HTTP response body
 //     ({ decision: "allow" | "always" | "deny" }). 204 / timeout / any error
 //     leave `effect` untouched, so the host falls back to its native prompt.
 //   - Configured `allow` rules also invoke the hook — we must return WITHOUT
-//     touching the effect so Clawd never downgrades a host-approved action.
+//     touching the effect so Orcamon never downgrades a host-approved action.
 //   - The service process tree is not the user's terminal (ppid=1 daemon), so
 //     every process-derived field (source_pid, pid_chain, editor, tmux, orca)
 //     is intentionally omitted — fail-closed omission instead of wrong values.
@@ -3347,8 +3347,8 @@ export function createOpencodeFamilyPluginV2(config) {
     return data && typeof data.id === "string" && data.id ? `${data.id}\0${phase}` : null;
   }
 
-  // Translate a v2 event (type + data) into a Clawd (state, eventName) pair,
-  // or null when Clawd should ignore it. Pure so tests can lock the mapping
+  // Translate a v2 event (type + data) into a Orcamon (state, eventName) pair,
+  // or null when Orcamon should ignore it. Pure so tests can lock the mapping
   // against the evidence table in docs/investigations/opencode-v2-e1-evidence.md.
   function translateV2Event(type, data) {
     if (typeof type !== "string") return null;
@@ -4004,7 +4004,7 @@ export function createOpencodeFamilyPluginV2(config) {
     return body;
   }
 
-  // Decision contract with Clawd's v2 blocking adapter (server-route-permission
+  // Decision contract with Orcamon's v2 blocking adapter (server-route-permission
   // opencode-v2 branch): 200 + identity header + JSON { decision, message? }
   // resolves the await; every other status (including 204), identity mismatch,
   // unparseable body, timeout and transport error all mean "no decision" and
@@ -4040,7 +4040,7 @@ export function createOpencodeFamilyPluginV2(config) {
           return { decision: null };
         }
         const text = await res.text();
-        // Only a 200 carries Clawd's decision. A 403/500 body that happens to
+        // Only a 200 carries Orcamon's decision. A 403/500 body that happens to
         // contain a valid JSON decision must never be honoured — drain it and
         // treat it as no-decision so the native prompt takes over.
         if (res.status !== 200) {
@@ -4225,7 +4225,7 @@ export function createOpencodeFamilyPluginV2(config) {
 
       // Event subscription FIRST — state reporting must never wait on the
       // permission-hook registration (a host that never resolves hook() would
-      // otherwise leave Clawd blind to all v2 events).
+      // otherwise leave Orcamon blind to all v2 events).
       if (ctx && ctx.event && typeof ctx.event.subscribe === "function") {
         void (async () => {
           for await (const envelope of ctx.event.subscribe({ signal: controller.signal })) {

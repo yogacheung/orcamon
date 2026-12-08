@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd — Codex official lifecycle and permission hook.
+// Orcamon — Codex official lifecycle and permission hook.
 // Registered in ~/.codex/hooks.json by hooks/codex-install.js
 
 const crypto = require("crypto");

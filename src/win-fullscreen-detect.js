@@ -57,7 +57,7 @@ const CLASS_NAME_BUF_LEN = 256;
 
 // #1282: only add tools verified on a real machine (Snipping Tool 11.2608).
 // Validate third-party tools individually before adding them. This marker only
-// gates Clawd's topmost writes; it does not change the fullscreen verdict.
+// gates Orcamon's topmost writes; it does not change the fullscreen verdict.
 const SCREEN_CAPTURE_OVERLAY_CLASS = "xamlwindow";
 const SCREEN_CAPTURE_OVERLAY_EXES = new Set(["snippingtool.exe"]);
 const PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;

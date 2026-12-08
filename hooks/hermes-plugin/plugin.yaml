@@ -1,6 +1,6 @@
 name: orcamon
 version: "0.3.0"
-description: "Forward Hermes Agent lifecycle and tool state events to Clawd."
+description: "Forward Hermes Agent lifecycle and tool state events to Orcamon."
 author: "Orcamon"
 
 hooks:

@@ -6,11 +6,11 @@
 // pointer position while the pointer is over an X11 window, so the live X11
 // query in linux-x11-cursor.js freezes over native Wayland windows and the
 // panel. KWin knows the global position. A small QML script loaded into KWin
-// over D-Bus pushes it to Clawd's own local server:
+// over D-Bus pushes it to Orcamon's own local server:
 //
 //   KWin: Workspace.cursorPosChanged → POST 127.0.0.1:<bound port>/kwin-cursor
 //         {"x":…,"y":…} with a per-launch token header
-//   Clawd: tick.js reads getPoint() for eye follow, theme pointer payloads and
+//   Orcamon: tick.js reads getPoint() for eye follow, theme pointer payloads and
 //          idle/sleep timing, and state.js for the wake poll. Drag, menus and
 //          hover tests keep screen.getCursorScreenPoint() because a ~20/s async
 //          push would lag a drag.
@@ -20,7 +20,7 @@
 // send per SEND_INTERVAL_MS, a request timeout, exponential backoff, and a full
 // stop after MAX_FAILURES consecutive failures or any 4xx answer. KWin emits
 // cursorPosChanged only on movement, so the script also sends once on start and
-// then every HEARTBEAT_MS. Clawd uses the X11 query when no point has arrived,
+// then every HEARTBEAT_MS. Orcamon uses the X11 query when no point has arrived,
 // the heartbeat lapses, the load fails, or the script is unloaded — never just
 // because the cursor sits still.
 //
@@ -57,8 +57,8 @@ function buildKwinCursorScript({ port, token }) {
   return `import QtQuick
 import org.kde.kwin
 
-// Orcamon: pushes the global cursor to Clawd's local server for eye
-// follow. Loaded and unloaded by Clawd as "${PLUGIN_NAME}".
+// Orcamon: pushes the global cursor to Orcamon's local server for eye
+// follow. Loaded and unloaded by Orcamon as "${PLUGIN_NAME}".
 Item {
     id: root
     readonly property string endpoint: "http://127.0.0.1:${port}${ROUTE}"
@@ -108,7 +108,7 @@ Item {
             schedule();
             return;
         }
-        // 4xx: wrong token (a newer Clawd took over), no such route, or a
+        // 4xx: wrong token (a newer Orcamon took over), no such route, or a
         // rejected request. Retrying cannot help.
         if (status >= 400 && status < 500) return stop();
         failures += 1;
@@ -247,7 +247,7 @@ function createKwinCursorBridge(options = {}) {
   }
 
   // Always unload by plugin name first: a script left behind by a crashed or
-  // killed Clawd would otherwise keep running beside the new one.
+  // killed Orcamon would otherwise keep running beside the new one.
   function load() {
     const myGeneration = ++generation;
     token = crypto.randomBytes(16).toString("hex");
@@ -314,7 +314,7 @@ function createKwinCursorBridge(options = {}) {
   }
 
   // Startup cleanup when the bridge stays off: a script left behind by a
-  // crashed Clawd would keep posting (and be refused) until it stops itself.
+  // crashed Orcamon would keep posting (and be refused) until it stops itself.
   function unloadStale() {
     if (wanted) return queue;
     return enqueue(unload);

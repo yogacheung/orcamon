@@ -117,7 +117,7 @@ function shouldBypassCCBubble(ctx, interaction, agentId) {
 // surfaces that as source:"subagent". When the per-agent subagent sub-gate is
 // off, dropping the HTTP connection lets CC fall back to its native flow
 // (terminal chat prompt, or the background-subagent auto-deny) exactly as if
-// Clawd weren't installed — never answer allow/deny on the user's behalf.
+// Orcamon weren't installed — never answer allow/deny on the user's behalf.
 // ExitPlanMode / AskUserQuestion stay exempt for the same reason they're
 // exempt from shouldBypassCCBubble above.
 function shouldBypassCCSubagentBubble(ctx, interaction, agentId, hookIdentity) {
@@ -180,7 +180,7 @@ function shouldInterceptCodexPermission(ctx, data, codexProfile) {
 
 // Auto hands remote and WSL requests back to Codex because their transcript is
 // not readable here. When the user's global automation would allow such a
-// request on the spot, Clawd answers it instead, as Intercept did before Auto
+// request on the spot, Orcamon answers it instead, as Intercept did before Auto
 // (#1186). For shell/file tools only the `nonlocal` route reason qualifies; a
 // local automatic reviewer chosen in Codex stays in charge. Ordinary
 // namespaced MCP tools follow the same rule when the wire request is nonlocal,
@@ -994,7 +994,7 @@ function handlePermissionPost(req, res, options) {
         // The v2 plugin (hooks/opencode-plugin-v2/, `plugins` config key) no
         // longer uses the reverse bridge: its permission evaluate hook blocks
         // on this very request, and the decision IS the response body
-        // ({ decision: "allow" | "always" | "deny" }). Every "Clawd stays out"
+        // ({ decision: "allow" | "always" | "deny" }). Every "Orcamon stays out"
         // path answers 204 no-decision — the hook leaves the effect untouched
         // and opencode's native ask UI takes over. DND therefore needs no
         // special bridge routing here (unlike the v1 fire-and-forget flow
@@ -1049,7 +1049,7 @@ function handlePermissionPost(req, res, options) {
           }
 
           // Per-family sub-gate (e.g. permissionsEnabled=false for opencode)
-          // keeps Clawd fully out of the loop, including remote channels.
+          // keeps Orcamon fully out of the loop, including remote channels.
           const v2SubGateBypass = shouldBypassFamilyBubble(ctx, agentId);
           if (v2SubGateBypass) {
             recordRequestHookEvent.accepted();
@@ -1250,7 +1250,7 @@ function handlePermissionPost(req, res, options) {
         ctx.permLog(`${agentId} perm: tool=${toolName} session=${sessionId} req=${requestId} bridge=${bridgeUrl} always=${alwaysCandidates.length}`);
 
         // bridge_url/bridge_token are required — this is the reverse
-        // channel Clawd uses to send the decision back to the plugin,
+        // channel Orcamon uses to send the decision back to the plugin,
         // which then calls the host's in-process Hono route. Without it
         // we have no way to resolve the pending permission.
         if (!requestId || !bridgeUrl || !bridgeToken) {
@@ -1399,7 +1399,7 @@ function handlePermissionPost(req, res, options) {
       }
 
       // ── Antigravity CLI PreToolUse branch (state-only after D2 decision) ──
-      // Clawd intentionally does NOT show a permission bubble for agy. If a
+      // Orcamon intentionally does NOT show a permission bubble for agy. If a
       // stray PreToolUse request arrives anyway (legacy hooks.json entry, user
       // manually re-registered the hook, or auto-sync was skipped), respond
       // with 204 so the hook prints `decision:"ask"` and agy's own 5-option
@@ -1788,7 +1788,7 @@ function handlePermissionPost(req, res, options) {
 
       // ── Qwen Code PermissionRequest branch ──
       // Qwen command hooks treat empty/no-decision output as "show native
-      // permission prompt". Keep every fallback as 204/no-decision so Clawd
+      // permission prompt". Keep every fallback as 204/no-decision so Orcamon
       // never denies tools on cleanup or disabled bubble paths.
       if (agentId === "qwen-code") {
         const toolName = typeof data.tool_name === "string" && data.tool_name ? data.tool_name : "Unknown";
@@ -1932,7 +1932,7 @@ function handlePermissionPost(req, res, options) {
       // the native permission flow" and honors hookSpecificOutput decisions
       // (minimal union derived from ZCode 3.5.x's strict output schema;
       // end-to-end Allow/Deny verified on macOS ZCode 3.8.1). Keep every
-      // fallback 204/no-decision so Clawd never denies tools on cleanup or
+      // fallback 204/no-decision so Orcamon never denies tools on cleanup or
       // disabled bubble paths (same contract as qwen).
       if (agentId === "zcode") {
         const toolName = typeof data.tool_name === "string" && data.tool_name ? data.tool_name : "Unknown";
@@ -2015,7 +2015,7 @@ function handlePermissionPost(req, res, options) {
         // Split the two off-switches: "permission bubbles disabled" only means
         // no desktop window — Telegram/Feishu remote approval must stay alive
         // (same contract as the CC and DSH branches). "zcode bubbles disabled"
-        // (the per-agent gate) is the stronger opt-out that keeps Clawd fully
+        // (the per-agent gate) is the stronger opt-out that keeps Orcamon fully
         // out of ZCode's loop, including remote channels.
         const agentGateOff = typeof ctx.isAgentPermissionsEnabled === "function"
           && !ctx.isAgentPermissionsEnabled("zcode");
@@ -2198,7 +2198,7 @@ function handlePermissionPost(req, res, options) {
 
       // ── Copilot CLI PermissionRequest branch ──
       // Copilot command hooks treat empty stdout + exit 0 as "no decision,
-      // continue native flow" (Phase 0 §3, locked). Every Clawd path here
+      // continue native flow" (Phase 0 §3, locked). Every Orcamon path here
       // either resolves through the bubble or returns 204 so the hook
       // emits empty stdout and lets Copilot's native menu run. We must
       // NOT route Copilot through the Claude/CodeBuddy branch below,
@@ -2349,10 +2349,10 @@ function handlePermissionPost(req, res, options) {
       }
 
       // ── Pi extension legacy PermissionRequest branch ──
-      // Pi is state-only in Clawd. Current extensions never POST /permission.
+      // Pi is state-only in Orcamon. Current extensions never POST /permission.
       // A pre-state-only managed extension may still be loaded in an existing
       // Pi process, so return "allow" to preserve Pi's native YOLO behavior
-      // instead of turning Clawd fallback into a terminal confirmation prompt.
+      // instead of turning Orcamon fallback into a terminal confirmation prompt.
       if (agentId === "pi") {
         const toolName = typeof data.tool_name === "string" && data.tool_name ? data.tool_name : "unknown";
         if (ctx.doNotDisturb) {
@@ -2369,7 +2369,7 @@ function handlePermissionPost(req, res, options) {
 
       // ── DeepSeek Harness branch ──
       // Blocking HTTP. The in-process DSH plugin awaits this response inside
-      // approval/request. A 204 means no Clawd decision; the plugin calls
+      // approval/request. A 204 means no Orcamon decision; the plugin calls
       // next() so DSH's downstream web answerer remains authoritative.
       if (agentId === "deepseek-harness") {
         const toolName = typeof data.tool_name === "string" && data.tool_name.trim()
@@ -2848,7 +2848,7 @@ function handlePermissionPost(req, res, options) {
       const toolInputFingerprint = buildToolInputFingerprint(rawInput);
       const sessionIdentity = resolvePermissionSession(data.session_id, "default");
       const sessionId = sessionIdentity.sessionId;
-      // Tag the permEntry with the source agent. Clawd's HTTP permission
+      // Tag the permEntry with the source agent. Orcamon's HTTP permission
       // path is shared between Claude Code and codebuddy (both set
       // capabilities.permissionApproval=true and POST here). Stamping lets
       // dismissPermissionsByAgent() clean up the right ones when the user
@@ -2947,7 +2947,7 @@ function handlePermissionPost(req, res, options) {
         // "Permission bubbles disabled" (the global/local toggle) only means
         // no desktop window — it must not also drop Telegram remote approval.
         // "<agent> bubbles disabled" is the per-agent gate (isAgentPermissionsEnabled),
-        // a stronger opt-out that keeps Clawd fully out of that agent's loop —
+        // a stronger opt-out that keeps Orcamon fully out of that agent's loop —
         // including remote channels — so it is checked first and falls straight
         // back to the native chat prompt even when the global toggle is also off.
         const agentGateOff = typeof ctx.isAgentPermissionsEnabled === "function"

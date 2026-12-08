@@ -1241,7 +1241,7 @@ class FeishuApprovalClient {
     this.idType = options.idType || "open_id";
     this.platform = normalizePlatform(options.platform);
     // Dynamic language source (same contract as the Telegram runner): the
-    // translator reads it per call, so switching Clawd's language re-renders
+    // translator reads it per call, so switching Orcamon's language re-renders
     // later cards without rebuilding the client or dropping the WS connection.
     this.t = createTranslator(typeof options.getLang === "function" ? options.getLang : () => "en");
     this.lark = options.lark || null;

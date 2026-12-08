@@ -23,7 +23,7 @@ const path = require("path");
 //   `[["/abs/opencode-plugin", "/b"]]` ("Expected object, got \"/b\"").
 // So a supported tuple is exactly a length-2 array whose first item is a
 // string and whose second item is a plain object. Anything else is malformed
-// (and the host itself refuses the config), never a Clawd candidate.
+// (and the host itself refuses the config), never a Orcamon candidate.
 function isPlainOptionsObject(value) {
   return !!value && typeof value === "object" && !Array.isArray(value);
 }
@@ -55,7 +55,7 @@ function parseEntry(rawEntry) {
   }
   if (Array.isArray(rawEntry)) {
     // Only a length-2 tuple whose first item is a string and whose second item
-    // is a plain object is a valid Clawd candidate (1.18.31 contract above).
+    // is a plain object is a valid Orcamon candidate (1.18.31 contract above).
     // Anything else is third-party / malformed and stays untouched.
     if (rawEntry.length === 2 && typeof rawEntry[0] === "string" && isPlainOptionsObject(rawEntry[1])) {
       return {
@@ -102,7 +102,7 @@ function describeRemediation(entry, candidatePath) {
     steps: [
       `Open ${candidatePath}.`,
       `In the top-level "plugin" array, remove or replace element ${entry.index}: ${literal}.`,
-      "Replace it with the managed Clawd plugin path shown by Doctor/Install, then re-run Repair.",
+      "Replace it with the managed Orcamon plugin path shown by Doctor/Install, then re-run Repair.",
     ],
   };
 }
@@ -206,7 +206,7 @@ function classifyPluginEntries(pluginArray, ctx) {
       } else if (basenameMatches) {
         entries.push({ ...item, category: "unknown", canonical, reason: "ambiguous-missing-basename" });
       } else {
-        // A missing absolute path with no Clawd identity evidence is not ours
+        // A missing absolute path with no Orcamon identity evidence is not ours
         // to guess about — preserve it like any foreign entry.
         entries.push({ ...item, category: "foreign", canonical, reason: "missing-no-identity" });
       }

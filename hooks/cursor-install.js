@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd Cursor Agent hooks into ~/.cursor/hooks.json (marker-scoped, idempotent)
+// Merge Orcamon Cursor Agent hooks into ~/.cursor/hooks.json (marker-scoped, idempotent)
 
 const fs = require("fs");
 const path = require("path");
@@ -286,7 +286,7 @@ function cursorHooksChangedResult(hooksPath, counters = {}) {
 }
 
 /**
- * Register Clawd hooks into ~/.cursor/hooks.json
+ * Register Orcamon hooks into ~/.cursor/hooks.json
  * @param {object} [options]
  * @param {boolean} [options.silent]
  * @param {string} [options.hooksPath]

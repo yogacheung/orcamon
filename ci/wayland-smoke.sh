@@ -189,7 +189,7 @@ dump_diagnostics() {
   for pid in $(owned_pids); do
     ps -o pid,ppid,pgid,sid,stat,etime,args -p "$pid" 2>/dev/null || true
   done
-  note "diagnostics: Clawd/AppImage processes"
+  note "diagnostics: Orcamon/AppImage processes"
   ps ax -o pid,ppid,pgid,sid,stat,etime,args |
     grep -iE 'clawd|\.mount_|AppImage|relauncher' |
     grep -v grep || true
@@ -259,7 +259,7 @@ launch_app() {
 }
 
 chmod +x "$APPIMAGE"
-server_ports_clear || fail "a Clawd state port was occupied before launch"
+server_ports_clear || fail "a Orcamon state port was occupied before launch"
 
 note "starting isolated weston (headless) + Xwayland"
 weston --backend=headless --xwayland --socket="$WAYLAND_SOCKET" \
@@ -301,7 +301,7 @@ case "$SCENARIO" in
     poll 90 state_ok || fail "manual X11: state server from runtime.json never answered"
     kill -0 "$APP_LAUNCH_PID" 2>/dev/null || fail "manual X11: launch process died"
     poll 60 has_x11_browser || fail "manual X11: no browser with --ozone-platform=x11"
-    poll 60 x_has_clawd || fail "manual X11: no Clawd client/window on the X server"
+    poll 60 x_has_clawd || fail "manual X11: no Orcamon client/window on the X server"
     grep -q "$RELAUNCH_MARK" "$ARTIFACT_DIR/app.log" &&
       fail "manual X11 triggered the automatic relaunch"
     ok "manual X11 boots healthy with an X client window and no relaunch"
@@ -350,7 +350,7 @@ PY
       fail "replacement logs did not flow back to the launching terminal"
     ok "replacement logs are inherited"
     poll 60 x_has_clawd ||
-      fail "replacement has no Clawd client/window on the X server"
+      fail "replacement has no Orcamon client/window on the X server"
     ok "replacement window is an XWayland client"
 
     sleep 5
@@ -477,7 +477,7 @@ NODE
     ok "exactly the 15 core+versioned commands share one persistent generation"
 
     kill_owned_processes
-    poll 15 server_ports_clear || fail "Clawd state port remained occupied after teardown"
+    poll 15 server_ports_clear || fail "Orcamon state port remained occupied after teardown"
     poll 15 test ! -d "$MOUNT_DIR" || fail "this launch's FUSE mount $MOUNT_DIR survived teardown"
     ok "this launch's FUSE mount is gone"
 
@@ -503,5 +503,5 @@ if(!m){process.exit(1)}process.stdout.write(m[1]);
 esac
 
 kill_owned_processes
-poll 15 server_ports_clear || fail "Clawd state port remained occupied after teardown"
+poll 15 server_ports_clear || fail "Orcamon state port remained occupied after teardown"
 note "ALL $PASS CHECKS PASSED"

@@ -2,7 +2,7 @@
 "use strict";
 
 /**
- * validate-theme.js — CLI tool to validate a Clawd theme before distribution.
+ * validate-theme.js — CLI tool to validate a Orcamon theme before distribution.
  *
  * Usage:
  *   node scripts/validate-theme.js <theme-dir>
@@ -490,7 +490,7 @@ for (const groupName of ["workingTiers", "jugglingTiers"]) {
     if (Array.isArray(tier.files) && typeof tier.file === "string" && tier.file) {
       warn(
         tier.files.includes(tier.file),
-        `${groupName}[${index}]: "file" is ignored next to "files" (only older Clawd builds read it); list it in "files" too`
+        `${groupName}[${index}]: "file" is ignored next to "files" (only older Orcamon builds read it); list it in "files" too`
       );
     }
   });

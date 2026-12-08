@@ -993,7 +993,7 @@ function createOfficialThemeMain(options = {}) {
 
     if (active) {
       // Reuse the exact runtime selection helper as setThemeSelection: activate
-      // the user's saved Clawd variant with its saved override map, then commit
+      // the user's saved Orcamon variant with its saved override map, then commit
       // the resolved fallback variant. No duplicated variant/override logic and
       // no recursive controller call (we already hold the shared `theme` lock).
       if (!selectTheme) {

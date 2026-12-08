@@ -148,7 +148,7 @@ function createSettingsController({
       readFailure: true,
       message:
         `Cannot ${operation}: the preferences file could not be read. ` +
-        "Fix access to the file and restart Clawd before changing settings.",
+        "Fix access to the file and restart Orcamon before changing settings.",
     };
   }
 

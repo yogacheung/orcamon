@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd Desktop Pet — Claude Code Hook Script
+// Orcamon Desktop Pet — Claude Code Hook Script
 // Usage: node clawd-hook.js <event_name>
 // Reads stdin JSON from Claude Code for session_id
 
@@ -40,7 +40,7 @@ const API_ERROR_TYPES = new Set([
   "max_output_tokens",
 ]);
 const SESSION_TITLE_CONTROL_RE = /[\u0000-\u001F\u007F-\u009F]+/g;
-// Claude Code reports its launcher in CLAUDE_CODE_ENTRYPOINT. Clawd only
+// Claude Code reports its launcher in CLAUDE_CODE_ENTRYPOINT. Orcamon only
 // forwards a small opaque token; the server decides what it means. The same
 // allowlist lives in src/server-route-state.js — keep the two in sync.
 const CLAUDE_ENTRYPOINT_MAX_LENGTH = 64;
@@ -608,7 +608,7 @@ function isClaudeHeadlessCommandLine(cmdline) {
 function applyAgentPidFields(body, agentPid, headless) {
   if (!agentPid) return;
   body.agent_pid = agentPid;
-  body.claude_pid = agentPid; // backward compat with older Clawd versions
+  body.claude_pid = agentPid; // backward compat with older Orcamon versions
   if (headless === true) body.headless = true;
 }
 
@@ -727,7 +727,7 @@ function buildStateBody(event, payload, resolve, options = {}) {
   // Claude CLI launched inside Cursor's terminal must remain Claude Code.
   body.agent_id = resolveReportingAgentId(payload);
   // Claude-compatible command-hook payloads use agent_id/agent_type for
-  // subagent provenance. Keep the public Clawd agent_id canonical, but preserve
+  // subagent provenance. Keep the public Orcamon agent_id canonical, but preserve
   // that identity separately so a SubagentStop/PostToolUse event can settle
   // only the matching subagent's pending permission.
   const reportedSubagentId = typeof payload.agent_id === "string"
@@ -785,7 +785,7 @@ function buildStateBody(event, payload, resolve, options = {}) {
     if (testResult) body.test_result = testResult;
   }
   // #1326: Claude Desktop's end-of-turn question box (mcp__ccd_turn__wrap_up)
-  // never reaches PermissionRequest, so PreToolUse is the only place Clawd can
+  // never reaches PermissionRequest, so PreToolUse is the only place Orcamon can
   // see the question. Forward it (capped) for this one tool only; every other
   // tool keeps sending just the fingerprint above.
   if (event === "PreToolUse") {
@@ -845,7 +845,7 @@ function buildStateBody(event, payload, resolve, options = {}) {
   // shells, cron wakeups or an exact typed one-shot subagent is not a real turn
   // completion. Forward only counts + the boolean — never task ids, status,
   // command or description text — so state.js can suppress the celebration
-  // without leaking background-task details into Clawd state.
+  // without leaking background-task details into Orcamon state.
   //
   // Presence of background_subagents_count is meaningful: an omitted field
   // means this Claude payload had no usable background_tasks snapshot, while 0
@@ -992,8 +992,8 @@ function main() {
       attachStdinDiag(body, stdinRead);
       // Completion events (Stop) fire the happy animation, are low-frequency,
       // and matter more than a few ms of latency. Give them a generous POST
-      // timeout so a momentarily slow (but alive) Clawd still receives them;
-      // connection-refused (Clawd not running) still fails instantly, so an
+      // timeout so a momentarily slow (but alive) Orcamon still receives them;
+      // connection-refused (Orcamon not running) still fails instantly, so an
       // idle machine is never penalized. High-frequency events keep 100ms so
       // they never stall the agent.
       const isCompletionEvent = body.event === "Stop";
@@ -1002,7 +1002,7 @@ function main() {
       // the server's /state cap and trigger a headerless 413 (read back as
       // posted=false, dropping the happy completion). hooks/state-payload-size.js.
       const fitted = fitStateBodyToByteBudget(body);
-      // Persist the real session evidence before POST. If Clawd is restarting,
+      // Persist the real session evidence before POST. If Orcamon is restarting,
       // the HTTP request may fail but the next process can still recover the
       // same session id and last sustained state. This is best-effort and never
       // changes the hook's stdout or exit contract.

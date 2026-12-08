@@ -71,7 +71,7 @@ body:
     id: last-known-working
     attributes:
       label: "Last known working version"
-      description: "Optional. If this is a regression, provide the last Clawd version or commit where it worked."
+      description: "Optional. If this is a regression, provide the last Orcamon version or commit where it worked."
 
   - type: textarea
     id: evidence

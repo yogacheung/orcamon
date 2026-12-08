@@ -19,8 +19,8 @@
 //               registration is deferred until a later probe succeeds.
 //
 // Probing order mirrors hooks/pi-install.js: try the bare command first (a
-// terminal-launched Clawd has the user's PATH), then a login shell so a
-// GUI-launched Clawd still sees the user's real PATH; Windows walks PATH
+// terminal-launched Orcamon has the user's PATH), then a login shell so a
+// GUI-launched Orcamon still sees the user's real PATH; Windows walks PATH
 // directly because `where` prints OEM-encoded paths that UTF-8 corrupts.
 // Only Node builtins — this module must stay dep-free.
 

@@ -66,13 +66,13 @@ Machine translation is fine as a starting point, but please read through the res
 
 ## Agent integrations
 
-Clawd learns what an AI coding tool is doing through hooks, log polling, plugins, or extensions. Each supported tool has an adapter in `agents/` and an installer in `hooks/` (for example `agents/codex.js` and `hooks/codex-install.js`).
+Orcamon learns what an AI coding tool is doing through hooks, log polling, plugins, or extensions. Each supported tool has an adapter in `agents/` and an installer in `hooks/` (for example `agents/codex.js` and `hooks/codex-install.js`).
 
 Before adding a tool:
 
 - Check `docs/guides/custom-agent-http.md`. If the tool can send HTTP state events, registering it as a custom HTTP agent may be enough and needs no code in this repository.
 - Open an integration issue describing how the tool exposes its state (hooks, logs, a plugin API). Link to the tool's docs.
-- Read `docs/project/agent-runtime-architecture.md` for the module boundaries, and `AGENTS.md` for the install, enable, and uninstall rules every integration must follow. In short: a new install must not touch configuration the user did not ask Clawd to manage, and uninstall must remove only what Clawd added.
+- Read `docs/project/agent-runtime-architecture.md` for the module boundaries, and `AGENTS.md` for the install, enable, and uninstall rules every integration must follow. In short: a new install must not touch configuration the user did not ask Orcamon to manage, and uninstall must remove only what Orcamon added.
 
 A new integration PR normally includes the adapter, the installer and uninstaller, tests under `test/`, a setup guide under `docs/guides/`, and the tool added to the lists in `AGENTS.md`, the README "Supported Agents" line, and `docs/guides/supported-agents.md`.
 
@@ -95,7 +95,7 @@ The built-in IDs (`clawd`, `calico`, `cloudling`), official downloadable IDs (`h
    - **Validation** — the checks you actually ran and their results. Say plainly what you did not test. For UI changes, add a screenshot or a short recording.
    - **Scope control** — what the PR deliberately does not do.
 5. Remove tokens, credentials, private prompts, and personal data from logs, screenshots, and recordings before posting them.
-6. Expect questions. Reviews here are thorough because Clawd writes into other tools' configuration; a follow-up commit on the same branch is the normal way to respond.
+6. Expect questions. Reviews here are thorough because Orcamon writes into other tools' configuration; a follow-up commit on the same branch is the normal way to respond.
 
 Using an AI coding agent to write the change is fine, and common here. What matters is that you ran the result, understood it, and described the validation honestly. A PR whose description was generated but never checked will be sent back.
 

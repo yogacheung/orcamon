@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Clawd — WorkBuddy hook (stdin JSON with hook_event_name; stdout JSON for gating hooks)
+// Orcamon — WorkBuddy hook (stdin JSON with hook_event_name; stdout JSON for gating hooks)
 // Registered in the active WorkBuddy settings.json by hooks/workbuddy-install.js
 // WorkBuddy uses Claude Code-compatible hook format with identical event names.
 
 const { postStateToRunningServer, readHostPrefix } = require("./server-config");
 const { createPidResolver, readStdinJson, getPlatformConfig, applyOrcaPaneKey } = require("./shared-process");
 
-// WorkBuddy hook event → { state, event } for the Clawd state machine
+// WorkBuddy hook event → { state, event } for the Orcamon state machine
 const HOOK_MAP = {
   SessionStart:     { state: "idle",         event: "SessionStart" },
   SessionEnd:       { state: "sleeping",     event: "SessionEnd" },
@@ -141,7 +141,7 @@ const SESSION_TITLE_MAX = 60;
 // Check the complete fallback line before truncating it (same policy as Claude).
 const PROMPT_TITLE_SECRET_RE = /\b(api[_-]?key|authorization|bearer|password|passwd|private[_-]?key|secret|token)\b|sk-[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|[A-Za-z0-9+/=_-]{32,}/i;
 
-// Derive the session title Clawd shows in the HUD. Without it the HUD falls
+// Derive the session title Orcamon shows in the HUD. Without it the HUD falls
 // back to the agent label ("WorkBuddy") and two same-session bubbles can't be
 // told apart (#648). Only high-quality sources are used — we deliberately do
 // NOT fall back to cwd/session_id: the server already resolves
@@ -178,10 +178,10 @@ function deriveSessionTitle(hookName, payload) {
 // which is invalid JSON and logs an error on every hook invocation.
 const SAFETY_TIMEOUT_MS = 800;
 // Once stdout has been answered, the 800ms guard above has served its purpose.
-// The fire-and-forget POST to Clawd still needs the process alive to leave the
+// The fire-and-forget POST to Orcamon still needs the process alive to leave the
 // socket: on Windows the synchronous process-tree snapshot alone takes ~1.5s,
 // so an overdue safety timer firing right after the walk would process.exit()
-// before the POST completed and the session state would never reach Clawd
+// before the POST completed and the session state would never reach Orcamon
 // (pet never reacts even though hooks fire). After answering stdout we re-arm
 // a generous backstop whose only job is to reap a truly hung process; the
 // POST's own 100ms timeout settles the normal path in well under that.
@@ -194,7 +194,7 @@ let safetyTimer = null;
 
 // Write the stdout response exactly once. Kept separate from process exit so the
 // hook can answer WorkBuddy immediately yet still let the fire-and-forget POST
-// to Clawd leave the process before it exits.
+// to Orcamon leave the process before it exits.
 function writeStdoutOnce(outLine) {
   if (_wrote) return;
   _wrote = true;

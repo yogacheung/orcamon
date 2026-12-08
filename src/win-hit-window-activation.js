@@ -2,7 +2,7 @@
 
 // Electron's BrowserWindow.setFocusable(false) calls Focus(false) on Windows.
 // That deactivates whichever application currently owns the foreground, so
-// using it when a fullscreen game/video is detected makes Clawd itself take
+// using it when a fullscreen game/video is detected makes Orcamon itself take
 // foreground. Keep Electron non-focusability fixed for the window's lifetime,
 // toggle only WS_EX_NOACTIVATE, and intercept WM_MOUSEACTIVATE so Chromium uses
 // MA_NOACTIVATE instead of eating the click with MA_NOACTIVATEANDEAT.

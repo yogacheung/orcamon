@@ -190,7 +190,7 @@ function formatSuccess(result) {
     "  1. Edit theme.json metadata and file mappings",
     "  2. Replace assets/idle-follow.svg and add your own assets/",
     `  3. Validate with: node scripts/validate-theme.js ${result.targetDir}`,
-    "  4. Restart Clawd and select the theme from Settings -> Theme",
+    "  4. Restart Orcamon and select the theme from Settings -> Theme",
   ].join("\n");
 }
 

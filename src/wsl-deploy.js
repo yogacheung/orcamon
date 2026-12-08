@@ -399,7 +399,7 @@ async function deployHermesToWsl(distro, hooksDir, entries, options, emit) {
         );
         const connectivity = parseConnectivityProbe(probeResult && probeResult.stdout);
         if (connectivity.reachable === true) emit("verify-connectivity", "ok", null, { port: connectivity.port });
-        else if (connectivity.reachable === false) emit("verify-connectivity", "warn", "Clawd HTTP server unreachable from WSL (NAT networking?)");
+        else if (connectivity.reachable === false) emit("verify-connectivity", "warn", "Orcamon HTTP server unreachable from WSL (NAT networking?)");
         else emit("verify-connectivity", "skip", (probeResult && probeResult.stderr) || null);
 
         operation = {
@@ -470,7 +470,7 @@ async function deployPersistentToWsl(distro, agentId, installScript, entries, op
   );
   const connectivity = parseConnectivityProbe(probeResult && probeResult.stdout);
   if (connectivity.reachable === true) emit("verify-connectivity", "ok", null, { port: connectivity.port });
-  else if (connectivity.reachable === false) emit("verify-connectivity", "warn", "Clawd HTTP server unreachable from WSL (NAT networking?)");
+  else if (connectivity.reachable === false) emit("verify-connectivity", "warn", "Orcamon HTTP server unreachable from WSL (NAT networking?)");
   else emit("verify-connectivity", "skip", (probeResult && probeResult.stderr) || null);
 
   return {
@@ -491,7 +491,7 @@ async function deployToWsl(distro, options = {}) {
   const localPort = normalizeLocalPort(options.localServerPort);
   if (localPort && !SERVER_PORTS.includes(localPort)) {
     return { ok: false, step: "dynamic-local-port", message:
-      `Clawd is listening on dynamic port ${localPort}. WSL integrations with a separate Linux home cannot read the Windows runtime file and only discover ports 23333–23337. Pair cannot connect in this mode; this is a port-discovery limitation, not a NAT setting error.` };
+      `Orcamon is listening on dynamic port ${localPort}. WSL integrations with a separate Linux home cannot read the Windows runtime file and only discover ports 23333–23337. Pair cannot connect in this mode; this is a port-discovery limitation, not a NAT setting error.` };
   }
   const agentId = options.agentId || "claude-code";
   const installScript = getInstallScript(agentId);

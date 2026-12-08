@@ -2,10 +2,10 @@
 
 [Back to setup guide](setup-guide.md)
 
-Slack notifications are **one-way**. Clawd posts to a Slack channel when a
+Slack notifications are **one-way**. Orcamon posts to a Slack channel when a
 session finishes, when one ends with an error, and when a tool needs approval —
 but Slack cannot send a decision back. Every Allow or Deny still happens in
-Clawd: in the desktop bubble, or in an interactive remote channel such as
+Orcamon: in the desktop bubble, or in an interactive remote channel such as
 Telegram or Feishu.
 
 That is the difference from [Telegram Approval](telegram-approval.md) and
@@ -37,7 +37,7 @@ project folder and session display tag. For a permission/question it contains
 only the icon, card type and subject. It does **not** contain assistant output,
 permission detail, question options, host, or raw/canonical session ids.
 
-Clawd redacts recognisable secrets before sending — provider token prefixes,
+Orcamon redacts recognisable secrets before sending — provider token prefixes,
 `Authorization` headers, secret-named `key=value` pairs, and Slack webhook URLs.
 That is a **best-effort safety net, not a scanner**: it matches shapes that are
 almost always secrets and deliberately does not chase completeness, because a
@@ -61,7 +61,7 @@ Each has its own switch.
 
 A permission message is only posted once the request genuinely needs a human. If
 permission automation (*auto-tools* or *unattended*) or a session-scoped "always
-allow" resolves it, Clawd stays silent — an auto-approved tool call must never
+allow" resolves it, Orcamon stays silent — an auto-approved tool call must never
 produce an "approval needed" ping for something you never had to act on.
 
 ### The two shapes a permission message takes
@@ -76,7 +76,7 @@ request: it carries no allow/deny decision, and the approval summary builder can
 never find a description for one, so it used to arrive as "No description
 available" with the questions missing entirely.
 
-For a desktop request Clawd waits until the permission card has actually rendered
+For a desktop request Orcamon waits until the permission card has actually rendered
 before posting to Slack. If the bubble cannot be created, loaded, or shown, no
 misleading "answer in the desktop app" notification is sent. Remote-only entries
 are announced only after a remote approval client has delivered the actionable
@@ -84,7 +84,7 @@ approval card.
 
 The permission route accepts at most five questions and five options per
 question. Ambiguous or over-count payloads are handed back to the agent's native
-UI instead of being partially answerable in Clawd. For accepted payloads, Slack
+UI instead of being partially answerable in Orcamon. For accepted payloads, Slack
 renders each question in its own bounded section and clamps each text field and
 complete option line. The formatter also keeps the same count caps for defensive
 legacy/direct calls and adds a "+N more" marker if such a caller supplies extra
@@ -96,7 +96,7 @@ DND **suppresses permission messages but not completion messages**, and that is
 deliberate.
 
 DND's job is to stop things that demand action from interrupting you. A
-permission request is dropped at the HTTP route, before Clawd ever announces it,
+permission request is dropped at the HTTP route, before Orcamon ever announces it,
 so no Slack card is posted and the agent falls back to its own terminal prompt.
 A completion notification demands nothing — it is the "walk away and come back
 when it's done" signal, which is the reason to leave notifications on while you
@@ -140,11 +140,11 @@ channel id.
    segment is the credential. Treat the whole URL as a password: anyone holding
    it can post to that channel.
 
-2. **Save it in Clawd.** **Settings → Permissions & approval → IM channels → Slack**, paste it
+2. **Save it in Orcamon.** **Settings → Permissions & approval → IM channels → Slack**, paste it
    into the setup block's credential row, then **Save**. For the bot transport
    also fill in the channel id.
 
-   Clawd only accepts `https://hooks.slack.com/…`, compared by exact hostname —
+   Orcamon only accepts `https://hooks.slack.com/…`, compared by exact hostname —
    never a suffix or substring match — so `evil-slack.com` and
    `hooks.slack.com.evil.example` are rejected. Redirects are refused for the
    same reason: a 3xx would move the request, and on the bot transport the
@@ -160,7 +160,7 @@ channel id.
 
 ## Where credentials are stored
 
-Outside `clawd-prefs.json`, in `slack-notify.env` in Clawd's user-data
+Outside `clawd-prefs.json`, in `slack-notify.env` in Orcamon's user-data
 directory, written atomically (temp file + rename).
 
 On macOS and Linux the file is `0600` — owner read/write only. **Windows has no
@@ -191,7 +191,7 @@ else who has it. To actually revoke:
   uninstall the app from the workspace.
 
 Revoke first, then clear locally. A revoked credential returns a permanent
-failure, which Clawd logs and does not retry.
+failure, which Orcamon logs and does not retry.
 
 ## Delivery behaviour
 
@@ -238,7 +238,7 @@ therefore be a third request in flight alongside the two automatic lanes.
 Messages are not retractable. Once posted, a permission card stays in the
 channel even after you answer in the app.
 
-Posting a completion does not acknowledge it in Clawd. A session that requires
+Posting a completion does not acknowledge it in Orcamon. A session that requires
 completion acknowledgement remains Done until you use **Mark read** (or the
 session is otherwise cleaned up). That acknowledgement may rebroadcast the
 snapshot, but it does not post the same Slack completion again: the notifier has
@@ -266,6 +266,6 @@ paste into an issue.
 ## Limitations
 
 - **No approvals from Slack.** Interactive buttons need Socket Mode or a public
-  request URL. Until then Slack announces and Clawd decides.
+  request URL. Until then Slack announces and Orcamon decides.
 - **One channel per webhook.** Bound at creation. To post elsewhere, create a new
   webhook and replace the saved URL.

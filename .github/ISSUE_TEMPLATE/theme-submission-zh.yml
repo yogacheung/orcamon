@@ -44,7 +44,7 @@ body:
     id: capabilities
     attributes:
       label: 状态与测试
-      description: 成品主题和更新请填写。列出状态、可选能力、主题版本、测试的 Clawd 版本和系统、校验结果及已知问题；未测请注明，提案可填尚未实现。
+      description: 成品主题和更新请填写。列出状态、可选能力、主题版本、测试的 Orcamon 版本和系统、校验结果及已知问题；未测请注明，提案可填尚未实现。
     validations:
       required: false
   - type: textarea

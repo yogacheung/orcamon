@@ -33,7 +33,7 @@ let discoveryPromise = null
 let retryAfter = 0
 let transportModePromise = null
 // Remote identities normally pin one of the tunnel's five ports. Tests bind an
-// ephemeral port so they never touch a real Clawd listener; the override only
+// ephemeral port so they never touch a real Orcamon listener; the override only
 // exists on this module instance.
 let remotePortValidatorForTest = null
 
@@ -250,7 +250,7 @@ async function localPost(pathname, body, options = {}) {
 // `deployment` pins this generation to one SSH remote tunnel. Anything else
 // (missing file, invalid JSON, an unrecognised descriptor) is unknown: the
 // bridge must not guess and must not fall back to scanning this machine's
-// ports, because the remote machine may run its own Clawd on them.
+// ports, because the remote machine may run its own Orcamon on them.
 
 function resolveManifestPath() {
   if (!import.meta.url.startsWith('file:')) {
@@ -379,7 +379,7 @@ async function remotePostState(deployment, body, options) {
   const identity = await readDeploymentIdentity(deployment)
   if (!identity) return { ok: false, reason: 'identity-unavailable' }
   // No retry and no rediscovery: a failed remote state POST is dropped. The
-  // tunnel health is owned by Clawd's Remote SSH runtime, not by this bridge.
+  // tunnel health is owned by Orcamon's Remote SSH runtime, not by this bridge.
   return request(identity.remotePort, 'POST', '/state', body, {
     signal: options.signal,
     timeoutMs: Number.isFinite(options.timeoutMs) ? options.timeoutMs : STATE_TIMEOUT_MS,
@@ -506,7 +506,7 @@ export async function requestPermission(body, options = {}) {
     ...options,
     timeoutMs: Number.isFinite(options.timeoutMs) ? options.timeoutMs : PERMISSION_TIMEOUT_MS,
     maxResponseBytes: 16 * 1024,
-    // A blocking approval POST may have reached Clawd before the connection
+    // A blocking approval POST may have reached Orcamon before the connection
     // failed. Do not create a second pending decision by replaying it.
     retry: false,
   })

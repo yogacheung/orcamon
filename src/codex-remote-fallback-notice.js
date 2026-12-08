@@ -71,7 +71,7 @@ function displayPayload(item) {
   };
 }
 
-// Remote Codex requests that end up in Codex's native flow produce no Clawd
+// Remote Codex requests that end up in Codex's native flow produce no Orcamon
 // surface. This owner waits a short grace period (the native approver often
 // answers within it), then shows one dismiss-only card per session and removes
 // the exact request that a later state event proves finished. It owns its

@@ -250,7 +250,7 @@ class CodexLogMonitor {
     if (this._interval) return;
     this._startedAtMs = Date.now();
     // The agent gate can stop() then start() the SAME instance (disable →
-    // re-enable within one Clawd process run) — each real start() must get
+    // re-enable within one Orcamon process run) — each real start() must get
     // its own recovery sweep, not just the very first one this instance ever
     // saw.
     this._didInitialRecoveryScan = false;
@@ -2182,7 +2182,7 @@ class CodexLogMonitor {
     // Codex Desktop can append the turn UUID to a rollout filename:
     // rollout-<timestamp>-<thread UUID>_<turn UUID>.jsonl. The thread UUID
     // remains the session identity; using the final five hyphen segments here
-    // would instead create a new Clawd session for every Desktop turn and
+    // would instead create a new Orcamon session for every Desktop turn and
     // bypass the official-hook suppression fence.
     const base = String(fileName || "").replace(/\.jsonl$/i, "");
     const uuid = "([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})";

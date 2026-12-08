@@ -1,6 +1,6 @@
 ## v1.3.0
 
-Clawd v1.3.0 improves how the pet follows Claude Code tool batches, Codex
+Orcamon v1.3.0 improves how the pet follows Claude Code tool batches, Codex
 compaction and approval routing, and WorkBuddy conversations. DeepSeek Harness
 gains desktop support alongside its web integration. This release also adds
 optional quota reminders and improves session history, official theme downloads,
@@ -17,7 +17,7 @@ pet sizing, Footprints, and Linux AppImage shutdown.
   and VS Code extension titles in the HUD and Dashboard. Manual renames take
   priority; a prompt's first line remains a temporary fallback. Thanks to
   @draintovmasyan783-creator for the report.
-- **Design reactions** (#1084) — the Clawd theme holds a palette and brush
+- **Design reactions** (#1084) — the Orcamon theme holds a palette and brush
   during a `/design` turn and shows heart eyes when it completes. Requires
   Claude Code 2.1.265 or later. Thanks to @sanzanazaman.
 - **Windows recovery and hook repair** (#1108, #1070; issue #874) — keeps
@@ -30,7 +30,7 @@ pet sizing, Footprints, and Linux AppImage shutdown.
 
 - **Auto approval routing** (#1156, #1167, #1169, #1068, #1101; issue #1155) —
   makes Auto the default and moves existing Intercept/Native settings to Auto
-  once. Clawd handles only local human-reviewed shell/file requests with exact
+  once. Orcamon handles only local human-reviewed shell/file requests with exact
   session/turn evidence; automatic reviewers, MCP/app requests, remote/WSL
   requests, and uncertain evidence stay in Codex, without Telegram or Feishu
   approval cards. Long turns and unchanged settings repeated after compaction
@@ -66,7 +66,7 @@ pet sizing, Footprints, and Linux AppImage shutdown.
   selecting a particular conversation; untouched starts remain in Dashboard
   until activity reveals them in the HUD. Persistent notices explain restarts
   and, after a host-family change, Uninstall followed by Install. Only
-  Clawd-owned bridge installations are supported; Linux supports web only. Thanks to
+  Orcamon-owned bridge installations are supported; Linux supports web only. Thanks to
   @wrq189 and @Swcmb for reports.
 - **WorkBuddy conversations** (#1135, #1136, #1138, #1140, #1168; issue #655) —
   keeps completed cards until the configured idle timeout or app exit instead
@@ -128,7 +128,7 @@ pet sizing, Footprints, and Linux AppImage shutdown.
   with four presets, optional recovery reminders, and a test notification.
   Alerts name the quota window; failed delivery backs off from 30 seconds to
   at most 15 minutes without consuming reminder eligibility. macOS users
-  need to allow Clawd in System Settings → Notifications. Thanks to @200780381.
+  need to allow Orcamon in System Settings → Notifications. Thanks to @200780381.
 - **Footprints** (#1143, #1144; issues #1141, #1142) — streams startup
   reconciliation so retained journals above 100,000 records no longer skip
   the whole rebuild, and removes the Sessions started column while keeping
@@ -146,7 +146,7 @@ pet sizing, Footprints, and Linux AppImage shutdown.
   confirmation on Bazzite. Thanks to @Kattuul for identifying the coreutils
   9.6 FUSE-name change.
 - **Remote approval dependency** (#1102) — upgrades axios to 1.20.0 for
-  CVE-2026-101898. Clawd uses it through the Feishu/Lark SDK for remote
+  CVE-2026-101898. Orcamon uses it through the Feishu/Lark SDK for remote
   approval networking. Thanks to @anupamme.
 - **Repository maintenance** (#1037, #1099) — adds bilingual contribution
   templates and retains a TAP report when CI tests fail. Thanks to @YOIMIYA66.
@@ -154,9 +154,9 @@ pet sizing, Footprints, and Linux AppImage shutdown.
 ### Upgrade Notes
 
 - Codex Intercept/Native settings migrate to Auto once. To keep explicit
-  Clawd interception, select Intercept again in Settings → Agents → Codex;
+  Orcamon interception, select Intercept again in Settings → Agents → Codex;
   this post-upgrade choice is preserved (#1156, #1167).
-- Launch Clawd to sync integrations, then review **PreCompact, PostCompact,
+- Launch Orcamon to sync integrations, then review **PreCompact, PostCompact,
   Interrupt, and SessionEnd** in Codex `/hooks`. Until reviewed, compaction
   has only the JSONL completion cue; an already-trusted PermissionRequest
   still works. Deploy/Repair Remote SSH targets to receive the new hooks
@@ -167,7 +167,7 @@ pet sizing, Footprints, and Linux AppImage shutdown.
   loads it automatically, but replacing its generation needs a restart
   (#1130, #1131, #1132).
 - PostToolBatch is registered only for Claude Code 2.1.280 or later. If Claude
-  auto-updates while Clawd stays running, restart Clawd to register newly
+  auto-updates while Orcamon stays running, restart Orcamon to register newly
   supported hooks (#1123).
 - Cloudling is about 29% smaller at the same slider position. Increase the
   slider to recover the old size where possible; its maximum visible size
@@ -221,9 +221,9 @@ Checked with the v1.3.0 draft assets:
 - **In-app update (macOS arm64)** — a signed v1.2.0 found, downloaded and
   installed v1.3.0 through Restart Now; the restarted app stayed signed and
   notarized, and its hooks pointed at the installed app.
-- **Codex Auto evidence (#1169)** — a packaged build showed the Clawd bubble
+- **Codex Auto evidence (#1169)** — a packaged build showed the Orcamon bubble
   for a request 2 MiB after its turn context. Replaying 25 real local
-  rollouts as human-reviewed turns raised the share routed to Clawd from
+  rollouts as human-reviewed turns raised the share routed to Orcamon from
   49.6% to 99.1%, with no request lost.
 
 **Not tested**:

@@ -1,6 +1,6 @@
 # Release Process
 
-Use this flow when preparing a Clawd app release.
+Use this flow when preparing a Orcamon app release.
 
 ## Before Tagging
 
@@ -19,7 +19,7 @@ npm run audit:assets
 
 Official downloadable themes (for example Hash Sage and Whale-chan) ship as versioned GitHub
 Release assets in the separate `rullerzhou-afk/clawd-themes` repository, never
-inside Clawd. Before tagging, refresh the bundled catalog snapshot with
+inside Orcamon. Before tagging, refresh the bundled catalog snapshot with
 `npm run update:official-theme-snapshot` and commit the diff if the snapshot
 changed. Confirm the packaged resources still contain no
 `themes/hash-sage/**` or `themes/whale-chan/**` payload and that `npm run audit:assets` reports the
@@ -106,7 +106,7 @@ Use real hosts for checks that exercise host behavior.
 - **Windows/macOS/Linux** — upgrade a real v1.6.0 installation to v1.7.0 and confirm the app launches and preserves the documented v1.6.0 settings. Both versions use prefs schema 21.
 - **Windows and available macOS architectures after publishing** — use the updater for a real v1.6.0 → v1.7.0 upgrade, including Restart Now and Later/quit/reopen, and record versions and asset hashes. On Windows, use a real desktop session (the v1.6.0 installer stalled in an earlier SSH test).
 - **Packaged native update flows** — after a download finishes, let the bubble expire or choose Later and verify the tray retains Update Ready. Reopen the install choice from About or a manual check without another release lookup or download. Verify a scheduled check preserves progress or ready status and that a superseded bubble leaves newer UI visible. Cover Windows NSIS, available macOS architectures, and Linux AppImage separately.
-- **Windows/macOS/Linux** — uninstall the draft and verify removal of Clawd-owned integrations while preserving third-party hooks and other agent settings.
+- **Windows/macOS/Linux** — uninstall the draft and verify removal of Orcamon-owned integrations while preserving third-party hooks and other agent settings.
 - **All supported permission hosts** — verify manual native Allow/Deny fallback after DND, disabled bubbles, disconnect, shutdown, or no-decision paths, and confirm timeouts and remote failures produce no automated decision.
 
 **v1.7.0 new behavior matrix**
@@ -118,8 +118,8 @@ Record platform, architecture, host version and result for each item. Use the dr
 1. **macOS/Linux/Windows client → POSIX remote (#1355, #1366)** — upgrade an existing v1.6.0 profile, connect using reverse forwarding, exercise state and approval, then repair, disconnect and uninstall while preserving third-party hooks and settings.
 2. **macOS/Linux/Windows client → real POSIX SSH gateway (#1366)** — select Jump host mode, deploy and verify state and approvals across concurrent sessions, then drop the tunnel and confirm reconnects carry only new traffic and the old bridge exits after heartbeat loss, disconnect, profile deletion, app quit or a switch back to reverse forwarding.
 3. **Windows client → POSIX gateway (#1366)** — complete an entire Jump host mode deployment, including verification, and confirm the Windows command-length limit is not hit.
-4. **macOS/Linux/Windows client → POSIX gateway (#1366, #1404)** — replace the remote Node executable and check that a missing or non-executable old binary stops retries before the bridge is ready and prompts for Deploy / Repair Hooks. Run the repair, then reconnect in the same Clawd process and confirm the bridge starts with the new Node path.
-5. **POSIX and Windows remotes (#1355, #1383)** — put a foreign loopback HTTP approval hook before Clawd's entry, confirm Deploy / Repair Hooks verifies Clawd's own hook and leaves the foreign entry intact, and check every progress step has a readable name.
+4. **macOS/Linux/Windows client → POSIX gateway (#1366, #1404)** — replace the remote Node executable and check that a missing or non-executable old binary stops retries before the bridge is ready and prompts for Deploy / Repair Hooks. Run the repair, then reconnect in the same Orcamon process and confirm the bridge starts with the new Node path.
+5. **POSIX and Windows remotes (#1355, #1383)** — put a foreign loopback HTTP approval hook before Orcamon's entry, confirm Deploy / Repair Hooks verifies Orcamon's own hook and leaves the foreign entry intact, and check every progress step has a readable name.
 6. **macOS/Linux/Windows clients (#1366)** — verify Jump host mode rejects Windows remotes and single-session transports (including Codespaces) before changing remote hooks or monitors, fails safely with a forced PTY, and reports an occupied bridge port without mixing two profiles' traffic.
 7. **Windows local and remote DeepSeek Harness (#1363, #1374)** — check bare and versioned registry names, a custom install path and the Command registry fallback, then verify the exact install is registered over SSH and missing files or look-alike names do not qualify.
 
@@ -134,17 +134,17 @@ Record platform, architecture, host version and result for each item. Use the dr
 14. **macOS/Windows/Linux Copilot and Cursor (#1348, #1381)** — cover Copilot CLI and VS Code prewarm, first prompt, repeated start during approval and end (including an unseen end at a full table), and check the Cursor Dashboard model row with and without a supplied model.
 15. **macOS/Windows DeepSeek Harness (#1362, #1378)** — upgrade the old plugin, restart the desktop app once, click a desktop session with web tabs also open, and check only the desktop chat changes once, including the fallback on cold start or without the browser bridge.
 16. **macOS/Windows Qoder Desktop (#1393, #1399)** — verify live title and usage updates without blocking Qoder's writes, delegated children collapsing into the parent, early child events, tool failures, timeout and keep-awake after the parent finishes, and repeat with Codex disabled.
-17. **macOS/Windows CodeBuddy IDE (#1386, #1402, #1407)** — with stable and Insiders both running, select the proper edition from the Dashboard, test chat links and the window fallback, and verify Telegram copies IDE replies for manual paste. On Windows verify a minimized window comes forward and switches to the clicked conversation, the two editions stay separate, a new conversation is clickable after its first message but before any tool call, and the card survives a finished turn and a window reload; after a Clawd restart, the next prompt brings back a card that opens the right edition before any tool call.
+17. **macOS/Windows CodeBuddy IDE (#1386, #1402, #1407)** — with stable and Insiders both running, select the proper edition from the Dashboard, test chat links and the window fallback, and verify Telegram copies IDE replies for manual paste. On Windows verify a minimized window comes forward and switches to the clicked conversation, the two editions stay separate, a new conversation is clickable after its first message but before any tool call, and the card survives a finished turn and a window reload; after a Orcamon restart, the next prompt brings back a card that opens the right edition before any tool call.
 18. **Linux/WSL CodeBuddy IDE and all-platform CLI (#1386, #1402)** — verify Linux/WSL IDE sessions fall back to the terminal, CLI stays on terminal focus on every platform, and prompt-derived titles show up to 40 characters on IDE and CLI alike (including Windows).
 19. **macOS/Windows/Linux Settings (#1391, #1396)** — exercise skipped installs from a card, in bulk and on retry, covering missing, uninitialized and multiple desktop installations, dismissal, stale notices and a return to the Settings page.
 
 *Pet, themes and Linux focus*
 
 20. **macOS/Windows/Linux Free roam (#1349, #1356)** — start, stop and turn with an accessory, during Mini Mode entry and during a one-shot animation, and verify the walk and accessory following settle smoothly.
-21. **macOS/Windows/Linux themes (#1361, #1404)** — switch system colors live, pick a color scheme by hand, and check a theme without dark resources. Block creation of the dark cache directory or make a dark SVG or raster unwritable in the cache, then verify Clawd starts with the same theme’s light assets and logs the cause. Verify v1.6.0 can still load the light assets.
-22. **macOS/Windows/Linux Meeting Mode (#1390)** — start with open local and remote approvals, share a real screen, check open and new requests go back to the agent without a Clawd decision, then allow the timer to expire and check restoration after a real suspend across the deadline.
+21. **macOS/Windows/Linux themes (#1361, #1404)** — switch system colors live, pick a color scheme by hand, and check a theme without dark resources. Block creation of the dark cache directory or make a dark SVG or raster unwritable in the cache, then verify Orcamon starts with the same theme’s light assets and logs the cause. Verify v1.6.0 can still load the light assets.
+22. **macOS/Windows/Linux Meeting Mode (#1390)** — start with open local and remote approvals, share a real screen, check open and new requests go back to the agent without a Orcamon decision, then allow the timer to expire and check restoration after a real suspend across the deadline.
 23. **macOS/Windows/Linux Meeting Mode (#1390)** — check the tray end item, show shortcut, Wake, app restart, full-screen auto-hide, and start with the pet already hidden or DND enabled, then exit Mini Mode while a meeting runs and check DND stays on.
-24. **macOS Meeting Mode (#1390)** — click the Dock icon during an active meeting and confirm it ends early and restores the previous settings, then separately exercise macOS app hide, opening Settings and activating Clawd again.
+24. **macOS Meeting Mode (#1390)** — click the Dock icon during an active meeting and confirm it ends early and restores the previous settings, then separately exercise macOS app hide, opening Settings and activating Orcamon again.
 25. **Linux Plasma 6 Wayland (#1246)** — raise a minimized Konsole and select the right tab, check KWin cleanup and XWayland fallback, then verify focus availability and the disabled-button explanation on another Wayland desktop and sample normal focus on X11.
 
 *Windows, updates and quota*
@@ -159,7 +159,7 @@ Record platform, architecture, host version and result for each item. Use the dr
 
 *Release package contents*
 
-33. **All targets** — extract each release package and verify it contains the standalone `hooks/remote-ssh-stdio-bridge.js`, the updated `NOTICE.md` and the catalog 13 snapshot, then start offline without a catalog cache and check Clawd Dev Life 1.2.0 and Clawd Alive 1.0.0 are listed.
+33. **All targets** — extract each release package and verify it contains the standalone `hooks/remote-ssh-stdio-bridge.js`, the updated `NOTICE.md` and the catalog 13 snapshot, then start offline without a catalog cache and check Orcamon Dev Life 1.2.0 and Orcamon Alive 1.0.0 are listed.
 
 #### 老功能抽测（Regression sampling）
 
@@ -178,9 +178,9 @@ Record platform, architecture, host version and result for each item. Items that
 
 *Windows installer, updates and hooks*
 
-1. **Windows, upgrade from v1.5.0 (#882, #1298, #1341):** on a real desktop session (the installer stalls in an SSH session), upgrade with one remaining Clawd process and with several. The installer closes them instead of showing "Orcamon cannot be closed". The old v1.5.0 uninstaller still clears the agent hooks once (on a computer that is also a Remote SSH host it clears the remote hooks too; back them up and restore or redeploy afterwards); after the first launch of v1.6.0 every integration that was installed and enabled has its hook back and a real Claude Code session reports state. Disabled integrations are not written back. A later same-version overwrite install keeps the hooks, and a real uninstall removes only Clawd's entries.
+1. **Windows, upgrade from v1.5.0 (#882, #1298, #1341):** on a real desktop session (the installer stalls in an SSH session), upgrade with one remaining Orcamon process and with several. The installer closes them instead of showing "Orcamon cannot be closed". The old v1.5.0 uninstaller still clears the agent hooks once (on a computer that is also a Remote SSH host it clears the remote hooks too; back them up and restore or redeploy afterwards); after the first launch of v1.6.0 every integration that was installed and enabled has its hook back and a real Claude Code session reports state. Disabled integrations are not written back. A later same-version overwrite install keeps the hooks, and a real uninstall removes only Orcamon's entries.
 2. **Windows, Claude Code hook without PowerShell (#1297):** with Claude Code 2.1.160 or later and an absolute Node `.exe` path, and a profile path that has spaces, Chinese characters or a single quote, the hook starts Node directly and Claude Code events arrive; an older Claude Code keeps the PowerShell form. A machine with Grok Build keeps the PowerShell path, a Cursor import of Claude hooks no longer reports (enable the Cursor integration instead), and macOS and Linux hook commands are unchanged.
-3. **Windows, window close and shutdown (#1340):** an external close request on either pet window (taskbar preview X, Alt+F4, a window manager) is ignored; the tray and right-click Hide and Quit, and the update "Restart Now" still close it. With Clawd running, click Restart (or sign out) once on the Windows desktop and confirm "This app is preventing shutdown" does not appear.
+3. **Windows, window close and shutdown (#1340):** an external close request on either pet window (taskbar preview X, Alt+F4, a window manager) is ignored; the tray and right-click Hide and Quit, and the update "Restart Now" still close it. With Orcamon running, click Restart (or sign out) once on the Windows desktop and confirm "This app is preventing shutdown" does not appear.
 4. **Windows, screenshots (#1294):** with the system snipping tool (Win+Shift+S) and "Auto-hide in fullscreen" off, the pet does not rise above the overlay, does not walk and does not hide; with it on, the pet hides as before and comes back after the capture; a third-party screenshot tool is not covered. Also run with "Keep the pet on top of other windows" on and off.
 5. **Windows, Antigravity and Linux tmux (#1271, #1318):** the agy status line shows under the default install directory (it contains a space) and with a Chinese user name; on Linux, an agent started inside tmux jumps to the right pane from its session row.
 
@@ -188,18 +188,18 @@ Record platform, architecture, host version and result for each item. Items that
 
 6. **Windows remote host (#1319, #1320, #1324, #1331; issue #1316):** against a real Windows host, Deploy, Repair and Uninstall Claude Code, Codex, Copilot and DeepSeek Harness (desktop) with ordinary, spaced, Chinese, single-quote and curly-quote paths; third-party hook entries stay. A real event from each returns to the local pet and a real approval round trip works where the agent supports it (a Windows remote Codex CLI Bash/apply_patch approval round trip has not been run on real hardware). Cut the network in the middle of a deploy: the next attempt reports an unknown or needs-inspection result and never replays silently or releases the lock by itself.
 7. **Windows remote host with DeepSeek Harness:** with the same Windows user signed in on the desktop, install from a normal and from an elevated SSH session, check lease expiry and an unknown result, uninstall the recorded `DSH_HOME`, restart the DSH desktop app after a plugin generation change, and confirm a changed approval identity only hands back to the native prompt.
-8. **POSIX remote host (macOS or Linux):** Deploy again and send one real Claude Code and one real Codex event; the pet receives them, and Uninstall removes only Clawd's entries. Behavior matches v1.5.0. A third-party local HTTP approval hook ahead of Clawd's is a known limitation (deploy reports a verification failure) and is not part of this check.
+8. **POSIX remote host (macOS or Linux):** Deploy again and send one real Claude Code and one real Codex event; the pet receives them, and Uninstall removes only Orcamon's entries. Behavior matches v1.5.0. A third-party local HTTP approval hook ahead of Orcamon's is a known limitation (deploy reports a verification failure) and is not part of this check.
 
 *Codex*
 
-9. **Codex automation (#1337, #1338; Windows, macOS, WSL and Remote SSH):** with the default way, ordinary MCP tools, `codex_apps`, Bash and apply_patch combinations, session overrides, dangerous-action reminders, DND, a disconnect and quitting Clawd all behave: plain MCP from WSL and Remote SSH follows automation, local MCP still goes back to Codex, `codex_apps` stays with Codex, nothing makes an unexpected decision. For a Remote SSH request that goes back to Codex (not WSL or local), on macOS a native-fallback reminder (subject to DND and the bubble switches) appears after a short delay, merges per session, shows only "Got it", and folds away on the next exact tool or turn end.
-10. **Codex setting migration (#1338; Windows and macOS):** upgrade from v1.5.0 once with Auto and once with Intercept; "Send every approval to Clawd" (AI Coding Tools → Codex → Advanced) matches the old choice, survives restart, and a downgrade-save-upgrade round trip keeps it.
+9. **Codex automation (#1337, #1338; Windows, macOS, WSL and Remote SSH):** with the default way, ordinary MCP tools, `codex_apps`, Bash and apply_patch combinations, session overrides, dangerous-action reminders, DND, a disconnect and quitting Orcamon all behave: plain MCP from WSL and Remote SSH follows automation, local MCP still goes back to Codex, `codex_apps` stays with Codex, nothing makes an unexpected decision. For a Remote SSH request that goes back to Codex (not WSL or local), on macOS a native-fallback reminder (subject to DND and the bubble switches) appears after a short delay, merges per session, shows only "Got it", and folds away on the next exact tool or turn end.
+10. **Codex setting migration (#1338; Windows and macOS):** upgrade from v1.5.0 once with Auto and once with Intercept; "Send every approval to Orcamon" (AI Coding Tools → Codex → Advanced) matches the old choice, survives restart, and a downgrade-save-upgrade round trip keeps it.
 11. **Codex Desktop titles (#1253, #1314; Windows and macOS):** after Codex renames or auto-titles an internal thread, late events do not bring it back; ordinary side chats and rewritten templates still show; the HUD title refreshes within about 1.5 seconds.
 
 *Other agents*
 
 12. **Kiro IDE (#1339; macOS, then Windows and Linux when available):** Install and Uninstall from Settings keep third-party hooks and touch only `~/.kiro/hooks/orcamon.json`; Kiro CLI and KiroCrew files are untouched. In a trusted workspace a tool confirmation shows the read-only card ("Go to Kiro" and "Got it"; it cannot approve for you), it folds away after you confirm in Kiro and does not ring again, and a first launch with old pending items does not alert.
-13. **Copilot CLI (#1343, #1344; all platforms, also over SSH):** a path permission, a web fetch confirmation and an `ask_user` question keep the pet in "waiting for you" until the matching tool, your next message, the end of the session, a process exit or the two-hour limit; a command approval alerts once. The "Alert me when it waits for input" switch in the Copilot card turns it off. After a remote Deploy, restart the Copilot session first. On Windows, start with a local Copilot `hooks.json` saved with a UTF-8 BOM: after Clawd starts (or Repair), the BOM is gone, third-party entries are kept and real events arrive.
+13. **Copilot CLI (#1343, #1344; all platforms, also over SSH):** a path permission, a web fetch confirmation and an `ask_user` question keep the pet in "waiting for you" until the matching tool, your next message, the end of the session, a process exit or the two-hour limit; a command approval alerts once. The "Alert me when it waits for input" switch in the Copilot card turns it off. After a remote Deploy, restart the Copilot session first. On Windows, start with a local Copilot `hooks.json` saved with a UTF-8 BOM: after Orcamon starts (or Repair), the BOM is gone, third-party entries are kept and real events arrive.
 14. **Claude Desktop question card (#1327, #1328; macOS, Windows when available):** the end-of-turn question shows a read-only card in the HUD without changing the pet state or ringing; clicking only brings Claude forward; a remote card only closes. With "Remind me about unanswered Claude questions" (Settings → Notifications) on, each question reminds once, answering cancels the timer, and the 1 to 120 minute bounds hold.
 15. **Notifications (Claude Code and Codex):** trigger one real notification in each and confirm there is exactly one sound, not two, and no repeated bell from Kiro waiting.
 
@@ -225,7 +225,7 @@ Record platform, architecture, host version and result for each item. Items that
 *Settings and themes*
 
 26. **Settings (#1256, #1317; Windows and macOS at 125% and 1366×768, all seven languages):** the (i) hints stay put and disappear on page change; IM channels and LAN approval keep the scroll position when a switch changes; the Footprints year view is smooth and the highlighted cell shades are right.
-27. **Official and community themes (catalog 10):** online, Settings → Theme lists Doraemon and Clawd Dev Life (light and dark) with the community badge and author; offline with no cache the bundled snapshot lists the same; download one community theme on macOS.
+27. **Official and community themes (catalog 10):** online, Settings → Theme lists Doraemon and Orcamon Dev Life (light and dark) with the community badge and author; offline with no cache the bundled snapshot lists the same; download one community theme on macOS.
 
 *Release pipeline*
 
@@ -258,7 +258,7 @@ host checks need the actual packaged app. The numbering below is the v1.5.0 one.
 
 *Codex*
 
-11. **Codex subagents (all three platforms):** a local Codex parent that stops first with one and with two subagents, and a parent SessionEnd, each give exactly one completion cue (none under DND). A new turn, monitor stop or eviction does not replay an old cue, the pet and HUD return to the parent's own state afterwards, a subagent silent for 20 minutes is released, and restarting Clawd mid-run restores juggling while a child is still writing. Also check the documented difference: the Dashboard and any enabled Telegram/Slack message, phone notification and Discord presence treat the parent's Stop as done.
+11. **Codex subagents (all three platforms):** a local Codex parent that stops first with one and with two subagents, and a parent SessionEnd, each give exactly one completion cue (none under DND). A new turn, monitor stop or eviction does not replay an old cue, the pet and HUD return to the parent's own state afterwards, a subagent silent for 20 minutes is released, and restarting Orcamon mid-run restores juggling while a child is still writing. Also check the documented difference: the Dashboard and any enabled Telegram/Slack message, phone notification and Discord presence treat the parent's Stop as done.
 12. **Windows rollout reading:** a Codex rollout kept open for appending whose modified time does not change while its size grows still shows child start and end, and a hot file plus many cold files advance within the polling budget.
 13. **Codex temporary chats:** on Windows and macOS with Codex Desktop, try the two collapse switches alone and together with a temporary parent thread, subagents and a pending question; completion sounds still play. Clicking a temporary row activates only the verified Codex app (restoring it if minimized) and fails closed when it cannot be verified, with no CLI start or wrong resume; Linux shows it as unavailable.
 14. **Codex plan progress:** official and log updates interleaved, an update after Stop in the same turn, and a new turn that clears the plan; the HUD bar and Dashboard line never carry an old plan.
@@ -266,13 +266,13 @@ host checks need the actual packaged app. The numbering below is the v1.5.0 one.
 
 *Claude Code and other agents*
 
-16. **Claude "Handling tools":** on all three platforms with real Claude Code, run a multi-tool round including a Bash call that needs approval, covering serial and parallel tools, result-before-start, batches, deny or interrupt, subagents, errors and completion. Clawd, Calico, Cloudling and Mini show the working art, a third-party theme works with and without `states.executing`, and the phone preview badge and finished-task notification are right.
+16. **Claude "Handling tools":** on all three platforms with real Claude Code, run a multi-tool round including a Bash call that needs approval, covering serial and parallel tools, result-before-start, batches, deny or interrupt, subagents, errors and completion. Orcamon, Calico, Cloudling and Mini show the working art, a third-party theme works with and without `states.executing`, and the phone preview badge and finished-task notification are right.
 17. **ZCode:** on Windows and macOS with real ZCode (restart ZCode after hook installation), answer an `AskUserQuestion` in the bubble and in the terminal. DND, a disconnected bubble and unsupported shapes make no decision, and ExitPlanMode flashes for about five seconds. Record the ZCode version; 3.16.3 was verified on macOS only.
 18. **Reasonix on Windows:** default, spaced, Chinese, special-character and no-8.3-alias install paths, CLI and desktop. Doctor is healthy, a first message after a long idle still delivers state, blocking hooks stay inside Reasonix's five seconds, and an entry written by v1.4.0 is rewritten in place with no duplicate.
 19. **WorkBuddy on Windows:** two rounds in a row (5.6.2 exits after each round): cards do not stick, no PowerShell window flashes on tool events, the process cache is reused across hooks, and multiple sessions or an app exit and reopen do not cross-attribute.
 20. **OpenCode serve on Windows:** with a real `opencode serve` session, Dashboard "Open in new terminal" opens Windows Terminal on the exact session and folder for normal, spaced and `'` paths; a missing Windows Terminal shows an error; the button is absent on macOS and Linux and for TUI and v2 sessions. Do not record a launch submission as confirmed focus.
 21. **Curly quotes in Windows paths:** in a folder whose name contains `’`, `‘`, `‚` or `‛`, "Open in new terminal", right-click New Session and dragging a folder onto the pet all work on real Windows PowerShell 5.1. A name such as `a’; Write-Output marker; ’b` runs nothing extra, and Codex, Antigravity, Copilot and DeepSeek Harness hook launchers with such a path still start.
-22. **DeepSeek Harness:** on Windows with the desktop app and Clawd running, a real DSH self-update is not blocked by an `app.asar` handle and Clawd still discovers the app. After upgrading Clawd the bridge regenerates and the restart notice appears; after restarting DSH, renaming a session updates the HUD title, and later events do not overwrite it. With a named session running, restart Clawd and trigger a tool event: the HUD gets the title back without another rename.
+22. **DeepSeek Harness:** on Windows with the desktop app and Orcamon running, a real DSH self-update is not blocked by an `app.asar` handle and Orcamon still discovers the app. After upgrading Orcamon the bridge regenerates and the restart notice appears; after restarting DSH, renaming a session updates the HUD title, and later events do not overwrite it. With a named session running, restart Orcamon and trigger a tool event: the HUD gets the title back without another rename.
 23. **Installation detection:** on Windows and macOS, real Qoder, ZCode and CodeBuddy installs are still detected (for example `~/.zcode/cli/exec` as a directory and `~/.qoder/state.json` as a file). With no other product evidence, a wrong-type entry is not: `~/.zcode/v2/credentials.json` as a directory, or `~/.codebuddy/logs` as a regular file. An empty directory or zero-byte file of the right type still counts.
 
 *Phone preview*
@@ -281,7 +281,7 @@ host checks need the actual packaged app. The numbering below is the v1.5.0 one.
 25. **Migration and revoke:** with a phone paired on v1.4.0, upgrade and reload its old page: it migrates, and the list shows "Migrated from the old version" and "Devices paired before the update (old shared token)". "Revoke old token" does not drop the migrated phone; revoking one device disconnects it at once and returns it to pairing, and revoking a migrated one offers to revoke the old token too. "Reset phone access" disconnects every phone, closes the old link with 1008, and a new code pairs.
 26. **iOS:** on a real iPhone, a Safari tab and the Home Screen app pair separately and appear as two devices. On/off, lock screen and process reclaim, a rotation window and a desktop restart keep the credentials, and an old Home Screen app upgrades (possibly after two refreshes) and converges.
 27. **Several tabs and permission summaries:** one frozen page and another that promotes credentials do not kick each other. Permission summaries are off by default, both consent paths ("Reset access and enable", "Keep access and enable") behave as the dialog says, turning them off removes the cards at once, and no phone message can allow or deny.
-28. **Misbehaving connections:** from the LAN, a connection with a wrong token or failed pairing that sends a malformed frame, a reserved opcode or a message over 4,096 bytes causes no crash or error dialog in Clawd, and a valid phone stays connected.
+28. **Misbehaving connections:** from the LAN, a connection with a wrong token or failed pairing that sends a malformed frame, a reserved opcode or a message over 4,096 bytes causes no crash or error dialog in Orcamon, and a valid phone stays connected.
 29. **Phone downgrade sample:** after installing v1.4.0 over v1.5.0 once, the old shared link still works there; after returning to v1.5.0, code-paired phones work again.
 
 *Settings and themes*
@@ -290,7 +290,7 @@ host checks need the actual packaged app. The numbering below is the v1.5.0 one.
 31. **Seven languages:** in English, Español, Português, 中文, 繁體中文, 한국어 and 日本語, expand a connected AI Coding Tools card: the group labels never overlap the first line of text and line up across groups.
 32. **Disconnect and Fix it:** "Disconnect …" → Uninstall → Cancel changes nothing, and confirming returns the card to Discover and add; turning off Claude Code's "Manage hooks automatically" offers the three-way dialog. With a disabled Codex hook or a trimmed Claude `settings.json`, the status sentence turns amber with "Fix it", which opens Doctor and clears after repair.
 33. **Permissions subpages:** switch between the three subpages, especially away from and back to IM channels; the first Settings open after upgrading from v1.4.0 restores the last tab; keyboard focus works, and a screen reader does not read the (i) toggle as part of a switch's name.
-34. **Windows hardware acceleration:** switch it on and off, cancel back to the original value and restart twice. The "Not applied yet" note and the Restart Clawd button match the real start state, a machine that shows the black square renders correctly after the restart, and macOS and Linux do not show the switch.
+34. **Windows hardware acceleration:** switch it on and off, cancel back to the original value and restart twice. The "Not applied yet" note and the Restart Orcamon button match the real start state, a machine that shows the black square renders correctly after the restart, and macOS and Linux do not show the switch.
 35. **Update failure details:** a forced update failure shows the error code, HTTP status and host with "Repair suggestion (for reference only)", and the copied details keep secrets redacted.
 36. **Themes:** on all three platforms, install, select, go offline, remove from the catalog and uninstall an official theme (and a community one when the catalog has one); category and credit stay correct. Settings → Theme loads the two official themes with no empty "Community themes" group, falls back to the bundled list offline, and an older app reading the new catalog still works.
 37. **Clean checkout/docs:** in a clean checkout, `npm run verify:release` and `npm run audit:assets` pass, all six READMEs and the contributor artwork are current, and the bundled official theme snapshot matches the published catalog before tagging.
@@ -303,20 +303,20 @@ gates; CI artifact evidence can satisfy static functional checks, while GUI and
 host checks need the actual packaged app.
 
 1. **External review:** on three supported platforms, exercise Qwen, Copilot, Hermes, and OpenCode where their real permission paths are available; cover a slow review, a gate-mode change, and no-decision fallback without turning a review failure into Allow/Deny.
-2. **External-review command contract:** cover exit 0/1/2, another exit code, missing/non-executable command, timeout, concurrency, oversized payload, broken output/disconnect, and Clawd quit cleanup.
-3. **Codex Auto on Windows WSL/Remote:** combine WSL and Remote SSH requests with Auto, the external review, session overrides, DND, and no-decision; verify that Clawd only overrides Codex's automatic reviewer for the documented global Bash/apply_patch auto-allow exception.
-4. **OpenCode/MiMo v1 permission race:** while external review is pending, answer Allow/Reject in the native permission UI and confirm review completion creates no stale Clawd approval bubble and submits no second decision; cover no-decision fallback.
-5. **v1 question boundaries:** cover single and multi-question/multi-select prompts, DND, closed/disconnected Clawd, and quit; native UI must retain unanswered questions and ordered `string[][]` answers.
-6. **Phone preview:** cover pairing, retained pairing, reset, default-off, revoke, native read-only behavior, DND, and hidden/closed Clawd; record that the historical #893 real-phone checklist was not rerun.
+2. **External-review command contract:** cover exit 0/1/2, another exit code, missing/non-executable command, timeout, concurrency, oversized payload, broken output/disconnect, and Orcamon quit cleanup.
+3. **Codex Auto on Windows WSL/Remote:** combine WSL and Remote SSH requests with Auto, the external review, session overrides, DND, and no-decision; verify that Orcamon only overrides Codex's automatic reviewer for the documented global Bash/apply_patch auto-allow exception.
+4. **OpenCode/MiMo v1 permission race:** while external review is pending, answer Allow/Reject in the native permission UI and confirm review completion creates no stale Orcamon approval bubble and submits no second decision; cover no-decision fallback.
+5. **v1 question boundaries:** cover single and multi-question/multi-select prompts, DND, closed/disconnected Orcamon, and quit; native UI must retain unanswered questions and ordered `string[][]` answers.
+6. **Phone preview:** cover pairing, retained pairing, reset, default-off, revoke, native read-only behavior, DND, and hidden/closed Orcamon; record that the historical #893 real-phone checklist was not rerun.
 7. **KiroCrew gateway:** with the gateway stopped, install/uninstall and restart; cover the mutation lock, foreign config, and two main agents plus a child gateway session; assert that a child agent has no working-session row and startup sync does not reopen a hook the user disabled in KiroCrew.
 8. **Qoder CN:** on Windows, cover Qoder CN and international Qoder coexistence, Doctor, real events, and uninstall without creating a missing home; record macOS/Linux CN as **Not tested** if not run.
-9. **OpenCode v1/v2:** cover upgrade, repeated no-op sync, v1 cleanup, v2-only `plugins` registration, removal of Clawd-owned old `plugin` entries, preservation of foreign tuple/options, and `opencode service restart`.
+9. **OpenCode v1/v2:** cover upgrade, repeated no-op sync, v1 cleanup, v2-only `plugins` registration, removal of Orcamon-owned old `plugin` entries, preservation of foreign tuple/options, and `opencode service restart`.
 10. **Windows Codex Desktop:** cover five SessionStart causes, the short-lived wrapper, the shared app-server, and conservative focus boundaries, including the first ordinary message that may lack process metadata.
 11. **Codex lifecycle:** on all three platforms, cover late SessionStart, progress, Stop, Interrupt, compaction, and title changes for real local sessions.
 12. **Terminal focus:** on macOS/Linux, cover herdr and Ghostty focus plus the documented degradation; include the herdr server/version boundary.
 13. **Settings behavior:** cover all five tabs, old Telegram migration, all three Permissions & approval subpages, the quota deep link, and the seven-language mobile consent dialog.
 14. **Settings geometry:** on macOS and Windows, cover 1366×768 and 125%/high-DPI layouts, tab focus, deep links, and overflow.
-15. **Built-in and user themes:** cover Clawd, Calico, and a user/external theme through deep sleep and wake; verify the documented static/continuing sleep differences, mini mode, and hitboxes in the packaged Electron renderer.
+15. **Built-in and user themes:** cover Orcamon, Calico, and a user/external theme through deep sleep and wake; verify the documented static/continuing sleep differences, mini mode, and hitboxes in the packaged Electron renderer.
 16. **Random animation pools:** on macOS and Windows, confirm tier/state-scoped `files` pools stay stable within a state and reroll only at the documented boundaries.
 17. **External theme safety:** load an external theme containing an XML declaration and other processing instructions; confirm sanitizer/cache handling preserves the XML declaration, removes other processing instructions such as `<?xml-stylesheet?>`, and re-cleans cached SVGs after upgrade without affecting approved assets.
 18. **Linux workspaces:** cover sticky/all-workspaces placement, focus, and keyboard behavior on the supported X11/XWayland paths.
@@ -336,8 +336,8 @@ gates; CI artifact evidence can satisfy static functional checks, while GUI and
 host checks need the actual packaged app.
 
 - **Windows/macOS/Linux:** upgrade a v20 profile to prefs v21 with Codex Intercept/Native migrated to Auto once, then re-select Intercept and restart to confirm that new choice persists (#1156, #1167).
-- **Codex supported platforms:** compare human-reviewed local shell/file requests with automatic reviewers, MCP/app, unknown evidence, and remote/WSL requests, confirming only proved local human requests enter Clawd's bubble/IM approval entry or mirrored approvals in Auto (#1156); the v1.4.0 remote exception is covered by new-behavior item 3.
-- **Windows/macOS + local Codex:** run a real long Ask me turn whose turn_context is more than 1 MiB behind the request, compact and continue with unchanged approval settings, and confirm Auto still shows a Clawd bubble within its bounded evidence window (#1169).
+- **Codex supported platforms:** compare human-reviewed local shell/file requests with automatic reviewers, MCP/app, unknown evidence, and remote/WSL requests, confirming only proved local human requests enter Orcamon's bubble/IM approval entry or mirrored approvals in Auto (#1156); the v1.4.0 remote exception is covered by new-behavior item 3.
+- **Windows/macOS + local Codex:** run a real long Ask me turn whose turn_context is more than 1 MiB behind the request, compact and continue with unchanged approval settings, and confirm Auto still shows a Orcamon bubble within its bounded evidence window (#1169).
 - **Codex supported platforms:** sync and review PreCompact, PostCompact, Interrupt, and SessionEnd in `/hooks`, confirm Agents/Doctor recover to healthy after review, and before review confirm compaction has only its JSONL completion cue while an already-trusted PermissionRequest still works (#1129, #1158, #1160).
 - **Windows + Codex:** leave only the four new state hooks unreviewed and confirm the tray notice says approvals still work and directs the user to `/hooks`, while Doctor reports pending review instead of blaming connectivity (#1169).
 - **Codex supported platforms:** exercise manual/automatic compaction start, success, interruption, and fast completion alongside busy and completing peer sessions, confirming holds release and sweeping yields without losing peers' completion cues (#1110, #1129, #1160).
@@ -346,14 +346,14 @@ host checks need the actual packaged app.
 - **Windows/macOS/Linux:** keep genuine current-turn Codex model/tool progress running through a long wait, then stop it, confirming the card does not expire early and all agents' busy sessions block roaming until work ends (#1162).
 - **Windows/macOS/Linux + Claude:** verify PostToolBatch is written only at ≥2.1.280 and UserPromptExpansion only at ≥2.1.265, older hosts can still read settings, foreign hook entries remain intact, and owned env hooks migrate only when a usable local Node is found (#1070, #1084, #1123).
 - **Windows/macOS/Linux + Claude ≥2.1.280:** run serial/parallel tools, queued prompts, results before starts, subagents, failures, Stop, pending approvals, and DND, confirming accepted batches return to thinking without reviving completed work and comparing Footprints tool counts with real calls (#1123, #1150, #1153, #1154).
-- **Windows/macOS + Claude ≥2.1.265:** use `/design` in Clawd with a saved head accessory, confirm painting and completion heart eyes preserve supported accessories, and check Calico/Cloudling fallback (#1084).
-- **Windows/macOS/Linux + Claude CLI/VS Code:** confirm manual titles outrank AI titles and prompt-first-line fallback, including resume and a Clawd restart (#1127).
-- **Windows + Claude:** leave a live interactive session idle for more than ten minutes, resume work and restart Clawd, confirming one canonical recovered row and no reuse of another process's identity (#1108).
-- **macOS/Windows + DSH:** upgrade the v1.3.0 web/desktop bridge once across the verified 0.1/0.2 families, restart hosts, and confirm another Clawd restart does not replace healthy generations again (#1128, #1130, #1131).
+- **Windows/macOS + Claude ≥2.1.265:** use `/design` in Orcamon with a saved head accessory, confirm painting and completion heart eyes preserve supported accessories, and check Calico/Cloudling fallback (#1084).
+- **Windows/macOS/Linux + Claude CLI/VS Code:** confirm manual titles outrank AI titles and prompt-first-line fallback, including resume and a Orcamon restart (#1127).
+- **Windows + Claude:** leave a live interactive session idle for more than ten minutes, resume work and restart Orcamon, confirming one canonical recovered row and no reuse of another process's identity (#1108).
+- **macOS/Windows + DSH:** upgrade the v1.3.0 web/desktop bridge once across the verified 0.1/0.2 families, restart hosts, and confirm another Orcamon restart does not replace healthy generations again (#1128, #1130, #1131).
 - **macOS/Windows + DSH:** open a desktop-only installation once to initialize its profile, then exercise Install/Repair/Uninstall with both carriers and confirm one Doctor row, per-profile notices, and preservation of the other profile when one side fails or is removed (#1131).
 - **macOS/Windows + DSH:** run real desktop state and Allow/Deny requests, restart after a generation update, and test `dsh://open` from foreground, minimized, and closed windows plus the unique-install launch fallback without promising a conversation-specific jump (#1131, #1132).
 - **Linux + DSH web:** confirm web Install, Doctor, approvals, and upgrade remain usable without a desktop carrier (#1130, #1131).
-- **macOS/Windows + DSH:** change the host from the 0.1 to 0.2 family while Clawd stays on the same version and confirm the localized Settings notice directs Uninstall then Install using the visible button names (#1169).
+- **macOS/Windows + DSH:** change the host from the 0.1 to 0.2 family while Orcamon stays on the same version and confirm the localized Settings notice directs Uninstall then Install using the visible button names (#1169).
 - **macOS/Windows + DSH/Kimi desktop and supported CLI/web platforms:** confirm SessionStart-only conversations remain in Dashboard and out of HUD until real activity, with metadata unable to reveal them early (#1133, #1159).
 - **macOS/Windows + WorkBuddy:** install against the current or compatible legacy home and confirm completed cards survive per-turn host exit, late SessionStart, auth_success, and idle_prompt until the configured idle timeout or app exit, with native approval untouched (#1136, #1138).
 - **macOS/Windows + WorkBuddy:** compare native titles, idle renames, empty-title context, model/window changes, and post-compaction usage with HUD/Dashboard, confirming unreadable databases preserve the previous gauge and another home's same ID does not own lifecycle (#1135, #1168).
@@ -425,7 +425,7 @@ upgrade path.
 - Replace `clawd-prefs.json` with truncated JSON and launch once. Confirm the
   original bytes are retained in `clawd-prefs.json.bak`, startup and Doctor say
   the recovered defaults are non-authoritative for this launch, and every agent
-  event/permission/sync gate stays closed until Settings are reviewed and Clawd
+  event/permission/sync gate stays closed until Settings are reviewed and Orcamon
   is restarted.
 - Repeat with a path collision that prevents `clawd-prefs.json.bak` from being
   created. Confirm the primary file remains byte-for-byte unchanged, Settings
@@ -436,9 +436,9 @@ upgrade path.
 - Run one real OpenCode session through a title rename, tool activity, and
   SessionEnd. HUD/Dashboard must show the bounded title, retain causal ordering,
   and remove the session without replaying a stale state after a slow endpoint.
-- Stop Clawd while OpenCode is running, trigger a permission request, and confirm
+- Stop Orcamon while OpenCode is running, trigger a permission request, and confirm
   the plugin leaves the decision in OpenCode's native UI without POSTing its
-  reverse-bridge credentials to another listener in the Clawd port range.
+  reverse-bridge credentials to another listener in the Orcamon port range.
 - Exercise manual accessories on normal, interrupt, sleep, idle, reaction, and
   mini animations. Animation Map overrides must keep the wardrobe available;
   a frame without safe geometry hides only that frame's accessory. Toggle the
@@ -449,7 +449,7 @@ upgrade path.
   merge-across-machines can be turned both on and off, and an occupied third-party
   Claude statusline is preserved unless explicit chaining is enabled.
 - Trigger a long CJK Claude or Codex completion and confirm the Stop event reaches
-  Clawd without a 413 and the happy animation is not dropped.
+  Orcamon without a 413 and the happy animation is not dropped.
 - Claude hook health: delete one managed hook script and atomically replace
   `settings.json`; confirm the watcher/periodic audit repairs supported damage,
   while a still-missing declared core event is never reported as a successful Fix.
@@ -460,36 +460,36 @@ upgrade path.
   Allow/Always/Deny and DND fallback, then uninstall and confirm user config is preserved.
 - Install, enable inside MiniMax (`mcode plugin enable clawd-state@local` or the
   plugin panel), and uninstall MiniMax Code. Confirm state events arrive, no
-  Clawd permission bubble appears, and unrelated plugins remain intact.
-- OpenCode 2.x packaged acceptance: verify v2 `plugins` registration and cleanup of Clawd-owned old `plugin` entries, live state
+  Orcamon permission bubble appears, and unrelated plugins remain intact.
+- OpenCode 2.x packaged acceptance: verify v2 `plugins` registration and cleanup of Orcamon-owned old `plugin` entries, live state
   flow idle→thinking→working→attention, and a blocking bubble round-trip for
   Allow, Deny, same-session Always, and auto-tools. Interrupt a session with a
   pending approval: its bubble must withdraw. Exercise a compound shell command
   such as `a && b` and confirm destructive-operation reminders and warning
   badges inspect each command. Check the `opencode web` / `serve --hostname
-  0.0.0.0` reply path reaches the host through loopback. A missing Clawd
+  0.0.0.0` reply path reaches the host through loopback. A missing Orcamon
   endpoint must leave the decision in OpenCode's native UI. This extends the
   macOS source/real-machine v2.0.15 checks from 2026-09-24; the packaged asset
   still needs its own spot check.
 - Host version controls OpenCode registration: confirmed v2 writes `plugins`,
-  confirmed v1 removes only Clawd-owned v2 entries, and unknown leaves
+  confirmed v1 removes only Orcamon-owned v2 entries, and unknown leaves
   `plugins` untouched. Verify `CLAWD_OPENCODE_HOST` recovers from failed host
   detection, then remove the override. For OpenCode 2.x, run
   `opencode service restart` after updating the plugin; a new session alone
   may retain the old shared service. For OpenCode 1.x, restart opencode.
 - Windows packaged opencode acceptance (#1026, requires a real opencode 1.18.31):
-  install the Program Files Clawd package, confirm the opencode config points at
+  install the Program Files Orcamon package, confirm the opencode config points at
   `%USERPROFILE%\.clawd\integrations\...\generations\<hash>\opencode-plugin` (never
   `app.asar.unpacked`), and that the managed five-file generation bytes/hash match the
   packaged source with no deny-write ACL. Start a real opencode session and confirm
-  exactly one Clawd state stream and one permission request per interaction (no double
-  load from a duplicate entry). Restart Clawd twice and confirm startup sync is
+  exactly one Orcamon state stream and one permission request per interaction (no double
+  load from a duplicate entry). Restart Orcamon twice and confirm startup sync is
   idempotent. Repair a single legacy/missing legacy entry and confirm in-place
   migration with the source untouched; arrange a modified Clawd-like copy and confirm
   Install/Repair fail closed with Doctor needs-review and no Fix. Uninstall and confirm
   proven-owned entries are gone, Settings shows uninstalled/disabled, third-party
   plugin/tuple/options are unchanged, and residual generation files (if any) no longer
-  emit events after Clawd is removed. Source-level tests do not satisfy this item.
+  emit events after Orcamon is removed. Source-level tests do not satisfy this item.
 - Settings -> Agents -> Install Reasonix succeeds on Windows when paths contain
   spaces, and the written command uses the EncodedCommand path when needed.
 - Install TraeCode on Windows with Node under `C:\Program Files`, enable the
@@ -498,13 +498,13 @@ upgrade path.
 - Set `REASONIX_HOME` to an unresolved variable and confirm install/sync fails
   closed without writing `settings.json` into the launch directory.
 - Install ZCode and confirm lifecycle events plus a real `PermissionRequest`
-  reach Clawd. Exercise manual Allow and Deny, then confirm no-decision falls
+  reach Orcamon. Exercise manual Allow and Deny, then confirm no-decision falls
   back to ZCode's native permission flow and permission automation stays
   unavailable. From an Orca pane, jump back to the session and confirm the
   validated pane key focuses the correct pane locally and over managed Remote SSH.
-- Install QwenWork on Windows or macOS and confirm lifecycle state reaches Clawd,
+- Install QwenWork on Windows or macOS and confirm lifecycle state reaches Orcamon,
   `PermissionRequest` / `PermissionDenied` remain observation-only, and uninstall
-  removes only Clawd-managed hook entries.
+  removes only Orcamon-managed hook entries.
 - Remote SSH profile with connect-on-launch connects after startup; repeat with
   local port 23333 occupied so the server binds a later port and the tunnel still
   targets the real bound port.
@@ -525,7 +525,7 @@ upgrade path.
 - Queue Slack notifications while its sender is busy; confirm none are lost
   and a permission alert can use its separate lane.
 - End a Claude turn and deliver a trailing `SubagentStop`; completion animation
-  and notification must remain. Restart Clawd with an idle Claude session and
+  and notification must remain. Restart Orcamon with an idle Claude session and
   reboot after a normally ended turn, including one with background work;
   neither may return as working or interrupted.
 - Run a Codex memory consolidation and confirm no `memories` worker card appears
@@ -533,7 +533,7 @@ upgrade path.
 - On an existing imported Codex Pet, upgrade from v1.1.0 and confirm its
   juggling pose refreshes once without losing the imported theme.
 - Enable Discord Rich Presence without animation mirroring, then opt into the
-  animation mirror. Confirm coarse status text remains stable, supported Clawd
+  animation mirror. Confirm coarse status text remains stable, supported Orcamon
   animations use the repository-hosted GIFs, and disabling the option returns
   to state-based presence.
 
@@ -549,7 +549,7 @@ upgrade path.
   without a valid fence, then use a small fence and invalid/missing fence input.
   Targets must remain reachable and on-screen, with invalid input falling back
   safely.
-- Dizzy spin: on the Clawd theme, circle the cursor rapidly and confirm dizzy
+- Dizzy spin: on the Orcamon theme, circle the cursor rapidly and confirm dizzy
   triggers; repeat on Calico/Cloudling and confirm no unsupported-state glitch.
 - Low-power idle mode: verify sleeping/Cloudling static sleep behavior and that
   the HUD can be reclaimed/reopened without a blank surface.
@@ -558,7 +558,7 @@ upgrade path.
   remains available from the separately downloaded theme package.
 - Opt into mini peek hold and sleep peek and confirm each appears at the
   intended state boundary. Check selectable-only idle visuals appear only
-  after selection. On the built-in Clawd theme, play its idle bubble on both
+  after selection. On the built-in Orcamon theme, play its idle bubble on both
   halves of the screen and confirm it mirrors on the right; repeat with an
   opted-in custom idle animation.
 - Right-click Hide pet / Show pet still works; while hidden, a newly arriving
@@ -614,7 +614,7 @@ upgrade path.
 - while editing text in a permission
   or elicitation bubble, the pet drops behind the input surface and the IME
   candidate window remains visible; ending edit restores stationary behavior.
-- put Clawd in the background, then
+- put Orcamon in the background, then
   click Settings and Dashboard once each. The first click must reach the page.
 - restart Remote SSH monitoring
   during a Codex Desktop thread and replay real turn-split rollouts. Confirm
@@ -862,7 +862,7 @@ explicitly; do not replace it with a mutable major-version tag.
   artifact. If it is enabled, confirm the `submit` job reports either the new PR
   URL or an intentional `already-published` / `open-pull-request` skip.
 - Track Microsoft's validation, moderator review, merge, and catalog-publish
-  result. A successful Clawd workflow or an opened PR alone does **not** publish
+  result. A successful Orcamon workflow or an opened PR alone does **not** publish
   the release.
 - Historical v0.15.0 locale links pointed at v0.14.0. The output gate rewrites
   both links to the current release tag; never copy metadata from a prior

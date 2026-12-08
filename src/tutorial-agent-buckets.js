@@ -22,7 +22,7 @@ const { DEFAULT_INTEGRATION_INSTALLED_IDS } = require("./prefs");
 // #895: cleanup carries two guards, because getting it wrong tells a user with
 // a working agent to disconnect it.
 //   1. Default integrations (claude-code, codex) are exempt. Their parent dirs
-//      are unreliable evidence — Clawd's own Claude sync creates ~/.claude —
+//      are unreliable evidence — Orcamon's own Claude sync creates ~/.claude —
 //      and `docs/plans/plan-agent-install-detection-prompts.md` already ruled
 //      that cleanup prompts must skip them, referencing the prefs list rather
 //      than hardcoding ids. Settings satisfied that rule only by accident (it

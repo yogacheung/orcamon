@@ -4,7 +4,7 @@
 //
 // As of the JSONL-approval-heuristic removal, Codex approval awareness flows
 // ONLY through the official PermissionRequest hook. If PermissionRequest itself
-// fails to register, is disabled, or needs Codex /hooks review, Clawd cannot
+// fails to register, is disabled, or needs Codex /hooks review, Orcamon cannot
 // show approval prompts. Optional hooks awaiting review do not affect approval
 // prompts. This module surfaces that health so the Agents-tab badge and startup
 // nudge agree with the Doctor modal — they all

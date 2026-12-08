@@ -1,7 +1,7 @@
 {
   "name": "clawd-mimocode-plugin",
   "version": "0.1.0",
-  "description": "Orcamon plugin for mimocode — reports session/tool events to the Clawd desktop pet",
+  "description": "Orcamon plugin for mimocode — reports session/tool events to the Orcamon desktop pet",
   "type": "module",
   "main": "index.mjs",
   "private": true,

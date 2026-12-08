@@ -1,5 +1,5 @@
 // mimocode agent configuration
-// Perception via mimocode Plugin SDK (@mimo-ai/plugin): event hook → HTTP POST to Clawd
+// Perception via mimocode Plugin SDK (@mimo-ai/plugin): event hook → HTTP POST to Orcamon
 // Plugin registered in ~/.config/mimocode/mimocode.jsonc "plugin" array (global scope)
 //
 // eventMap/capabilities are the shared opencode-family contract — identical

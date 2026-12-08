@@ -253,7 +253,7 @@ function attach(pi, deps = {}) {
   pi.on("tool_result", (nativeEvent, ctx) => {
     const isError = !!(nativeEvent && nativeEvent.isError);
     // Await failed tool delivery so a following lifecycle event cannot hide
-    // the error state before Clawd receives it.
+    // the error state before Orcamon receives it.
     return send(
       isError ? "error" : "working",
       isError ? "PostToolUseFailure" : "PostToolUse",

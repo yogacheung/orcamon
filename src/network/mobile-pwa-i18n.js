@@ -49,8 +49,8 @@ const STRINGS = {
 
     notifyTaskCompleteTitle: "Task finished",
     notifyTaskCompleteBody: "{label} completed a task",
-    notifyPermissionTitle: "Clawd needs permission",
-    notifyPermissionBody: "Clawd has a permission request waiting.",
+    notifyPermissionTitle: "Orcamon needs permission",
+    notifyPermissionBody: "Orcamon has a permission request waiting.",
 
     pairPrompt: "Enter the pairing code shown in the desktop Settings",
     pairEmpty: "Enter the pairing code",
@@ -128,8 +128,8 @@ const STRINGS = {
 
     notifyTaskCompleteTitle: "任务完成",
     notifyTaskCompleteBody: "{label} 已完成任务",
-    notifyPermissionTitle: "Clawd 需要权限",
-    notifyPermissionBody: "Clawd 有一个待处理的权限请求。",
+    notifyPermissionTitle: "Orcamon 需要权限",
+    notifyPermissionBody: "Orcamon 有一个待处理的权限请求。",
 
     pairPrompt: "输入电脑设置页上的配对码",
     pairEmpty: "请输入配对码",
@@ -207,8 +207,8 @@ const STRINGS = {
 
     notifyTaskCompleteTitle: "任務完成",
     notifyTaskCompleteBody: "{label} 已完成任務",
-    notifyPermissionTitle: "Clawd 需要權限",
-    notifyPermissionBody: "Clawd 有一個待處理的權限請求。",
+    notifyPermissionTitle: "Orcamon 需要權限",
+    notifyPermissionBody: "Orcamon 有一個待處理的權限請求。",
 
     pairPrompt: "輸入電腦設定頁上的配對碼",
     pairEmpty: "請輸入配對碼",
@@ -286,8 +286,8 @@ const STRINGS = {
 
     notifyTaskCompleteTitle: "작업 완료",
     notifyTaskCompleteBody: "{label} 작업 완료",
-    notifyPermissionTitle: "Clawd 권한 필요",
-    notifyPermissionBody: "Clawd에 처리 대기 중인 권한 요청이 있습니다.",
+    notifyPermissionTitle: "Orcamon 권한 필요",
+    notifyPermissionBody: "Orcamon에 처리 대기 중인 권한 요청이 있습니다.",
 
     pairPrompt: "데스크톱 설정 페이지의 페어링 코드를 입력하세요",
     pairEmpty: "페어링 코드를 입력하세요",
@@ -365,8 +365,8 @@ const STRINGS = {
 
     notifyTaskCompleteTitle: "タスク完了",
     notifyTaskCompleteBody: "{label} がタスクを完了しました",
-    notifyPermissionTitle: "Clawd が権限を要求しています",
-    notifyPermissionBody: "Clawd に保留中の権限リクエストがあります。",
+    notifyPermissionTitle: "Orcamon が権限を要求しています",
+    notifyPermissionBody: "Orcamon に保留中の権限リクエストがあります。",
 
     pairPrompt: "デスクトップの設定ページに表示されるペアリングコードを入力してください",
     pairEmpty: "ペアリングコードを入力してください",
@@ -444,8 +444,8 @@ const STRINGS = {
 
     notifyTaskCompleteTitle: "Tarefa concluída",
     notifyTaskCompleteBody: "{label} concluiu uma tarefa",
-    notifyPermissionTitle: "Clawd precisa de permissão",
-    notifyPermissionBody: "Clawd tem uma solicitação de permissão pendente.",
+    notifyPermissionTitle: "Orcamon precisa de permissão",
+    notifyPermissionBody: "Orcamon tem uma solicitação de permissão pendente.",
 
     pairPrompt: "Digite o código de pareamento mostrado nas configurações do desktop",
     pairEmpty: "Digite o código de pareamento",
@@ -523,8 +523,8 @@ const STRINGS = {
 
     notifyTaskCompleteTitle: "Tarea completada",
     notifyTaskCompleteBody: "{label} completó una tarea",
-    notifyPermissionTitle: "Clawd necesita permiso",
-    notifyPermissionBody: "Clawd tiene una solicitud de permiso pendiente.",
+    notifyPermissionTitle: "Orcamon necesita permiso",
+    notifyPermissionBody: "Orcamon tiene una solicitud de permiso pendiente.",
 
     pairPrompt: "Escribe el código de emparejamiento mostrado en los ajustes del escritorio",
     pairEmpty: "Escribe el código de emparejamiento",

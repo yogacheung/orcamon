@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Clawd — Gemini CLI hook (stdin JSON with hook_event_name; stdout JSON for gating hooks)
+// Orcamon — Gemini CLI hook (stdin JSON with hook_event_name; stdout JSON for gating hooks)
 // Registered in ~/.gemini/settings.json by hooks/gemini-install.js
 
 const { postStateToRunningServer, readHostPrefix, applyWslSourceFields } = require("./server-config");
 const { createPidResolver, readStdinJson, getPlatformConfig, applyOrcaPaneKey } = require("./shared-process");
 
-// Gemini hook event → { state, event } for the Clawd state machine
+// Gemini hook event → { state, event } for the Orcamon state machine
 const HOOK_MAP = {
   SessionStart:  { state: "idle",         event: "SessionStart" },
   SessionEnd:    { state: "sleeping",     event: "SessionEnd" },
@@ -173,7 +173,7 @@ let safetyTimer = null;
 
 // Write the stdout response exactly once. Kept separate from process exit so the
 // hook can answer Gemini immediately yet still let the fire-and-forget POST to
-// Clawd leave the process before it tears down.
+// Orcamon leave the process before it tears down.
 function writeStdoutOnce(outLine) {
   if (_wrote) return;
   _wrote = true;

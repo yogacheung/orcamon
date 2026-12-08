@@ -11,10 +11,10 @@ The source is an opt-in distribution channel for existing official `amd64` relea
 - Public bundle: `distribution/apt/archive-key.asc`. The primary secret and revocation certificate are kept offline in an encrypted disk image. Only the signing subkey is in the `apt-production` environment.
 - Preview run: [41150329833](https://github.com/yogacheung/orcamon/actions/runs/41150329833).
 - First production run (`publish=true`, `initial=true`, main `8b9a54bc`): [41155483770](https://github.com/yogacheung/orcamon/actions/runs/41155483770). Total 53 seconds, deploy job 20 seconds.
-- Published: Clawd 1.4.0, 1.3.0, 1.2.0 and `clawd-apt-source` 1.0.0. The 112,008,612-byte 1.4.0 package is served with the same size and SHA-256 as the release asset.
+- Published: Orcamon 1.4.0, 1.3.0, 1.2.0 and `clawd-apt-source` 1.0.0. The 112,008,612-byte 1.4.0 package is served with the same size and SHA-256 as the release asset.
 - Host: `https://apt.clawdondesk.com/`. The certificate was issued before the first deployment, HTTPS is enforced and the domain is verified. The old `rullerzhou-afk.github.io/orcamon/` address returns 301 to the new host.
 - Headers: `server: GitHub.com`, `cache-control: max-age=600`, `x-cache` HIT/MISS, HTTP/2.
-- Live acceptance: [41155929686](https://github.com/yogacheung/orcamon/actions/runs/41155929686). Each system followed the guide: checksum check of the source package, `apt install`, `apt update --error-on=any`, candidate check, upgrade, later-update commands, `apt remove` keeps the source, `apt purge` removes source and key, and Clawd stays installed.
+- Live acceptance: [41155929686](https://github.com/yogacheung/orcamon/actions/runs/41155929686). Each system followed the guide: checksum check of the source package, `apt install`, `apt update --error-on=any`, candidate check, upgrade, later-update commands, `apt remove` keeps the source, `apt purge` removes source and key, and Orcamon stays installed.
 
 | System | apt / verifier | Upgrade 1.3.0 to 1.4.0 | Profile kept | Sandbox | App answered `/state` |
 |---|---|---|---|---|---|
@@ -58,7 +58,7 @@ The source's address is `https://apt.clawdondesk.com/`: a DNS-only Cloudflare CN
 4. Commit the armored public bundle and full primary fingerprint in this activation record. Export **only the signing secret subkey** (GnuPG `--export-secret-subkeys PRIMARY_FINGERPRINT`) into environment secret `APT_SIGNING_SUBKEY`. The export must contain a stub, not usable primary secret material. CI checks `sec` availability before signing. Use a dedicated CI subkey without an interactive passphrase; the Actions secret/environment supplies access control. Put the uppercase 40-character primary fingerprint in environment variable `APT_FINGERPRINT`. The secret is never a repository-wide secret.
 5. Run **Publish APT source** with `publish=false`. This uses a disposable key and uploads a preview artifact, never production secrets or Pages. Inspect the generated guide, source package, package list and size. Do not install a preview source package on a normal machine.
 6. On `main`, run the same workflow with `publish=true`, `initial=true` exactly for the first activation. It publishes the latest existing stable releases (currently 1.4.0, 1.3.0, 1.2.0); no new app release is required. `initial` permits only a 404 for the previous InRelease. Other prior-site, authentication and validation errors still fail.
-7. Verify the deployed HTTPS URL and public key fingerprint. On a disposable supported amd64 system, follow the guide verbatim, confirm `apt update` authenticates, `apt-cache policy` selects the expected release, and install/upgrade an older real Clawd package. Confirm profile retention, sandbox permissions, AppArmor behavior and startup. Record deployment duration, cache headers, and a subsequent complete-snapshot transition with old by-hash URLs still working.
+7. Verify the deployed HTTPS URL and public key fingerprint. On a disposable supported amd64 system, follow the guide verbatim, confirm `apt update` authenticates, `apt-cache policy` selects the expected release, and install/upgrade an older real Orcamon package. Confirm profile retention, sandbox permissions, AppArmor behavior and startup. Record deployment duration, cache headers, and a subsequent complete-snapshot transition with old by-hash URLs still working.
 8. Test the release dispatcher invokes the main workflow and that a tag ref cannot enter `apt-production`. Future publication can be recovered with manual `publish=true`, `initial=false`. Only after the source and guide work should an app version containing the APT button be released.
 
 Tagged app builds enforce this ordering with `repository.py verify-live`: the reviewed production public key must exist, the live repository must authenticate with it, and the guide must be reachable. Manual validation builds remain available before activation. If this gate fails, restore or activate the source before retrying the release; do not publish an app pointing users at a missing guide.
@@ -108,9 +108,9 @@ A compromised signing key requires revocation/incident handling and a new review
 
 Retain `.deb` in `latest-linux.yml`; old installations with a functioning privileged updater can still bootstrap into the new app. Do not rewrite already published 1.4.0 notes. Include this text in the first release containing the new app behavior, with the source already live:
 
-> **Linux `.deb` updates now use APT.** Existing users can add the official source once using the [migration guide](https://apt.clawdondesk.com/), even if the old in-app update failed. Quit Clawd before updating, then reopen it. AppImage keeps its in-app updater.
+> **Linux `.deb` updates now use APT.** Existing users can add the official source once using the [migration guide](https://apt.clawdondesk.com/), even if the old in-app update failed. Quit Orcamon before updating, then reopen it. AppImage keeps its in-app updater.
 
-> **Linux `.deb` 改用 APT 更新。** 旧用户可按[迁移指南](https://apt.clawdondesk.com/#chinese)接入一次官方软件源，无需先修好旧版应用内更新。更新前请退出 Clawd，完成后重新打开。AppImage 保留应用内更新。
+> **Linux `.deb` 改用 APT 更新。** 旧用户可按[迁移指南](https://apt.clawdondesk.com/#chinese)接入一次官方软件源，无需先修好旧版应用内更新。更新前请退出 Orcamon，完成后重新打开。AppImage 保留应用内更新。
 
 README and setup/limitations links are included in this change. A response to issue #1221 is a separate external communication and is not posted by the build or this implementation.
 
@@ -122,7 +122,7 @@ On a failed run, inspect validation output and retry after fixing the cause. The
 
 ## Validation scope
 
-`APT validation` tests real APT/GPG/dpkg behavior on the supported distro matrix, builds current Linux package artifacts, and upgrades real previously published Clawd packages on a disposable amd64 runner. Tests cover authentication, tampering, package pinning, bootstrap reproducibility, configuration lifecycle, prior by-hash reuse, immutable bytes and rollback rejection.
+`APT validation` tests real APT/GPG/dpkg behavior on the supported distro matrix, builds current Linux package artifacts, and upgrades real previously published Orcamon packages on a disposable amd64 runner. Tests cover authentication, tampering, package pinning, bootstrap reproducibility, configuration lifecycle, prior by-hash reuse, immutable bytes and rollback rejection.
 
 Container/runner success does not claim desktop GUI acceptance, actual running-app replacement behavior, AppImage Download/Restart Now/Later on a real desktop, or live Pages/CDN transition acceptance. Those must be recorded separately before the corresponding release/production acceptance.
 

@@ -14,7 +14,7 @@ const UPDATE_ERROR_DETAIL_MAX_LENGTH = 8 * 1024;
 const UPDATE_ERROR_COPY = Object.freeze({
   NETWORK_OFFLINE: {
     suffix: "NetworkOffline",
-    message: "Clawd could not reach the update service because the network appears to be offline.",
+    message: "Orcamon could not reach the update service because the network appears to be offline.",
     nextStep: "Reconnect to the internet, then check for updates again.",
   },
   DNS_FAILED: {
@@ -49,7 +49,7 @@ const UPDATE_ERROR_COPY = Object.freeze({
   },
   GIT_FETCH_FAILED: {
     suffix: "GitFetch",
-    message: "Clawd could not fetch the latest source revision.",
+    message: "Orcamon could not fetch the latest source revision.",
     nextStep: "Check the Git remote and network connection, then try again.",
   },
   GIT_REMOTE_OR_BRANCH: {
@@ -65,7 +65,7 @@ const UPDATE_ERROR_COPY = Object.freeze({
   UPDATER_UNAVAILABLE: {
     suffix: "UpdaterUnavailable",
     message: "The packaged updater is unavailable in this installation.",
-    nextStep: "Restart Clawd or reinstall it from the latest official package.",
+    nextStep: "Restart Orcamon or reinstall it from the latest official package.",
   },
   NO_COMPATIBLE_ASSET: {
     suffix: "NoAsset",
@@ -84,17 +84,17 @@ const UPDATE_ERROR_COPY = Object.freeze({
   },
   DISK_OR_PERMISSION: {
     suffix: "DiskPermission",
-    message: "Clawd could not write the update because of disk space or file permissions.",
+    message: "Orcamon could not write the update because of disk space or file permissions.",
     nextStep: "Free disk space or check install-folder permissions, then retry.",
   },
   DEPENDENCY_INSTALL_FAILED: {
     suffix: "Dependency",
     message: "Updated dependencies could not be installed.",
-    nextStep: "Run npm install in the Clawd repository, then restart Clawd.",
+    nextStep: "Run npm install in the Orcamon repository, then restart Orcamon.",
   },
   UNKNOWN: {
     suffix: "Unknown",
-    message: "Clawd encountered an unexpected error while updating.",
+    message: "Orcamon encountered an unexpected error while updating.",
     nextStep: "Copy the error details and try again later.",
   },
 });
@@ -678,7 +678,7 @@ function initUpdater(ctx, deps = {}) {
     return showInfoBubble(
       "up-to-date",
       t("updateNotAvailable", "You're Up to Date"),
-      t("updateNotAvailableMsg", "Clawd v{version} is the latest version.").replace("{version}", displayVersion),
+      t("updateNotAvailableMsg", "Orcamon v{version} is the latest version.").replace("{version}", displayVersion),
       {
         version,
         actions: [{ id: "dismiss", label: t("dismiss", "Dismiss"), variant: "secondary" }],
@@ -1014,7 +1014,7 @@ function initUpdater(ctx, deps = {}) {
   function availableUpdateCopy(mode) {
     if (mode === "deb") return {
       primaryLabel: t("updateWithApt", "Update with APT"),
-      messageKey: t("updateAptMsg", "v{version} is released. Open the APT guide, quit Clawd, then update and reopen it. The APT source may take a few minutes to catch up."),
+      messageKey: t("updateAptMsg", "v{version} is released. Open the APT guide, quit Orcamon, then update and reopen it. The APT source may take a few minutes to catch up."),
     };
     if (mode === "manual") return {
       primaryLabel: t("openUpdateDownloads", "Open Downloads"),
@@ -1090,7 +1090,7 @@ function initUpdater(ctx, deps = {}) {
         title: t("updateReady", "Update Ready"),
         message: t(
           "updateReadyMsg",
-          "v{version} has been downloaded. Restart now to finish updating, or choose Later to finish after you quit and reopen Clawd."
+          "v{version} has been downloaded. Restart now to finish updating, or choose Later to finish after you quit and reopen Orcamon."
         ).replace("{version}", displayVersion),
         version,
         actions: [
@@ -1140,7 +1140,7 @@ function initUpdater(ctx, deps = {}) {
     void showInfoBubble(
       "downloading",
       t("updateInstalling", "Installing Update..."),
-      t("updateInstallingMsg", "Preparing the update. Clawd will restart when it is ready."),
+      t("updateInstallingMsg", "Preparing the update. Orcamon will restart when it is ready."),
       { version }
     );
 
@@ -1180,7 +1180,7 @@ function initUpdater(ctx, deps = {}) {
       title: t("nativeArm64Available", "Native ARM64 Build Available"),
       message: t(
         "nativeArm64AvailableMsg",
-        "Clawd v{version} has a native Windows ARM64 installer. Install it for better performance and battery life?"
+        "Orcamon v{version} has a native Windows ARM64 installer. Install it for better performance and battery life?"
       ).replace("{version}", displayVersion),
       version,
       actions: [
@@ -1256,7 +1256,7 @@ function initUpdater(ctx, deps = {}) {
 
     await showSuccessBubble({
       title: t("updateReady", "Update Ready"),
-      message: t("gitUpdateRestarting", "Update complete. Restarting Clawd now..."),
+      message: t("gitUpdateRestarting", "Update complete. Restarting Orcamon now..."),
     });
     await new Promise((resolve) => setTimeout(resolve, 1200));
     hideBubble();

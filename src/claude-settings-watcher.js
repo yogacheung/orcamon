@@ -506,7 +506,7 @@ function createClaudeSettingsWatcher(ctx = {}) {
       // A transient resolver I/O/plan failure must not permanently stop the
       // patrol, fake a healthy report, or drive a blind repair. Degrade and
       // schedule the next read-only check. A source-script-missing reason is
-      // the one durable case: no repair can succeed until Clawd is reinstalled.
+      // the one durable case: no repair can succeed until Orcamon is reinstalled.
       const reasonCode = report.degradedReason || "resolver-failed";
       const sourceMissing = reasonCode === "source-script-missing";
       if (sourceMissing && !sourceMissingLogged) {
@@ -523,7 +523,7 @@ function createClaudeSettingsWatcher(ctx = {}) {
         issueSignature: null,
         issues: [],
         message: sourceMissing
-          ? "Claude hook source script is missing; reinstall or re-extract Clawd"
+          ? "Claude hook source script is missing; reinstall or re-extract Orcamon"
           : (report.message || "Claude hook path resolution failed; will retry"),
       });
       scheduleHealthCheck(healthCheckIntervalMs, "periodic-health");
@@ -544,7 +544,7 @@ function createClaudeSettingsWatcher(ctx = {}) {
         source: reason,
         issueSignature: null,
         issues: report.issues,
-        message: "Claude hook source script is missing; reinstall or re-extract Clawd",
+        message: "Claude hook source script is missing; reinstall or re-extract Orcamon",
       });
       scheduleHealthCheck(healthCheckIntervalMs, "periodic-health");
       return;

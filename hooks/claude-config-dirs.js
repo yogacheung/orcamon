@@ -2,7 +2,7 @@
 
 // Claude Code picks its config folder (settings, sessions, login) from
 // CLAUDE_CONFIG_DIR, and people often run two side by side, for example
-// ~/.claude and ~/.claude-work. Clawd always manages the folder it resolves
+// ~/.claude and ~/.claude-work. Orcamon always manages the folder it resolves
 // itself (the "primary" one) and can also manage extra folders listed in
 // prefs.agents["claude-code"].configDirs. Each entry is { dir, label }; an
 // entry whose dir is the primary folder only carries that folder's label.
@@ -85,7 +85,7 @@ function defaultClaudeConfigDir(options = {}) {
   return pathApiFor(currentPlatform(options)).join(homeDir, ".claude");
 }
 
-// The folder Clawd's own process would use: CLAUDE_CONFIG_DIR, else ~/.claude.
+// The folder Orcamon's own process would use: CLAUDE_CONFIG_DIR, else ~/.claude.
 // Mirrors hooks/install.js resolveClaudeHome().
 function resolvePrimaryClaudeConfigDir(options = {}) {
   const env = options.env || process.env;
@@ -129,7 +129,7 @@ function extraClaudeConfigDirs(entries, options = {}) {
 
 // Label for a session's folder. A null/empty dir means the session ran
 // without CLAUDE_CONFIG_DIR, i.e. in ~/.claude. Labels are only worth showing
-// when Clawd manages more than one folder; otherwise "" (no chip).
+// when Orcamon manages more than one folder; otherwise "" (no chip).
 function claudeProfileLabelFor(dir, effective, options = {}) {
   if (!Array.isArray(effective) || effective.length < 2) return "";
   const target = normalizeClaudeConfigDir(dir, options) || defaultClaudeConfigDir(options);

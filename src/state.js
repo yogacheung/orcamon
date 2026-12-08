@@ -2412,7 +2412,7 @@ function scheduleClaudeTranscriptCompletionProbe(sessionId, transcriptPath, allo
     }
 
     // Claude transcript entries carry the raw `session_id` (UUID) that Claude
-    // emitted, not Clawd's canonical session key (#908). The probe map is keyed
+    // emitted, not Orcamon's canonical session key (#908). The probe map is keyed
     // by the canonical id, so filter the transcript by the session's raw id.
     // Stored sessions always carry a rawSessionId (it falls back to the session
     // key at construction, and a missing wire identity is represented as
@@ -2587,7 +2587,7 @@ function mergeSessionProcessMetadata(existing, incoming = {}, options = {}) {
   };
 }
 
-// Trae stores the session title server-side, so Clawd derives it from the
+// Trae stores the session title server-side, so Orcamon derives it from the
 // first prompt line. The first title that reaches the server wins — a title
 // whose POST fails is not permanently claimed, and follow-up prompts never
 // overwrite the first one (matching Trae's constant session title).

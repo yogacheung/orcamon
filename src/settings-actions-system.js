@@ -52,7 +52,7 @@ const autoStartWithClaude = {
 };
 
 // autoStartWithCodex controls a durable gate read by the retained official
-// Codex hook while Clawd is offline. Every toggle first publishes false. The
+// Codex hook while Orcamon is offline. Every toggle first publishes false. The
 // main-process post-commit subscriber publishes the effective true value only
 // after prefs persistence succeeds, so a failed commit can never leave a newly
 // enabled cold-launch permission behind.
@@ -236,7 +236,7 @@ function restartClawd(payload, deps) {
   }
   try {
     deps.restartClawd();
-    return { status: "ok", message: "Clawd is restarting" };
+    return { status: "ok", message: "Orcamon is restarting" };
   } catch (err) {
     return { status: "error", message: `restartClawd: ${err && err.message}` };
   }

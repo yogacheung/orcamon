@@ -5,7 +5,7 @@
 // This is the deliberate counterpart to session-recovery-lease.js, not an
 // extension of it. A lease answers "is this session still running?", so it
 // fails closed: loadActiveRecoveryLeases() unlinks any record whose PID is
-// gone. After an OS restart every recorded PID is gone, so the first Clawd
+// gone. After an OS restart every recorded PID is gone, so the first Orcamon
 // launch after a reboot erases exactly the rows a user needs to find the
 // conversation they lost.
 //

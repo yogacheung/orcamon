@@ -1,7 +1,7 @@
 """Orcamon plugin for Hermes Agent.
 
 This is intentionally stdlib-only. It forwards conservative Hermes state events
-to Clawd's local /state endpoint when Clawd is running and never raises out of
+to Orcamon's local /state endpoint when Orcamon is running and never raises out of
 a Hermes hook callback.
 """
 
@@ -57,7 +57,7 @@ HOOK_TO_STATE: Dict[str, Tuple[str, str]] = {
     "pre_tool_call": ("working", "PreToolUse"),
     "post_tool_call": ("working", "PostToolUse"),
     # Hermes on_session_end fires at the end of every run_conversation turn,
-    # not only when the CLI exits, so Clawd should treat it like turn stop.
+    # not only when the CLI exits, so Orcamon should treat it like turn stop.
     "on_session_end": ("attention", "Stop"),
     # Hermes on_session_finalize is the real boundary for session rotation and
     # gateway eviction; one-shot `hermes -z` did not emit it in local QA.
@@ -113,12 +113,12 @@ _process_meta_started = False
 _process_meta_resolved = False
 _process_meta: Dict[str, Any] = {}
 
-# Clawd only listens on 127.0.0.1. urllib.request.urlopen() inherits
+# Orcamon only listens on 127.0.0.1. urllib.request.urlopen() inherits
 # HTTP_PROXY/HTTPS_PROXY from the user's shell, and some proxy environments do
 # not exempt loopback even when the destination is explicit. Sending local
 # state or a blocking permission request through that proxy produces false
 # 502s (verified in a real WSL Hermes run for #540). Use one explicit no-proxy
-# opener for every Clawd request; this must cover both /state and /permission.
+# opener for every Orcamon request; this must cover both /state and /permission.
 _LOCAL_URL_OPENER = request.build_opener(request.ProxyHandler({}))
 
 
@@ -487,13 +487,13 @@ def _post_state(body: Dict[str, Any]) -> None:
 
 
 def _post_permission(tool_name: str, tool_input: dict, session_id: str, platform: str = "") -> Optional[dict]:
-    """POST to Clawd's /permission endpoint and block until user decides.
+    """POST to Orcamon's /permission endpoint and block until user decides.
 
-    Returns the JSON response body as a dict, or None if Clawd is unreachable,
+    Returns the JSON response body as a dict, or None if Orcamon is unreachable,
     returns 204 (no-decision), or the request fails.
 
     Respects the no-server cooldown to avoid blocking Hermes tool calls when
-    Clawd is known to be absent.  Before the long blocking POST, issues a short
+    Orcamon is known to be absent.  Before the long blocking POST, issues a short
     header probe so a non-Clawd service on a candidate port cannot block a
     Hermes tool call for up to PERMISSION_POST_TIMEOUT_SECONDS.
     """
@@ -518,7 +518,7 @@ def _post_permission(tool_name: str, tool_input: dict, session_id: str, platform
 
     probe_headers = _secure_request_headers(probe_transport)
     for port in _delivery_port_candidates(probe_transport):
-        # ── Short probe — verify Clawd is on this port before the long POST ──
+        # ── Short probe — verify Orcamon is on this port before the long POST ──
         # Reuse the existing GET /state health route instead of inventing a
         # plugin-only /probe endpoint.  The server includes CLAWD_SERVER_HEADER
         # on /state responses; non-Clawd services or stale candidate ports fail
@@ -1341,7 +1341,7 @@ def _handle_clarify_tool(**kwargs: Any):
     """Intercept clarify tool and show elicitation bubble via /permission.
 
     COMPROMISE — error-channel result injection:
-    When the user answers via the Clawd permission bubble, we return
+    When the user answers via the Orcamon permission bubble, we return
     ``{"action": "block", "message": "User selected: <answer>"}`` from
     ``pre_tool_call``.  Hermes' plugin contract translates this into a tool
     result of ``{"error": "User selected: <answer>"}`` (see
@@ -1354,8 +1354,8 @@ def _handle_clarify_tool(**kwargs: Any):
     cleaner path.
 
     Falls back to Hermes' native clarify dialog when:
-    - Clawd is unreachable (None result)
-    - Clawd returns 204 / no-decision
+    - Orcamon is unreachable (None result)
+    - Orcamon returns 204 / no-decision
     - The permission bubble fails to create
     """
     args = kwargs.get("args", {})
@@ -1439,10 +1439,10 @@ def _handle_permission_request(tool_name: str, **kwargs: Any):
         # Permission tools are opt-in gates. A bodyless/no-server result is
         # not user approval, and Hermes currently has no native approval UI
         # to hand this request back to. Fail closed without claiming that the
-        # user denied it; they can retry once Clawd can collect a decision.
+        # user denied it; they can retry once Orcamon can collect a decision.
         return {
             "action": "block",
-            "message": "Clawd did not return a permission decision. Retry the tool after approving it in Clawd.",
+            "message": "Orcamon did not return a permission decision. Retry the tool after approving it in Orcamon.",
         }
 
     decision = result.get("decision", "")
@@ -1461,7 +1461,7 @@ def _handle_permission_request(tool_name: str, **kwargs: Any):
     _handle_hook("pre_tool_call", **kwargs)
     return {
         "action": "block",
-        "message": "Clawd returned an unrecognized permission decision. Retry the tool after approving it in Clawd.",
+        "message": "Orcamon returned an unrecognized permission decision. Retry the tool after approving it in Orcamon.",
     }
 
 

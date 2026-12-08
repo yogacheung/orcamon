@@ -1,7 +1,7 @@
 "use strict";
 
 // DeepSeek Harness runs two carriers (web profile and desktop app) behind one
-// agent id. The bridge reports which profile it was loaded into so Clawd can
+// agent id. The bridge reports which profile it was loaded into so Orcamon can
 // offer an application-window jump only for the desktop carrier.
 const DSH_CARRIER_DESKTOP = "desktop";
 const DSH_AGENT_ID = "deepseek-harness";

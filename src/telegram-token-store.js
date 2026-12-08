@@ -2,7 +2,7 @@
 
 // Telegram bot token storage abstraction.
 //
-// The Clawd source must NEVER read the bot-token environment variable from the
+// The Orcamon source must NEVER read the bot-token environment variable from the
 // host process. The token lives only at `userData/telegram-approval.env`.
 // This module exposes a TelegramTokenStore interface so the native client takes
 // the store as a dependency rather than touching the env file directly.

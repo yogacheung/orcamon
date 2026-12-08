@@ -9,7 +9,7 @@ const path = require("node:path");
 const packageJson = require("../../package.json");
 
 const ENDPOINT = "https://api.kimi.com/coding/v1/usages";
-const USER_AGENT = `Clawd/${packageJson.version} KimiQuota/phase0-manual`;
+const USER_AGENT = `Orcamon/${packageJson.version} KimiQuota/phase0-manual`;
 const MAX_BODY_BYTES = 64 * 1024;
 const DEFAULT_TIMEOUT_MS = 8_000;
 const DECIMAL_RE = /^(?:0|[1-9]\d*)(?:\.\d+)?$/;

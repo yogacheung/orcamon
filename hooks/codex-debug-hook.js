@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Phase 0 Codex official-hooks sampler.
 //
-// This hook intentionally does not talk to Clawd's runtime server and writes
+// This hook intentionally does not talk to Orcamon's runtime server and writes
 // nothing to stdout. For PermissionRequest, empty stdout means "no hook
 // decision" in current Codex source, so Codex can continue its native flow.
 

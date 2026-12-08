@@ -71,7 +71,7 @@ body:
     id: last-known-working
     attributes:
       label: "最后一个正常工作的版本"
-      description: "可选。如果这是回归问题，请填写最后一个正常工作的 Clawd 版本或 commit。"
+      description: "可选。如果这是回归问题，请填写最后一个正常工作的 Orcamon 版本或 commit。"
 
   - type: textarea
     id: evidence

@@ -54,7 +54,7 @@ const PERSIST_DEBOUNCE_MS = 2000;
 // The host label is client-supplied (hooks read it from the deploy-written
 // prefix file, or fall back to the remote's hostname) and every tunnel
 // forwards into the same desktop port, so it cannot be origin-verified
-// here — the trust boundary is "machines the user deployed Clawd hooks to",
+// here — the trust boundary is "machines the user deployed Orcamon hooks to",
 // exactly as for the session cards' host grouping. Sanitize shape only:
 // control chars stripped, length capped, so a buggy reporter cannot pollute
 // the store/persist file with unbounded or unprintable keys.

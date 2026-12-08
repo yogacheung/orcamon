@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd — CodeBuddy hook (stdin JSON with hook_event_name; stdout JSON for gating hooks)
+// Orcamon — CodeBuddy hook (stdin JSON with hook_event_name; stdout JSON for gating hooks)
 // Registered in ~/.codebuddy/settings.json by hooks/codebuddy-install.js
 // CodeBuddy uses Claude Code-compatible hook format with identical event names.
 
@@ -17,7 +17,7 @@ const {
   processAlive,
 } = require("./shared-process");
 
-// CodeBuddy hook event → { state, event } for the Clawd state machine
+// CodeBuddy hook event → { state, event } for the Orcamon state machine
 const HOOK_MAP = {
   SessionStart:     { state: "idle",         event: "SessionStart" },
   SessionEnd:       { state: "sleeping",     event: "SessionEnd" },
@@ -131,7 +131,7 @@ const config = getPlatformConfig({
 // (`agent-harness.exe`, parent of the hook's shell) on Windows, never under a
 // process called codebuddy.exe; the stand-alone CLI keeps codebuddy.exe. Without
 // a live agent PID the Windows PID cache is never written, so every
-// UserPromptSubmit (cache-only by design) reaches Clawd without a source PID and
+// UserPromptSubmit (cache-only by design) reaches Orcamon without a source PID and
 // a freshly started conversation cannot be focused until its first tool event.
 // The IDE's extension host owns agent-harness.exe: one process serves every
 // chat in the window and is replaced on a window reload or crash (its PID cache
@@ -166,10 +166,10 @@ function stdoutForEvent() {
 // which is invalid JSON and logs an error on every hook invocation.
 const SAFETY_TIMEOUT_MS = 800;
 // Once stdout has been answered, the 800ms guard above has served its purpose.
-// The fire-and-forget POST to Clawd still needs the process alive to leave the
+// The fire-and-forget POST to Orcamon still needs the process alive to leave the
 // socket: on Windows the synchronous process-tree snapshot alone takes ~1.5s,
 // so an overdue safety timer firing right after the walk would process.exit()
-// before the POST completed and the session state would never reach Clawd
+// before the POST completed and the session state would never reach Orcamon
 // (same failure class as the WorkBuddy hook fix). After answering stdout we
 // re-arm a generous backstop whose only job is to reap a truly hung process;
 // the POST's own 100ms timeout settles the normal path in well under that.
@@ -180,7 +180,7 @@ let safetyTimer = null;
 
 // Write the stdout response exactly once. Kept separate from process exit so the
 // hook can answer CodeBuddy immediately yet still let the fire-and-forget POST
-// to Clawd leave the process before it exits.
+// to Orcamon leave the process before it exits.
 function writeStdoutOnce(outLine) {
   if (_wrote) return;
   _wrote = true;

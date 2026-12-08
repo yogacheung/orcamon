@@ -128,7 +128,7 @@
     "lookup-failed": "feishuApprovalLookupFailed",
   });
 
-  // Connection failures Clawd raises itself. Anything not listed here came from
+  // Connection failures Orcamon raises itself. Anything not listed here came from
   // the SDK and has no key to translate to.
   const FEISHU_CONNECTION_ERROR_KEYS = Object.freeze({
     "connection-timeout": "feishuApprovalErrorConnectionTimeout",
@@ -1903,7 +1903,7 @@
   // ── Feishu: approver + event subscription ──
 
   // The Feishu app must subscribe to card.action.trigger over a long
-  // connection, or button presses never reach Clawd (#493). The header states
+  // connection, or button presses never reach Orcamon (#493). The header states
   // the requirement; the step-by-step guide stays collapsed by default.
   function buildFeishuEventSubRow() {
     const steps = [

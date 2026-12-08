@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd - Claude Code statusline adapter.
+// Orcamon - Claude Code statusline adapter.
 // Registered as `statusLine.command` in ~/.claude/settings.json by
 // hooks/install.js (registerClaudeStatusline). Claude Code pipes a JSON
 // telemetry payload (model, workspace, context_window, rate_limits, etc.)

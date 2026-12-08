@@ -671,7 +671,7 @@ function handleStatePost(req, res, options) {
       // `host` is client-supplied and cannot be origin-verified (every
       // remote's reverse tunnel lands on the same local port) — same trust
       // model as the session cards' host grouping: machines the user
-      // deployed Clawd hooks to. The store shape-sanitizes the label.
+      // deployed Orcamon hooks to. The store shape-sanitizes the label.
       const acceptedClaudeQuota = localClaudeStatuslineMetadataAllowed ? claudeQuota : null;
       if (typeof ctx.updateAccountQuota === "function"
         && (antigravityQuota || acceptedClaudeQuota || codexQuota || codexSparkQuota)) {
@@ -772,7 +772,7 @@ function handleStatePost(req, res, options) {
           if (model && localClaudeStatuslineMetadataAllowed) metaUpdate.model = model;
           // OpenCode title changes ride the same metadata-only channel (the
           // placeholder → real title swap arrives on session.updated, which
-          // maps to no Clawd state). Not gated on the Claude telemetry flag —
+          // maps to no Orcamon state). Not gated on the Claude telemetry flag —
           // it's not Claude statusline data. A metadata-only title is always
           // formal: only hooks/clawd-hook.js and hooks/workbuddy-hook.js send
           // session_title_from_prompt, and neither sends it on a metadata-only
@@ -1077,7 +1077,7 @@ function handleStatePost(req, res, options) {
           (perm) => (perm.subagentId || null) === subagentId
         );
         // Native-fallback adapters (codex, qwen-code, zcode, deepseek-harness) answer
-        // their hook with "{}"/no-decision when Clawd has no real user
+        // their hook with "{}"/no-decision when Orcamon has no real user
         // decision, and the agent falls back to its own permission UI. For
         // them, a /state lifecycle sweep must NEVER fabricate a deny — the
         // user merely answered in the agent's native terminal. CC/CodeBuddy

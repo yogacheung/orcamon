@@ -3,7 +3,7 @@
 // Settings → Agents → Claude Code → Config folders.
 //
 // Claude Code keeps each profile (settings, sessions, login) in the folder
-// named by CLAUDE_CONFIG_DIR. Clawd always manages the folder it resolves
+// named by CLAUDE_CONFIG_DIR. Orcamon always manages the folder it resolves
 // itself; these commands add or remove extra folders, which receive the same
 // hooks so sessions from every profile reach the one pet, and rename the
 // label shown next to their sessions.
@@ -41,7 +41,7 @@ function buildCommit(snapshot, configDirs) {
   };
 }
 
-// Hooks only go into folders while Clawd is managing Claude hooks at all.
+// Hooks only go into folders while Orcamon is managing Claude hooks at all.
 function shouldWriteHooks(snapshot) {
   const claude = snapshot && snapshot.agents && snapshot.agents[CLAUDE_AGENT_ID];
   return !!(
@@ -70,7 +70,7 @@ async function addClaudeConfigDir(payload, deps = {}) {
   const dir = normalizeClaudeConfigDir(payload.dir);
   if (!dir) return { status: "error", message: "addClaudeConfigDir.dir must be an absolute folder path" };
   if (sameClaudeConfigDir(dir, primaryDir(deps))) {
-    return { status: "error", reason: "primary", message: "Clawd already manages this folder" };
+    return { status: "error", reason: "primary", message: "Orcamon already manages this folder" };
   }
   const snapshot = deps.snapshot || {};
   const entries = readEntries(snapshot);
@@ -110,8 +110,8 @@ async function removeClaudeConfigDir(payload, deps = {}) {
   const entries = readEntries(snapshot);
   const remaining = entries.filter((entry) => !sameClaudeConfigDir(entry.dir, dir));
   if (remaining.length === entries.length) return { status: "ok", noop: true };
-  // Removal always takes Clawd's hooks back out, even while automatic
-  // management is off: the folder is leaving Clawd's list either way.
+  // Removal always takes Orcamon's hooks back out, even while automatic
+  // management is off: the folder is leaving Orcamon's list either way.
   if (typeof deps.uninstallClaudeConfigDir === "function") {
     let result;
     try {

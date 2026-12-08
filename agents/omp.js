@@ -1,6 +1,6 @@
 // OMP (oh-my-pi) agent configuration
-// Perception via OMP extension: lifecycle event hook -> HTTP POST to Clawd.
-// OMP keeps its own execution model; Clawd is state-only here and must not add
+// Perception via OMP extension: lifecycle event hook -> HTTP POST to Orcamon.
+// OMP keeps its own execution model; Orcamon is state-only here and must not add
 // a permission layer on top of it.
 
 module.exports = {

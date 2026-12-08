@@ -86,7 +86,7 @@ async function main() {
     });
   });
   try {
-    // Refuse an occupied port; never stop or reuse an existing Clawd server.
+    // Refuse an occupied port; never stop or reuse an existing Orcamon server.
     server.listen(port, "127.0.0.1");
     await once(server, "listening");
     for (let iteration = 1; iteration <= repeat; iteration++) {

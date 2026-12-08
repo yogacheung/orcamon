@@ -92,7 +92,7 @@ function remediationText(details) {
   const first = details[0];
   if (!first || !first.remediation) return "";
   const { configPath: cfgPath, index, literal } = first.remediation;
-  return `Manual fix required: edit ${cfgPath}, plugin[${index}] = ${literal}, and replace it with the Clawd managed plugin path.`;
+  return `Manual fix required: edit ${cfgPath}, plugin[${index}] = ${literal}, and replace it with the Orcamon managed plugin path.`;
 }
 
 function makeResult(descriptor, status, fields = {}) {
@@ -202,7 +202,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
 
   // opencode v2 `plugins`-key assessment (issue #1039). Computed up front so
   // the final verdicts below can factor it in: a healthy v1 `plugin` entry
-  // with a missing v2 entry means an older Clawd installed this target, and
+  // with a missing v2 entry means an older Orcamon installed this target, and
   // Repair (register) converges both keys — but only when a v2 host is
   // actually present (upstream PR #1045 review: opencode <= 1.18.15 rejects
   // unknown top-level keys, so the key is neither required nor harmless for a
@@ -271,12 +271,12 @@ function inspectManagedOpencode(descriptor, options = {}) {
     }
     const owned = entries.filter((entry) => SAFE_CATEGORIES.has(entry.category));
     if (owned.length === 0) {
-      return { state: "missing", detail: `${v2Effective.path} has no Clawd ${cfg.v2PluginDirName} plugins-key entry` };
+      return { state: "missing", detail: `${v2Effective.path} has no Orcamon ${cfg.v2PluginDirName} plugins-key entry` };
     }
     if (owned.length > 1) {
       return {
         state: "duplicate",
-        detail: `${v2Effective.path} declares ${owned.length} Clawd v2 plugins-key entries`,
+        detail: `${v2Effective.path} declares ${owned.length} Orcamon v2 plugins-key entries`,
         entries: entries.map((entry) => entry.rawEntry),
       };
     }
@@ -296,7 +296,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
     if (remainingKeys.length) {
       v2Assessment = {
         state: "needs-review",
-        detail: `${remainingKeys.map((state) => state.path).join(", ")} still declares the "plugins" key, which opencode <= 1.18.15 rejects even when empty; no Clawd entry proves ownership of this key, so review it manually`,
+        detail: `${remainingKeys.map((state) => state.path).join(", ")} still declares the "plugins" key, which opencode <= 1.18.15 rejects even when empty; no Orcamon entry proves ownership of this key, so review it manually`,
       };
     }
   }
@@ -309,7 +309,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
       parentDirExists: true,
       configFileExists: true,
       configPath: effective.path,
-      detail: `the managed owner record is unreadable or not a valid Clawd target owner (${target.ownerPath}); inspect it manually before Repair`,
+      detail: `the managed owner record is unreadable or not a valid Orcamon target owner (${target.ownerPath}); inspect it manually before Repair`,
       ownerRecordState: ownerRead.state,
     });
   }
@@ -351,14 +351,14 @@ function inspectManagedOpencode(descriptor, options = {}) {
         parentDirExists: true,
         configFileExists: true,
         configPath: effective.path,
-        detail: `the managed source marker ${marker} is missing or not a regular file; the plugin is inert. Restore the Clawd source or uninstall to clear the residual managed files.`,
+        detail: `the managed source marker ${marker} is missing or not a regular file; the plugin is inert. Restore the Orcamon source or uninstall to clear the residual managed files.`,
         ownerRecordState: "source-marker-invalid",
         activeSourceMarker: marker,
       });
     }
   }
 
-  // Owner conflict: another live Clawd source owns this target. Compare under
+  // Owner conflict: another live Orcamon source owns this target. Compare under
   // the shared canonical identity and require a live regular-file marker.
   const sameSource = (ownerRead.state === "owned" && sourceRoot)
     ? managedGeneration.canonicalizeTargetPath(ownerRead.record.activeSourceRoot, platform, fsImpl)
@@ -372,7 +372,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
         parentDirExists: true,
         configFileExists: true,
         configPath: effective.path,
-        detail: `this target's managed owner record points at another live Clawd source (${ownerRead.record.activeSourceRoot}). Uninstall from that source to release it, or remove its stale source marker (${ownerRead.record.activeSourceMarker}) and run Repair.`,
+        detail: `this target's managed owner record points at another live Orcamon source (${ownerRead.record.activeSourceRoot}). Uninstall from that source to release it, or remove its stale source marker (${ownerRead.record.activeSourceMarker}) and run Repair.`,
         ownerConflict: {
           activeSourceRoot: ownerRead.record.activeSourceRoot,
           activeSourceMarker: ownerRead.record.activeSourceMarker,
@@ -382,13 +382,13 @@ function inspectManagedOpencode(descriptor, options = {}) {
   }
 
   // Health on a detected opencode v2 host is judged from the `plugins` key: on
-  // v2 Clawd registers ONLY that key, and any legacy `plugin` entry is leftover
+  // v2 Orcamon registers ONLY that key, and any legacy `plugin` entry is leftover
   // (opencode 2.x runs the same strict loader on it, so a v1 function entry
   // surfaces as "Plugin failed: <path>" / id `-`). Returns null when the config
-  // has no Clawd evidence at all, so the shared not-connected handling below
+  // has no Orcamon evidence at all, so the shared not-connected handling below
   // still applies.
   function inspectV2HostPrimary() {
-    // Any Clawd v1 `plugin` entry anywhere (effective or masked) is leftover on
+    // Any Orcamon v1 `plugin` entry anywhere (effective or masked) is leftover on
     // a v2 host: opencode 2.x rejects the function entry and Repair sweeps it.
     const v1Entries = [];
     for (const state of existing) {
@@ -477,7 +477,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
     if (v2Primary) return v2Primary;
   }
 
-  // A 1.x host with no Clawd v1 entry but a leftover Clawd v2 entry is
+  // A 1.x host with no Orcamon v1 entry but a leftover Orcamon v2 entry is
   // repairable (opencode <= 1.18.15 rejects the whole config), never a silent
   // not-connected. This covers both a config with no `plugin` array and the
   // empty / foreign-only array a v2-host sweep leaves behind before a
@@ -491,7 +491,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
       configPath: effective.path,
       v2EntryState: "leftover",
       v2Entries: v2Assessment.entries || [],
-      detail: `${effective.path} has no Clawd v1 plugin entry, but a Clawd v2 plugins-key entry remains and no opencode v2 host was detected (opencode <= 1.18.15 rejects the key); Repair removes it and registers the v1 entry`,
+      detail: `${effective.path} has no Orcamon v1 plugin entry, but a Orcamon v2 plugins-key entry remains and no opencode v2 host was detected (opencode <= 1.18.15 rejects the key); Repair removes it and registers the v1 entry`,
     });
   };
 
@@ -536,7 +536,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
       if (FAIL_CLOSED.has(entry.category)) {
         maskedWarnings.push(`${state.path}[${entry.index}] ${entry.category}: ${JSON.stringify(entry.rawEntry)}`);
       } else if (SAFE_CATEGORIES.has(entry.category)) {
-        // A masked lower candidate still holds a proven-owned Clawd entry:
+        // A masked lower candidate still holds a proven-owned Orcamon entry:
         // cleanup is required, so the healthy effective view is not silently
         // "ok" — Repair must converge it.
         maskedOwned.push({ path: state.path, index: entry.index, category: entry.category, rawEntry: entry.rawEntry });
@@ -572,7 +572,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
       parentDirExists: true,
       configFileExists: true,
       configPath: effective.path,
-      detail: `${effective.path} has no Clawd ${cfg.pluginDirName} plugin entry`,
+      detail: `${effective.path} has no Orcamon ${cfg.pluginDirName} plugin entry`,
       opencodeEntries: entries.map((entry) => entry.rawEntry),
     });
   }
@@ -589,7 +589,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
         parentDirExists: true,
         configFileExists: true,
         configPath: effective.path,
-        detail: `multiple Clawd plugin tuples with conflicting options in ${effective.path}; resolve them manually before Repair`,
+        detail: `multiple Orcamon plugin tuples with conflicting options in ${effective.path}; resolve them manually before Repair`,
         opencodeEntries: entries.map((entry) => entry.rawEntry),
       });
     }
@@ -598,7 +598,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
       parentDirExists: true,
       configFileExists: true,
       configPath: effective.path,
-      detail: `${effective.path} declares ${owned.length} Clawd plugin entries`,
+      detail: `${effective.path} declares ${owned.length} Orcamon plugin entries`,
       opencodeEntries: entries.map((entry) => entry.rawEntry),
     });
   }
@@ -633,7 +633,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
         level: "warning",
         ...fields,
         ...v2Extras,
-        detail: `${effective.path} is current, but ${maskedOwned.length} masked lower-priority Clawd entr${maskedOwned.length === 1 ? "y" : "ies"} remain (${maskedOwned.map((entry) => `${entry.path}[${entry.index}]`).join(", ")}); Repair converges them${v2Suffix}`,
+        detail: `${effective.path} is current, but ${maskedOwned.length} masked lower-priority Orcamon entr${maskedOwned.length === 1 ? "y" : "ies"} remain (${maskedOwned.map((entry) => `${entry.path}[${entry.index}]`).join(", ")}); Repair converges them${v2Suffix}`,
         maskedEntries: maskedOwned,
       });
     }
@@ -647,7 +647,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
         detail: `${effective.path} v1 plugin entry verified, but the opencode v2 entry is not registered (${v2Assessment.detail}); Repair adds it`,
       });
     }
-    // A leftover Clawd v2 entry on a 1.x host is actively harmful (opencode
+    // A leftover Orcamon v2 entry on a 1.x host is actively harmful (opencode
     // <= 1.18.15 rejects the whole config): Repair sweeps it.
     if (v2Assessment && v2Assessment.state === "ok" && v2Host === "v1") {
       return makeResult(descriptor, "broken-path", {
@@ -655,7 +655,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
         ...fields,
         v2EntryState: "leftover",
         v2Entries: v2Assessment.entries || [],
-        detail: `${effective.path} v1 plugin entry verified, but a Clawd v2 plugins-key entry remains and no opencode v2 host was detected (opencode <= 1.18.15 rejects the key); Repair removes it`,
+        detail: `${effective.path} v1 plugin entry verified, but a Orcamon v2 plugins-key entry remains and no opencode v2 host was detected (opencode <= 1.18.15 rejects the key); Repair removes it`,
       });
     }
     if (v2Assessment && (v2Assessment.state === "stale" || v2Assessment.state === "duplicate")) {
@@ -709,7 +709,7 @@ function inspectManagedOpencode(descriptor, options = {}) {
     level: "warning",
     ...fields,
     ...v2Extras,
-    detail: `${effective.path} Clawd plugin entry can be safely migrated (${single.category})${v2Suffix}`,
+    detail: `${effective.path} Orcamon plugin entry can be safely migrated (${single.category})${v2Suffix}`,
   });
 }
 

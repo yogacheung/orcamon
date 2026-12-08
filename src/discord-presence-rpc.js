@@ -22,9 +22,9 @@ const CLAWD_ICON_URL = "https://raw.githubusercontent.com/yogacheung/orcamon/mai
 // media proxy may cache stale bytes for a while after a sprite is regenerated.
 const GIF_BASE_URL = "https://raw.githubusercontent.com/yogacheung/orcamon/main/assets/discord-presence";
 
-// Clawd sprite per resolved image fallback state (see resolvePresenceState).
+// Orcamon sprite per resolved image fallback state (see resolvePresenceState).
 // Mirror fallback path: used when no on-screen visual is known yet (bridge just
-// started), or the current theme/svg cannot use the exact Clawd mapping.
+// started), or the current theme/svg cannot use the exact Orcamon mapping.
 const STATE_GIF = Object.freeze({
   idle: "clawd-idle.gif",
   sleeping: "clawd-sleeping.gif",
@@ -110,7 +110,7 @@ function toCoarseState(state) {
 
 // The snapshot only persists active states (idle/thinking/working/executing/juggling);
 // finished + failed turns collapse to idle, so the badge recovers "done" /
-// "interrupted" for the image fallback. In the normal Clawd bridge path,
+// "interrupted" for the image fallback. In the normal Orcamon bridge path,
 // sleeping and one-shots are represented by the exact visual mapping instead.
 // mini-* shares its base sprite.
 function resolvePresenceState(session) {

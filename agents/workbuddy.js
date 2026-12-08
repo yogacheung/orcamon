@@ -11,7 +11,7 @@ module.exports = {
     // like `claude`/`codebuddy`. Verified on macOS: current 5.2.3 ships "WorkBuddy AI
     // Helper" variants; older builds shipped "WorkBuddy Helper" variants. The main
     // executable is the bare "Electron" binary, which we deliberately DO NOT
-    // list — matching it would false-positive on dev-mode Clawd and other
+    // list — matching it would false-positive on dev-mode Orcamon and other
     // unrenamed Electron apps. These remain general process metadata; the
     // startup keep-awake surface below is intentionally empty.
     win: ["WorkBuddy.exe", "workbuddy.exe"],
@@ -30,9 +30,9 @@ module.exports = {
   // PascalCase event names — identical to Claude Code hook system.
   // NOTE: no PermissionRequest entry. Desktop WorkBuddy resolves the entire
   // permission loop inside its own native sandbox (sandbox-core/tsbx) and GUI
-  // confirmation cards; Clawd's /permission endpoint is never called in the
+  // confirmation cards; Orcamon's /permission endpoint is never called in the
   // desktop form factor (verified on Windows). A permission prompt surfaces to
-  // Clawd only as a Notification (notification_type "permission_prompt"), which
+  // Orcamon only as a Notification (notification_type "permission_prompt"), which
   // is enough for the bell/attention cue — so WorkBuddy is notification-only,
   // like qoderwork.
   eventMap: {

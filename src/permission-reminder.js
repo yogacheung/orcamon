@@ -3,7 +3,7 @@
 // Destructive-action reminder (opt-in, off by default).
 //
 // This module answers one question: for a request that permission automation
-// would otherwise allow by itself, should Clawd stop and put the card in front
+// would otherwise allow by itself, should Orcamon stop and put the card in front
 // of a human? It never decides Allow or Deny, and it never turns an existing
 // ask/deny into an allow -- the only thing it can do is downgrade an automatic
 // allow to the normal human decision.
@@ -34,7 +34,7 @@ const {
 } = require("./bubble-format");
 
 // Reason shown when the scan itself failed. Distinct from every pattern tag so
-// a user who sees it can tell "Clawd could not read this" from "Clawd
+// a user who sees it can tell "Orcamon could not read this" from "Orcamon
 // recognized a force-push".
 const SCAN_ERROR_TAG = "scan-error";
 

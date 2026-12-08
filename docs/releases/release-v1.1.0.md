@@ -1,6 +1,6 @@
 ## v1.1.0
 
-Clawd v1.1.0 adds OMP and Grok Build integrations, downloadable official
+Orcamon v1.1.0 adds OMP and Grok Build integrations, downloadable official
 themes, Dashboard Quick Select, durable session recovery, and richer remote
 workflows. It also hardens local HTTP ingress, user-owned configuration,
 OpenCode plugin delivery, Remote SSH metadata, and cross-platform release
@@ -11,7 +11,7 @@ checks.
 - **OMP (oh-my-pi)** (#1013) — adds a first-class, state-only OMP extension
   with distinct session titles and a two-stage completion protocol. Completion
   waits for OMP's final `agent_end` decision, and switching or branching a
-  session retires the old Dashboard row. Clawd skips installation when the
+  session retires the old Dashboard row. Orcamon skips installation when the
   community bridge is already present. Thanks to @TalexDreamSoul.
 - **Grok Build** (#1004) — adds marker-owned, state + Notification command
   hooks while leaving every permission decision in Grok. Lifecycle mapping,
@@ -42,7 +42,7 @@ checks.
 - **Downloadable official themes** (#1020) — Settings can download, verify,
   install, repair, and uninstall optional official themes from the separate
   `rullerzhou-afk/clawd-themes` release catalog. Hash Sage remains outside the
-  Clawd source/package tree; install ownership and ZIP extraction are bounded,
+  Orcamon source/package tree; install ownership and ZIP extraction are bounded,
   and uninstall explains that customizations and managed sound overrides are
   removed.
 - **Settings and desktop polish** (#924, #965, #966, #998) — stabilizes theme
@@ -84,14 +84,14 @@ checks.
 
 ### Upgrade Notes
 
-- Launch Clawd once after upgrading so installed and enabled integrations can
+- Launch Orcamon once after upgrading so installed and enabled integrations can
   reconcile their packaged hooks, plugins, and extensions. Disabled or
   uninstalled integrations are not silently installed.
 - Existing OpenCode users may see the plugin registration move to the managed
   generation under `~/.clawd/integrations/`. Foreign, modified, ambiguous, or
   conflicting entries are left untouched and surfaced for manual review.
 - Optional official themes are downloaded on demand from Settings → Theme.
-  They are not bundled into the Clawd installer.
+  They are not bundled into the Orcamon installer.
 - Telegram reply-to-session is separate from approval. A reply is queued only
   when the completion can be tied to one authoritative Codex session.
 - Custom HTTP Agent senders must use the literal loopback endpoint discovered

@@ -499,7 +499,7 @@ function normalizePackageRelativePath(value, fieldName) {
 
 function derivePackageDirName(manifest) {
   // Import package directories may preserve Unicode names. The adapter derives
-  // separate ASCII-safe Clawd theme ids from the installed package metadata.
+  // separate ASCII-safe Orcamon theme ids from the installed package metadata.
   const candidate = sanitizePackageDirName(manifest.id) || sanitizePackageDirName(manifest.displayName);
   if (candidate) return candidate;
   const hash = crypto.createHash("sha1").update(JSON.stringify(manifest)).digest("hex").slice(0, 8);

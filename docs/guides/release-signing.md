@@ -23,7 +23,7 @@ Apple Developer Program 会员生效只是前提，不代表证书或 CI 凭据�
 1. 打开“钥匙串访问”（`/Applications/Utilities/Keychain Access.app`）。
 2. 菜单选择“钥匙串访问 → 证书助理 → 从证书颁发机构请求证书”。
 3. “用户电子邮件地址”填写 Apple Developer 账号邮箱。
-4. “常用名称”填写便于识别的名字，例如 `Clawd Release Key`。
+4. “常用名称”填写便于识别的名字，例如 `Orcamon Release Key`。
 5. “CA 电子邮件地址”留空，选择“存储到磁盘”。
 6. 保存生成的 `.certSigningRequest` 文件。
 
@@ -67,7 +67,7 @@ Developer ID Application: <姓名> (<TEAM_ID>)
 2. 如果尚未启用 API，先由 Account Holder 在 Users and Access → Integrations
    请求 App Store Connect API 访问。
 3. 进入 Team Keys，点击 Generate API Key（或 `+`）。
-4. 名称可填 `Clawd GitHub Release`，Access 选择 **App Manager**。
+4. 名称可填 `Orcamon GitHub Release`，Access 选择 **App Manager**。
 5. 生成后记录 **Issuer ID** 和 **Key ID**。
 6. 下载 `AuthKey_<KEY_ID>.p8`；Apple 只允许下载一次。
 

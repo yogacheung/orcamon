@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd Qwen Code hooks into ~/.qwen/settings.json.
+// Merge Orcamon Qwen Code hooks into ~/.qwen/settings.json.
 
 const fs = require("fs");
 const path = require("path");
@@ -193,7 +193,7 @@ function registerQwenCodeHooks(options = {}) {
   const settings = readSettings(settingsPath);
   const warnings = [];
   if (settings && settings.disableAllHooks === true) {
-    warnings.push("settings.json has disableAllHooks=true; Clawd Qwen hooks will not fire until that flag is removed.");
+    warnings.push("settings.json has disableAllHooks=true; Orcamon Qwen hooks will not fire until that flag is removed.");
   }
 
   const hookScript = asarUnpackedPath(path.resolve(__dirname, MARKER).replace(/\\/g, "/"));

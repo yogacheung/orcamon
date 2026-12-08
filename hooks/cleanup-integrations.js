@@ -144,7 +144,7 @@ function buildTargetEnv(homeDir, options = {}) {
   return env;
 }
 
-// Clawd's own prefs folder for a user home, matching Electron's userData.
+// Orcamon's own prefs folder for a user home, matching Electron's userData.
 function resolveClawdUserDataDir(homeDir, env, options = {}) {
   if (typeof options.clawdUserDataDir === "string" && options.clawdUserDataDir.trim()) {
     return options.clawdUserDataDir.trim();
@@ -546,7 +546,7 @@ function warningsFromResult(agentId, result) {
 function notesFromResult(agentId, result) {
   const notes = [];
   if (agentId === "kiro-cli" && result && result.retainedClawdAgent) {
-    notes.push("Kiro clawd.json was retained; only Clawd hook entries were removed.");
+    notes.push("Kiro clawd.json was retained; only Orcamon hook entries were removed.");
   }
   return notes;
 }

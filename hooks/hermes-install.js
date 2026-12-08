@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 
-// Install Clawd's Hermes Agent plugin without mutating Hermes config.yaml.
+// Install Orcamon's Hermes Agent plugin without mutating Hermes config.yaml.
 //
 // Hermes config is YAML and user-owned. The only supported activation path in
 // this installer is `hermes plugins enable orcamon`; if the CLI is not

@@ -96,7 +96,7 @@ const QUEUE_COMMIT_TIMEOUT_MS = 1500;
 const QUEUE_SUMMARY_MAX = 120;
 const PLAN_FEEDBACK_MAX_LENGTH = 4000;
 // WorkBuddy is intentionally absent: its desktop form factor resolves the
-// permission loop inside its own native sandbox + GUI, so Clawd never issues a
+// permission loop inside its own native sandbox + GUI, so Orcamon never issues a
 // rich remote approval for it (see agents/workbuddy.js). If a future CLI form
 // factor emits a real PermissionRequest, re-adding it will need a source-owned
 // endpoint or server-side identity injection first (WorkBuddy's native events
@@ -260,7 +260,7 @@ function buildQwenCodePermissionResponseBody(decisionOrBehavior, message) {
 
 // ZCode's PermissionRequest output schema (3.5.x through 3.16.3) is a strict
 // union: allow may carry optional permissionUpdates/updatedPermissions/
-// updatedInput, deny may carry interrupt/message. Clawd still never rewrites
+// updatedInput, deny may carry interrupt/message. Orcamon still never rewrites
 // tool input or permission rules — the ONLY updatedInput it ever sends is the
 // elicitation answer object built by buildElicitationUpdatedInput: the
 // upstream input echoed plus an answers record whose keys are exactly the
@@ -2558,7 +2558,7 @@ function permissionReviewHolds(permEntry) {
 // permissionReminderHolds() answers "should automation stop here"; this answers
 // "did stopping here change anything". They differ whenever the request was going
 // to reach a human regardless -- automation off, an ineligible agent, a session
-// with no grant -- and in that case the card must not claim Clawd intervened.
+// with no grant -- and in that case the card must not claim Orcamon intervened.
 // The card still shows the ordinary destructive-action hint there, as before.
 //
 // #1021 review (3): this used to re-evaluate automation policy with its own
@@ -2754,7 +2754,7 @@ function buildAutoApproveElicitationAnswers(toolInput) {
 
 // Codex Auto routing hands remote/WSL requests back to Codex because their
 // transcript is not readable here. A user who turned on global automation
-// still expects Clawd to allow those tool requests, as Intercept did before
+// still expects Orcamon to allow those tool requests, as Intercept did before
 // Auto (#1186). The route asks this
 // before claiming such a request: only an immediate global auto-allow
 // qualifies. Session overrides and interactive subagents need the live gate
@@ -3096,7 +3096,7 @@ function showPermissionBubble(permEntry) {
       bub.showInactive();
     }
     repositionDependentBubbles();
-    // macOS: defer full visibility restoration to avoid activating Clawd
+    // macOS: defer full visibility restoration to avoid activating Orcamon
     if (isMac) deferMacFloatingVisibility(ctx, bub);
     else ctx.reapplyMacVisibility();
 
@@ -3253,7 +3253,7 @@ function buildPermissionBubblePayload(permEntry) {
     // Why this card exists, when it exists because the reminder held it. Null
     // for every other card -- including one whose command the display hint
     // badges anyway. The badge says "this looks destructive"; this says
-    // "automation would have allowed this and Clawd stopped for you".
+    // "automation would have allowed this and Orcamon stopped for you".
     reminderTag: reminderIsWhyThisIsPending(permEntry)
       ? permEntry.permissionReminder.tag
       : null,
@@ -3445,7 +3445,7 @@ function isRemoteApprovalActionable(permEntry) {
 // bubble is still something Slack should announce.
 //
 // Route-owned interaction capabilities remain the authority. In particular,
-// an opencode-family AskUserQuestion cannot be answered in Clawd
+// an opencode-family AskUserQuestion cannot be answered in Orcamon
 // (answerQuestions=false), so announcing "answer in the desktop app" would be
 // just as misleading as excluding its ordinary Allow/Deny bubbles.
 function isSlackPermissionAnnounceable(permEntry) {
@@ -3554,7 +3554,7 @@ function interpolate(template, token, value) {
 // Returns a redacted summary string — never null. We used to refuse to send a
 // Telegram card at all when the tool gave no description/summary/reason (e.g.
 // Write/Edit, unlike Bash which always carries `description`), reasoning that
-// a blank "Tool input hidden by Clawd" card would let the user approve a black
+// a blank "Tool input hidden by Orcamon" card would let the user approve a black
 // box. In practice that meant those requests never reached Telegram at all —
 // worse than a labelled blank card, since the user had no idea anything was
 // pending. Now we fall back to a cheap identifier (file path / Glob pattern /
@@ -3645,7 +3645,7 @@ function buildRemoteApprovalPayload(permEntry) {
   // all. Dropping it left exactly one configuration -- the one named in the
   // comment above -- told nothing, which is the opposite of what it promises.
   // Tier 2 must NOT reuse the tier-1 wording: the request was reaching a human
-  // regardless, so claiming Clawd stopped it would be false.
+  // regardless, so claiming Orcamon stopped it would be false.
   // One extraction, not three: reminderHolds() already rejects a null stamp, a
   // malformed one, and an empty tag (test/permission-reminder lanes pin all
   // four shapes), so a true from either predicate GUARANTEES an object with a
@@ -4949,13 +4949,13 @@ function handleBubbleExpanded(event, expanded) {
   const senderWin = BrowserWindow.fromWebContents(event.sender);
   const perm = pendingPermissions.find((entry) => entry.bubble === senderWin);
   if (!perm) return false;
-  // Codex request_user_input is intentionally read-only in Clawd because the
+  // Codex request_user_input is intentionally read-only in Orcamon because the
   // answer must travel over Codex Desktop's private app-server connection.
   // Expanding a copy of the options implies that they are actionable here.
   // Treat any stale/old renderer expansion request as the card's real action:
   // dismiss it and return to the native Codex UI. Claude Desktop's wrap_up
   // question box (#1326) is read-only for the same reason: a button there sends
-  // the next user message, which Clawd cannot do on the user's behalf.
+  // the next user message, which Orcamon cannot do on the user's behalf.
   if (perm.isKiroDesktopNotify) return false;
   if (isNativeQuestionNotify(perm)) {
     if (expanded === true) {
@@ -6331,8 +6331,8 @@ function cleanup() {
   for (const perm of [...pendingPermissions]) {
     if (perm._delayTimer) clearTimeout(perm._delayTimer);
     if (perm.autoExpireTimer) clearTimeout(perm.autoExpireTimer);
-    if (isPassiveNotifyEntry(perm)) dismissPassiveNotify(perm, "Clawd is quitting");
-    else dismissInteractivePermissionWithoutDecision(perm, "Clawd is quitting");
+    if (isPassiveNotifyEntry(perm)) dismissPassiveNotify(perm, "Orcamon is quitting");
+    else dismissInteractivePermissionWithoutDecision(perm, "Orcamon is quitting");
   }
   destroyQueueWindow({ resetEpisode: true });
   permissionBubbleWindows.clear();

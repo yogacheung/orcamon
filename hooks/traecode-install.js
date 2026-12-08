@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd TraeCode hooks into ~/.trae-cn/hooks.json (append-only, idempotent)
+// Merge Orcamon TraeCode hooks into ~/.trae-cn/hooks.json (append-only, idempotent)
 // TraeCode uses Claude Code-compatible hook format: { matcher, hooks: [{ type, command }] }
 
 const fs = require("fs");
@@ -33,7 +33,7 @@ const TRAECODE_HOOK_EVENTS = [
 ];
 
 /**
- * Register Clawd hooks into ~/.trae-cn/hooks.json
+ * Register Orcamon hooks into ~/.trae-cn/hooks.json
  * Uses Claude Code-compatible nested format: { matcher, hooks: [{ type, command }] }
  * @param {object} [options]
  * @param {boolean} [options.silent]

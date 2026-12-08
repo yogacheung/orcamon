@@ -1,16 +1,16 @@
 ## v1.2.0
 
-Clawd v1.2.0 adds experimental MiniMax Code support, OpenCode 2.x permissions,
+Orcamon v1.2.0 adds experimental MiniMax Code support, OpenCode 2.x permissions,
 DeepSeek Harness session details, safer optional approval automation, and new
-theme behavior. Idle bubbles in the built-in Clawd theme now mirror on the right
+theme behavior. Idle bubbles in the built-in Orcamon theme now mirror on the right
 half of the screen, where the pet appears by default. This release also improves
 session recovery, hook health, notifications, and remote Codex monitoring.
 
 ### Agents And Sessions
 
 - **MiniMax Code** (#1038, #1049) — adds an experimental, state-only integration
-  through Clawd's managed local plugin at `~/.minimax/plugins/clawd-state`.
-  MiniMax's hook timeout does not support blocking approvals, so Clawd does not
+  through Orcamon's managed local plugin at `~/.minimax/plugins/clawd-state`.
+  MiniMax's hook timeout does not support blocking approvals, so Orcamon does not
   show permission bubbles for it. Enable the plugin in MiniMax with
   `mcode plugin enable clawd-state@local` or its plugin panel. Thanks to
   @xiaoshidefeng.
@@ -27,7 +27,7 @@ session recovery, hook health, notifications, and remote Codex monitoring.
 - **DeepSeek Harness** (#1046) — supports 0.1.5-rc.1 and rc.3 and forwards
   session titles and context usage. Thanks to @ypjn.
 - **Claude recovery and completion** (#1061, #1063; issue #1060) — idle sessions
-  no longer resume as working after a Clawd restart. Normally ended sessions,
+  no longer resume as working after a Orcamon restart. Normally ended sessions,
   including turns that ended while background work continued, stay ended after
   a reboot. A trailing `SubagentStop` no longer cancels completion animation
   or notification. Thanks to @KaiC5504.
@@ -49,11 +49,11 @@ session recovery, hook health, notifications, and remote Codex monitoring.
   needed. Windows shows one tray notice when automatic repair pauses. Thanks
   to @hanzhe-one.
 - **Desktop and Settings fixes** (#724, #1071) — the first click reaches
-  Settings or Dashboard when Clawd is in the macOS background. Custom app
+  Settings or Dashboard when Orcamon is in the macOS background. Custom app
   launchability uses one rule, and saving a permission URL waits for sync to
   finish. Thanks to @200780381 and @52mzd.
 - **Theme animations** (#1050, #1076) — opted-in idle animations mirror on the
-  right half of the screen; the built-in Clawd idle bubble opts in. Mini mode
+  right half of the screen; the built-in Orcamon idle bubble opts in. Mini mode
   gains selectable peek hold and sleep peek visuals, plus idle visuals that
   appear only when selected. Thanks to @KaiC5504.
 - **Whale-chan** (#1077) — adds an optional official theme downloadable from
@@ -84,7 +84,7 @@ session recovery, hook health, notifications, and remote Codex monitoring.
 
 ### Upgrade Notes
 
-- Launch Clawd once after upgrading so installed and enabled integrations can
+- Launch Orcamon once after upgrading so installed and enabled integrations can
   reconcile their packaged hooks, plugins, and extensions (#1038, #1045).
 - Enable the MiniMax plugin inside MiniMax after installing its integration;
   the integration reports state only (#1038).
@@ -92,11 +92,11 @@ session recovery, hook health, notifications, and remote Codex monitoring.
   its plugin; opening a new session alone does not guarantee a shared-service
   reload. For OpenCode 1.x, restart opencode to load the updated plugin
   (#1045, #1079).
-- The built-in Clawd idle bubble now mirrors on the right half of the screen,
+- The built-in Orcamon idle bubble now mirrors on the right half of the screen,
   which affects the default bottom-right pet position. Imported Codex Pets
   refresh once to pick up the new juggling pose (#1050, #1079).
 - Whale-chan downloads on demand from the separate official theme repository;
-  it is not bundled with Clawd (#1077).
+  it is not bundled with Orcamon (#1077).
 
 ### Contributors
 
@@ -122,7 +122,7 @@ Checked on real hardware with the v1.2.0 draft assets:
   position across two cold starts; eye tracking after lock, sleep and resume;
   dragging a folder onto the pet opens a terminal; right-click New Session;
   and a real agent session with its completion animation and no PowerShell
-  flash. Real OpenCode 1.18.31 sessions reached Clawd with their state events
+  flash. Real OpenCode 1.18.31 sessions reached Orcamon with their state events
   and a permission bubble, including one started from a Chinese-named
   directory.
 - **macOS arm64** (the draft DMG, installed to Applications): the bundled app
@@ -130,7 +130,7 @@ Checked on real hardware with the v1.2.0 draft assets:
   Developer ID) and `stapler validate`; its payload holds one darwin-arm64
   Koffi addon, no retired Telegram sidecar and no official-theme media.
   Settings About shows v1.2.0 with every contributor; the first click reaches
-  Settings and Dashboard while Clawd is in the background; menu-bar and Dock
+  Settings and Dashboard while Orcamon is in the background; menu-bar and Dock
   visibility persist across a restart; approving with the permission shortcut
   does not return focus to the terminal; and a real Claude Code session drives
   the pet through to the completion animation. Dock pinning kept the pet on

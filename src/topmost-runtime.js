@@ -862,7 +862,7 @@ function createTopmostRuntime(options = {}) {
 
   function startFocusablePoll() {
     if ((!isWin && !isMac) || focusablePoll) return;
-    // Sync once up front: if Clawd starts (or this re-arms) while a fullscreen
+    // Sync once up front: if Orcamon starts (or this re-arms) while a fullscreen
     // game is already foreground, drop the hit window's activation immediately
     // rather than leaving it activatable for up to one poll interval (the hit
     // window could otherwise retain activating native styles). Idempotent, so

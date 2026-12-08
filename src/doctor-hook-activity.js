@@ -107,7 +107,7 @@ function summarizeActivity(agentId, files) {
 
 function scanCodexMtimeActivity(options = {}) {
   const pathApi = options.path || path;
-  // Only scan activity from the Codex home where Clawd installs its hooks.
+  // Only scan activity from the Codex home where Orcamon installs its hooks.
   const codexHome = resolveCodexHome({ env: options.env, homeDir: options.homeDir });
   const rootDir = pathApi.join(codexHome, "sessions");
   const files = findRecentMatchingFiles({
@@ -166,7 +166,7 @@ function evaluateConnectionTest(input = {}) {
     return {
       status: "hooks-need-review",
       level: "warning",
-      detail: "Codex activity was detected, but Clawd cannot evaluate the HTTP path because its Codex hooks still need review. Run /hooks in Codex CLI, review the Clawd hooks, then run this test again. This result does not rule out a separate firewall or proxy issue.",
+      detail: "Codex activity was detected, but Orcamon cannot evaluate the HTTP path because its Codex hooks still need review. Run /hooks in Codex CLI, review the Orcamon hooks, then run this test again. This result does not rule out a separate firewall or proxy issue.",
     };
   }
 
@@ -175,7 +175,7 @@ function evaluateConnectionTest(input = {}) {
     return {
       status: "http-blocked",
       level: "warning",
-      detail: `File activity changed for ${agents.join(", ")}, but no HTTP hook event reached Clawd. Firewall, EDR, or proxy interception is likely.`,
+      detail: `File activity changed for ${agents.join(", ")}, but no HTTP hook event reached Orcamon. Firewall, EDR, or proxy interception is likely.`,
     };
   }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd Kimi hooks into the Kimi CLI config (append-only, idempotent).
+// Merge Orcamon Kimi hooks into the Kimi CLI config (append-only, idempotent).
 //
 // Two hook targets exist since the upstream generation change (#563):
 //   - legacy Kimi CLI (Python):    ~/.kimi/config.toml
@@ -30,7 +30,7 @@ const DEFAULT_CONFIG_PATH = path.join(DEFAULT_PARENT_DIR, "config.toml");
 // Kimi Code home. Honors KIMI_CODE_HOME the same way the CLI does
 // (apps/kimi-code/src/utils/paths.ts) so hooks land in the config the CLI
 // actually reads. Resolved at module load; changing the env var requires a
-// Clawd restart, matching how the CLI itself picks it up per process.
+// Orcamon restart, matching how the CLI itself picks it up per process.
 const KIMI_CODE_PARENT_DIR =
   typeof process.env.KIMI_CODE_HOME === "string" && process.env.KIMI_CODE_HOME.trim()
     ? process.env.KIMI_CODE_HOME.trim()
@@ -93,7 +93,7 @@ function normalizePermissionMode(value) {
   return null;
 }
 
-// Extract any persisted permission mode from Clawd-owned hook command lines
+// Extract any persisted permission mode from Orcamon-owned hook command lines
 // in config.toml. Two historical forms are recognized:
 //   - current:  `... kimi-hook.js" --permission-mode=<mode>` (argv suffix)
 //   - legacy:   `CLAWD_KIMI_PERMISSION_MODE=<mode> "node" "...kimi-hook.js"`
@@ -108,7 +108,7 @@ function normalizePermissionMode(value) {
 function extractExistingPermissionMode(content) {
   if (typeof content !== "string" || !content) return null;
   // Match both quoting styles. The double-quoted branch must allow `\"` inside
-  // because Clawd installer historically wrote `command = "...\"node\" \"...kimi-hook.js\""`.
+  // because Orcamon installer historically wrote `command = "...\"node\" \"...kimi-hook.js\""`.
   // A naive `[^"]*` truncates at the first `\"`, drops MARKER, and silently
   // returns null — which is exactly the regression that erased the user's
   // suspect-mode prefix on startup auto-sync.
@@ -149,7 +149,7 @@ function findKimiHookCommands(content, marker = MARKER) {
   return commands;
 }
 
-// List the event names of every Clawd-owned [[hooks]] block (command carries
+// List the event names of every Orcamon-owned [[hooks]] block (command carries
 // the marker). Doctor uses this to assert the legacy install is COMPLETE —
 // "some command exists and parses" is not enough when a partial write or a
 // hand-edit dropped half the events (a config where only Stop survives would
@@ -181,7 +181,7 @@ function listClawdKimiHookEvents(content, marker = MARKER) {
   return events;
 }
 
-// Remove every [[hooks]] block whose command references Clawd's kimi-hook.js.
+// Remove every [[hooks]] block whose command references Orcamon's kimi-hook.js.
 // A block ends at the next TOML section header (`[x]` or `[[x]]`) or EOF —
 // NOT only at the next `[[hooks]]`. Using the narrower lookahead would cause
 // a regex-based pass to greedily swallow any trailing `[server]`, `[mcp]`,
@@ -347,7 +347,7 @@ function registerKimiHooksAtTarget(target, options = {}) {
   // Priority: explicit caller option → env var → mode already persisted in
   // the existing config.toml hook command (either the current argv form or
   // the retired env-prefix form) → DEFAULT SUSPECT. The persisted fallback is
-  // critical for the startup auto-sync path: Clawd launches without the env
+  // critical for the startup auto-sync path: Orcamon launches without the env
   // var, sees an existing install whose user chose a mode, and MUST preserve
   // that choice — an explicit-mode user is never flipped to suspect. The
   // suspect default exists because current kimi-cli emits no explicit
@@ -385,7 +385,7 @@ function registerKimiHooksAtTarget(target, options = {}) {
   const existingMatches = [...content.matchAll(markerRegex)];
 
   if (existingMatches.length > 0) {
-    // Normalize + de-duplicate all Clawd-owned Kimi hook blocks. A stale extra
+    // Normalize + de-duplicate all Orcamon-owned Kimi hook blocks. A stale extra
     // block can fire duplicate PreToolUse events that cancel suspect timers and
     // suppress notification animation. On kimi-code this is also what upgrades
     // entries the upstream migration copied from ~/.kimi verbatim.
@@ -431,7 +431,7 @@ function registerKimiHooksAtTarget(target, options = {}) {
 }
 
 /**
- * Register Clawd hooks into the Kimi config(s).
+ * Register Orcamon hooks into the Kimi config(s).
  *
  * Default (no settingsPath): sync BOTH generations — legacy ~/.kimi and
  * kimi-code ~/.kimi-code — installing into whichever directories exist.
@@ -525,7 +525,7 @@ function unregisterKimiHooksAtPath(settingsPath, options = {}) {
 }
 
 /**
- * Remove Clawd hooks from the Kimi config(s). Default: both generations.
+ * Remove Orcamon hooks from the Kimi config(s). Default: both generations.
  * options.settingsPaths (array) or options.settingsPath (string) narrows it.
  */
 function unregisterKimiHooks(options = {}) {

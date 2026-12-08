@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd - Antigravity CLI hook adapter
+// Orcamon - Antigravity CLI hook adapter
 // Registered in Antigravity's global hooks file by hooks/antigravity-install.js
 
 const fs = require("fs");

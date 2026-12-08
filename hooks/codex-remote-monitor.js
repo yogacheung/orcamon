@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Codex CLI JSONL log monitor — standalone remote version
 // Polls ~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl for state changes
-// and POSTs them via HTTP to the local Clawd desktop pet (through SSH tunnel).
+// and POSTs them via HTTP to the local Orcamon desktop pet (through SSH tunnel).
 //
 // Zero external dependencies — Node.js built-ins + same-directory hook helpers only.
 //

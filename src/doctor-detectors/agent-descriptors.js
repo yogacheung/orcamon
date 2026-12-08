@@ -463,7 +463,7 @@ const AGENT_DESCRIPTORS = Object.freeze([
     detection: "dsh",
   }),
   Object.freeze({
-    // MiniMax Code carries hooks inside a local plugin directory that Clawd
+    // MiniMax Code carries hooks inside a local plugin directory that Orcamon
     // owns end to end. Enable state lives inside the app (or `mcode plugin
     // enable clawd-state@local`) and is not readable from disk — the
     // dedicated "minimax-plugin" config mode only verifies our managed files

@@ -102,7 +102,7 @@ function makeFamilyInstaller(agentId) {
 
   /**
    * Resolve the absolute path to hooks/<agent>-plugin/ as seen from a running
-   * host (Bun) process. When Clawd is packaged into app.asar, hooks/** is
+   * host (Bun) process. When Orcamon is packaged into app.asar, hooks/** is
    * unpacked to app.asar.unpacked/ (see package.json "asarUnpack"). The host
    * cannot require files inside asar, so we must point it at the unpacked copy.
    *
@@ -332,7 +332,7 @@ function makeFamilyInstaller(agentId) {
         ...base,
         status: "error",
         reason: (apply.error && apply.error.reason) || "active-entry-remaining",
-        message: `refusing to report uninstalled: an active Clawd entry remains in ${base.configPath}`,
+        message: `refusing to report uninstalled: an active Orcamon entry remains in ${base.configPath}`,
         registrationRemoved: false,
       };
     }
@@ -426,7 +426,7 @@ function makeFamilyInstaller(agentId) {
     //   "register" — v2 host detected: write/verify the entry. The legacy
     //                `plugin` key is swept in the same pass (v1SweepOnly):
     //                opencode 2.x runs its strict loader on that key too and
-    //                rejects Clawd's v1 function entry ("Plugin failed").
+    //                rejects Orcamon's v1 function entry ("Plugin failed").
     //   "sweep"    — v1 host detected: never write; sweep proven-owned
     //                leftovers so a v2→v1 downgrade self-heals on the next sync
     //   "skip"     — host unknown (probe failed): never touch the key
@@ -451,9 +451,9 @@ function makeFamilyInstaller(agentId) {
 
     // The v1 `plugin` key is "sweep-only" on a detected v2 host. opencode 2.x
     // loads the legacy `plugin` key through the SAME strict loader as `plugins`
-    // (a definition object with id + effect/setup is required), so Clawd's v1
+    // (a definition object with id + effect/setup is required), so Orcamon's v1
     // function entry is a hard load failure there: the TUI surfaces
-    // "Plugin failed: <path>" and `opencode plugin list` prints id `-`. Clawd
+    // "Plugin failed: <path>" and `opencode plugin list` prints id `-`. Orcamon
     // must therefore never leave a v1 entry in `plugin` on a v2 host — the
     // register walks the normal path with `sweepOnly`, removing any proven-owned
     // v1 entry and (when no config exists) creating the object-root config the
@@ -472,7 +472,7 @@ function makeFamilyInstaller(agentId) {
       return {
         status: "error",
         reason: "owner-inspection-required",
-        message: `managed owner record at ${target.ownerPath} is not a valid Clawd target owner; inspect manually`,
+        message: `managed owner record at ${target.ownerPath} is not a valid Orcamon target owner; inspect manually`,
         configPath,
         pluginDir: canonicalEntry,
       };
@@ -489,7 +489,7 @@ function makeFamilyInstaller(agentId) {
           ownerConflict = {
             status: "error",
             reason: "owner-conflict",
-            message: `target is owned by another live Clawd source: ${ownerState.record.activeSourceRoot}. Uninstall from that source or remove its marker first.`,
+            message: `target is owned by another live Orcamon source: ${ownerState.record.activeSourceRoot}. Uninstall from that source or remove its marker first.`,
             configPath,
             pluginDir: canonicalEntry,
             activeSourceRoot: ownerState.record.activeSourceRoot,
@@ -622,7 +622,7 @@ function makeFamilyInstaller(agentId) {
       return {
         status: startup ? "skipped" : "error",
         reason: "locked",
-        message: `another Clawd operation holds ${target.lockPath}`,
+        message: `another Orcamon operation holds ${target.lockPath}`,
         lockPath: target.lockPath,
         configPath,
         pluginDir: canonicalEntry,
@@ -657,7 +657,7 @@ function makeFamilyInstaller(agentId) {
         return {
           status: "error",
           reason: "owner-inspection-required",
-          message: `managed owner record at ${target.ownerPath} is not a valid Clawd target owner; inspect manually`,
+          message: `managed owner record at ${target.ownerPath} is not a valid Orcamon target owner; inspect manually`,
           configPath,
           pluginDir: canonicalEntry,
         };
@@ -668,7 +668,7 @@ function makeFamilyInstaller(agentId) {
           return {
             status: "error",
             reason: "owner-conflict",
-            message: `target is owned by another live Clawd source: ${lockedOwner.record.activeSourceRoot}`,
+            message: `target is owned by another live Orcamon source: ${lockedOwner.record.activeSourceRoot}`,
             configPath,
             pluginDir: canonicalEntry,
             activeSourceRoot: lockedOwner.record.activeSourceRoot,
@@ -1026,7 +1026,7 @@ function makeFamilyInstaller(agentId) {
       return {
         status: "error",
         reason: "owner-conflict",
-        message: `target is owned by another live Clawd source: ${ownerState.record.activeSourceRoot}. Uninstall from that source or remove its marker first.`,
+        message: `target is owned by another live Orcamon source: ${ownerState.record.activeSourceRoot}. Uninstall from that source or remove its marker first.`,
         configPath,
         pluginDir: toEntryPath(sourcePluginDir),
         activeSourceRoot: ownerState.record.activeSourceRoot,
@@ -1167,7 +1167,7 @@ function makeFamilyInstaller(agentId) {
       return {
         status: startup ? "skipped" : "error",
         reason: "locked",
-        message: `another Clawd operation holds ${target.lockPath}`,
+        message: `another Orcamon operation holds ${target.lockPath}`,
         lockPath: target.lockPath,
         configPath,
         pluginDir: expectedCanonicalDir ? toEntryPath(expectedCanonicalDir) : toEntryPath(sourcePluginDir),
@@ -1269,7 +1269,7 @@ function makeFamilyInstaller(agentId) {
       } else if (!cleanupAllowed) {
         warnings.push("managed-root-unknown: pluginDir override skipped managed-file cleanup");
       } else if (combinedActiveRemaining) {
-        warnings.push("managed generations retained because an active Clawd entry remains");
+        warnings.push("managed generations retained because an active Orcamon entry remains");
       }
 
       const allRemoved = apply.removed + v2Apply.removed;
@@ -1409,7 +1409,7 @@ function makeFamilyInstaller(agentId) {
     return {
       status: "error",
       reason,
-      message: `refusing to report ${agentId} uninstalled: an active Clawd entry remains.${manual}`,
+      message: `refusing to report ${agentId} uninstalled: an active Orcamon entry remains.${manual}`,
       removed,
       changed,
       skipped: !changed,
@@ -1481,7 +1481,7 @@ function makeFamilyInstaller(agentId) {
   }
 
   /**
-   * Register the Clawd family plugin in the host's global config.
+   * Register the Orcamon family plugin in the host's global config.
    *
    * @param {object} [options]
    * @param {boolean} [options.silent]   suppress console output
@@ -1558,7 +1558,7 @@ function makeFamilyInstaller(agentId) {
     // "@vendor/opencode-plugin"), and path.basename of a scoped package name
     // happens to return the segment after the slash — so a naive basename
     // equality would stomp any third-party scoped package ending in
-    // "/<agent>-plugin". Clawd itself only ever writes absolute paths, so
+    // "/<agent>-plugin". Orcamon itself only ever writes absolute paths, so
     // restricting the match to absolute entries is safe.
     let matchIndex = -1;
     for (let i = 0; i < settings.plugin.length; i++) {

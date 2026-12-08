@@ -61,7 +61,7 @@ jobs:
         if: '!inputs.publish'
         run: |
           set -euo pipefail
-          gpg --batch --pinentry-mode loopback --passphrase '' --quick-generate-key 'Clawd PREVIEW ONLY <preview@example.invalid>' rsa3072 sign 1d
+          gpg --batch --pinentry-mode loopback --passphrase '' --quick-generate-key 'Orcamon PREVIEW ONLY <preview@example.invalid>' rsa3072 sign 1d
           key=$(gpg --batch --with-colons --list-keys | awk -F: '$1 == "fpr" {print $10; exit}')
           gpg --armor --export "$key" > "$RUNNER_TEMP/apt-public.asc"
           echo "APT_BUILD_KEY=$key" >> "$GITHUB_ENV"

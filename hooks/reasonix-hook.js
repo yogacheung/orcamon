@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Clawd — Reasonix state-only hook.
+// Orcamon — Reasonix state-only hook.
 // Registered in <Reasonix home>/settings.json by hooks/reasonix-install.js
 //
 // All events: POST /state, fire-and-forget, exit immediately.
 // Reasonix owns its own permission flow natively (Gate + terminal prompt);
-// Clawd only observes state for the desktop pet animation.
+// Orcamon only observes state for the desktop pet animation.
 
 // Start the in-process budget before loading helper modules. Reasonix measures
 // its outer timeout from the PowerShell/cmd wrapper, which starts even earlier;

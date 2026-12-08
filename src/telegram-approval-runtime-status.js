@@ -12,7 +12,7 @@ const STATUS_TEXT_MAX = 3600;
 
 const STATUS_LOCALES = Object.freeze({
   en: {
-    title: "Clawd Telegram status",
+    title: "Orcamon Telegram status",
     labels: {
       transport: "Transport",
       health: "Health",
@@ -74,7 +74,7 @@ const STATUS_LOCALES = Object.freeze({
     truncated: "... truncated",
   },
   zh: {
-    title: "Clawd Telegram 状态",
+    title: "Orcamon Telegram 状态",
     labels: {
       transport: "传输",
       health: "健康状态",
@@ -136,7 +136,7 @@ const STATUS_LOCALES = Object.freeze({
     truncated: "... 已截断",
   },
   "zh-TW": {
-    title: "Clawd Telegram 狀態",
+    title: "Orcamon Telegram 狀態",
     labels: {
       transport: "傳輸",
       health: "健康狀態",
@@ -198,7 +198,7 @@ const STATUS_LOCALES = Object.freeze({
     truncated: "... 已截斷",
   },
   ko: {
-    title: "Clawd Telegram 상태",
+    title: "Orcamon Telegram 상태",
     labels: {
       transport: "전송",
       health: "상태",
@@ -260,7 +260,7 @@ const STATUS_LOCALES = Object.freeze({
     truncated: "... 잘림",
   },
   ja: {
-    title: "Clawd Telegram ステータス",
+    title: "Orcamon Telegram ステータス",
     labels: {
       transport: "送信方式",
       health: "状態",
@@ -322,7 +322,7 @@ const STATUS_LOCALES = Object.freeze({
     truncated: "... 省略",
   },
   "pt-BR": {
-    title: "Status do Telegram no Clawd",
+    title: "Status do Telegram no Orcamon",
     labels: {
       transport: "Transporte",
       health: "Saúde",
@@ -384,7 +384,7 @@ const STATUS_LOCALES = Object.freeze({
     truncated: "... truncado",
   },
   es: {
-    title: "Estado de Telegram en Clawd",
+    title: "Estado de Telegram en Orcamon",
     labels: {
       transport: "Transporte",
       health: "Estado",

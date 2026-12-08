@@ -1,5 +1,5 @@
 #!/bin/bash
-# Clawd 动画全播放测试脚本
+# Orcamon 动画全播放测试脚本
 # 用法: bash test-demo.sh [每个动画秒数，默认8]
 
 DELAY=${1:-8}
@@ -25,7 +25,7 @@ SVGS=(
   "clawd-disconnected.svg"
 )
 
-echo "=== Clawd Demo: ${#SVGS[@]} animations, ${DELAY}s each ==="
+echo "=== Orcamon Demo: ${#SVGS[@]} animations, ${DELAY}s each ==="
 for i in "${!SVGS[@]}"; do
   svg="${SVGS[$i]}"
   echo "[$((i+1))/${#SVGS[@]}] $svg"

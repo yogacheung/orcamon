@@ -114,7 +114,7 @@ const DSH_RESULT_SENTINEL = "CLAWD_DSH_RESULT_V1=";
 const DSH_RESULT_SCHEMA_VERSION = 1;
 const DEFAULT_OPERATION_TIMEOUT_MS = 120000;
 // plugin add/remove must outlast the upstream write lock, whose wait ceiling is
-// 120s, so Clawd does not kill dsh while it is still queued for the lock.
+// 120s, so Orcamon does not kill dsh while it is still queued for the lock.
 const DSH_WRITE_TIMEOUT_MS = 300000;
 const DSH_NPM_VERSION_TIMEOUT_MS = 5000;
 // Electron cold starts are slower than a plain Node CLI.
@@ -607,7 +607,7 @@ async function resolveDshCommand(options = {}) {
 const DSH_DESKTOP_CMD_NAME = "dsh.cmd";
 const DSH_DESKTOP_LAUNCHER_POSIX_SUFFIX = "/Contents/Resources/runtime/cli/bin/dsh";
 // Upstream's apps/desktop/cli/dsh.cmd, line for line. It is strict on purpose:
-// Clawd runs the exe directly instead of going through cmd.exe, where % ^ & "
+// Orcamon runs the exe directly instead of going through cmd.exe, where % ^ & "
 // in user-supplied arguments would be unsafe.
 const DSH_DESKTOP_CMD_TEMPLATE = Object.freeze([
   "@echo off",
@@ -712,7 +712,7 @@ function parseDesktopDshCmd(cmdPath, options = {}) {
   };
 }
 
-// The desktop launcher is Clawd's verified desktop carrier. Success returns the
+// The desktop launcher is Orcamon's verified desktop carrier. Success returns the
 // resolveDshCommand shape plus kind / bundledPackageManager; failure returns no
 // commandInfo and a launcher-* reason for the caller to report.
 function desktopCommandInfo(discovery, options = {}) {
@@ -881,7 +881,7 @@ function selectDshArtifact(family, markerVersion) {
   return artifacts[0] || null;
 }
 
-// The target contract describes the generation Clawd is about to write. Its
+// The target contract describes the generation Orcamon is about to write. Its
 // identity is the family range, so hosts in the same family share one
 // generation regardless of the exact host version.
 function dshTargetContract(family, installedVersion) {
@@ -1241,7 +1241,7 @@ function readJsonSync(fsImpl, filePath) {
 
 // One strict interpretation of a latch file body, shared by the sync/async
 // readers and the evidence classifier so they cannot drift. Returns the parsed
-// record only when it is a valid Clawd-owned latch, else null.
+// record only when it is a valid Orcamon-owned latch, else null.
 function parseInspectionLatch(raw) {
   let text = raw;
   if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
@@ -2245,7 +2245,7 @@ function resolveWebDshRole({ evidence, carrier, operation }) {
     || evidence.manualReference === "present"
     || evidence.latch === "present"
   ) {
-    // No command, but Clawd still owns state here: report instead of touching
+    // No command, but Orcamon still owns state here: report instead of touching
     // it, and let the existing manual npx fallback handle it later.
     return { role: "diagnose", reason: "cli-unavailable", manualFallback: true };
   }
@@ -2253,7 +2253,7 @@ function resolveWebDshRole({ evidence, carrier, operation }) {
 }
 
 function resolveDesktopDshRole({ evidence, discovery }) {
-  // Only Clawd's own registration, latch or residue counts as desktop
+  // Only Orcamon's own registration, latch or residue counts as desktop
   // evidence; a desktop profile we never registered does not. Residue is
   // already resolved above, so it cannot reach this step.
   const ourEvidence = evidence.registration === "owned" || evidence.latch === "present";
@@ -3435,7 +3435,7 @@ function inspectionLatchResult(latch) {
 }
 
 // Startup sync reports a plugin the user disabled in DSH instead of re-adding
-// it; that decision is independent of Clawd's version and the target hash.
+// it; that decision is independent of Orcamon's version and the target hash.
 function pluginDisabledInDshResult(health) {
   return {
     status: "error",
@@ -3836,7 +3836,7 @@ async function isGenerationReferenced(generationDir, options = {}) {
     ) return true;
   }
   // The shared profiles/node_modules tree is DSH's application dependency
-  // closure, not a Clawd ownership anchor. A flat fallback must not retain a
+  // closure, not a Orcamon ownership anchor. A flat fallback must not retain a
   // generation after the real profile reference is gone. Check both profiles.
   for (const root of [
     resolveDshProfileDir(dshHome, WEB_PROFILE_NAME),
@@ -3875,7 +3875,7 @@ async function discardCreatedGenerationIfUnreferenced(generation, _health, optio
 
 // A real `dsh plugin remove` deletes the dependency and bundle row but leaves
 // the profile-local link behind (a symlink on macOS, a junction on Windows). It
-// is Clawd's exact link, so clear it and let the caller re-inspect; anything
+// is Orcamon's exact link, so clear it and let the caller re-inspect; anything
 // that is not our exact link stays as reportable state.
 async function clearRepairResidualLink(health, options = {}) {
   if (!health || health.status !== "managed-residue") return false;
@@ -4251,13 +4251,13 @@ async function syncDshProfile(options, target) {
         message: before.status === "generation-integrity-failed"
           ? "The managed DSH bridge bytes no longer match their ownership marker; manual inspection is required"
           : (before.status === "profile-corrupt"
-            ? `The DeepSeek Harness ${profile} profile manifest is unreadable; Clawd will not rewrite it automatically`
-            : "A foreign or conflicting DSH plugin uses the Clawd package name"),
+            ? `The DeepSeek Harness ${profile} profile manifest is unreadable; Orcamon will not rewrite it automatically`
+            : "A foreign or conflicting DSH plugin uses the Orcamon package name"),
         manualInspectionRequired: true,
       };
     }
     // Startup sync never re-enables a plugin the user disabled in DSH: that is
-    // a report-only state regardless of Clawd's version or the target hash.
+    // a report-only state regardless of Orcamon's version or the target hash.
     if (operation === "startup-sync" && before.status === "profile-entry-incomplete") {
       return pluginDisabledInDshResult(before);
     }
@@ -4420,7 +4420,7 @@ async function syncDshProfile(options, target) {
     if (!pendingRecord && before.owned && before.marker && before.marker.bundleHash !== bundle.bundleHash) {
       const order = compareVersions(before.marker.sourceClawdVersion, currentVersion);
       if (order === 1) {
-        return { status: "skipped", reason: "newer-managed-generation", message: "A newer Clawd bridge generation is already installed" };
+        return { status: "skipped", reason: "newer-managed-generation", message: "A newer Orcamon bridge generation is already installed" };
       }
       if ((order === 0 || order === null) && operation === "startup-sync") {
         return { status: "error", reason: "generation-conflict", message: "Managed DSH bridge version/hash conflict requires explicit inspection" };
@@ -4503,7 +4503,7 @@ async function syncDshProfile(options, target) {
       if (locked.owned && locked.marker) {
         const lockedOrder = compareVersions(locked.marker.sourceClawdVersion, currentVersion);
         if (lockedOrder === 1) {
-          return { status: "skipped", reason: "newer-managed-generation", message: "A newer Clawd bridge generation is already installed" };
+          return { status: "skipped", reason: "newer-managed-generation", message: "A newer Orcamon bridge generation is already installed" };
         }
         if ((lockedOrder === 0 || lockedOrder === null) && operation === "startup-sync") {
           return { status: "error", reason: "generation-conflict", message: "Managed DSH bridge version/hash conflict requires explicit inspection" };
@@ -4711,7 +4711,7 @@ async function uninstallDshProfile(options, target) {
       return {
         status: "error",
         reason: "ownership-not-proven",
-        message: "Refusing to remove a DSH plugin whose Clawd ownership is not fully verified",
+        message: "Refusing to remove a DSH plugin whose Orcamon ownership is not fully verified",
       };
     }
     if (!commandInfo) {
@@ -4992,15 +4992,15 @@ function dshOwnershipFailureResult(target, profile, kind) {
     return {
       status: "error",
       reason: "ownership-not-proven",
-      message: "Refusing to remove a DSH plugin whose Clawd ownership is not fully verified",
+      message: "Refusing to remove a DSH plugin whose Orcamon ownership is not fully verified",
     };
   }
   const status = target.health && target.health.status;
   const message = status === "generation-integrity-failed"
     ? "The managed DSH bridge bytes no longer match their ownership marker; manual inspection is required"
     : (status === "profile-corrupt"
-      ? `The DeepSeek Harness ${profile} profile manifest is unreadable; Clawd will not rewrite it automatically`
-      : "A foreign or conflicting DSH plugin uses the Clawd package name");
+      ? `The DeepSeek Harness ${profile} profile manifest is unreadable; Orcamon will not rewrite it automatically`
+      : "A foreign or conflicting DSH plugin uses the Orcamon package name");
   return { status: "error", reason: status || "ownership-not-proven", message, manualInspectionRequired: true };
 }
 
@@ -5217,7 +5217,7 @@ function dshUninstallConclusionFields(entry) {
     ...fields,
     reason: "uninstall-unconfirmed",
     message: fields.message
-      || `DeepSeek Harness ${entry.profile} still has a Clawd registration, or it could not be confirmed, after uninstall`,
+      || `DeepSeek Harness ${entry.profile} still has a Orcamon registration, or it could not be confirmed, after uninstall`,
   };
 }
 
@@ -5446,7 +5446,7 @@ async function uninstallDeepSeekHarnessBridge(options = {}) {
 // <remote-root>/<installId>/homes/<sha(DSH_HOME)>/generations/<generationId>.
 // Only `desktop` is touched: the web profile stays linked to whatever local
 // generation it used before, and the shared mutation lock still lives under
-// the remote account's default local managed root so an installed local Clawd
+// the remote account's default local managed root so an installed local Orcamon
 // and this deployment can never mutate the same DSH profile concurrently.
 
 const REMOTE_DEPLOYMENT_SCHEMA_VERSION = 1;
@@ -5952,7 +5952,7 @@ async function installRemoteDeepSeekHarnessDeployment(options = {}) {
       const frozen = freezeDshOperationOptions(options);
       const deployment = normalizeRemoteDeployment(options.deployment, frozen);
       if (typeof frozen.clawdVersion !== "string" || !frozen.clawdVersion.trim()) {
-        return remoteError("clawd-version-required", "The remote installer requires an explicit Clawd version");
+        return remoteError("clawd-version-required", "The remote installer requires an explicit Orcamon version");
       }
       if (!deployment) return remoteError("remote-deployment-invalid", "The remote deployment descriptor is invalid");
       if (frozen.profileId !== undefined && deployment.profileId !== frozen.profileId) {
@@ -6049,7 +6049,7 @@ async function installRemoteDeepSeekHarnessDeployment(options = {}) {
           && options.allowLocalMigration !== true) {
           return remoteError(
             "local-migration-required",
-            "The desktop profile is linked to the local Clawd generation; confirm the migration before replacing it"
+            "The desktop profile is linked to the local Orcamon generation; confirm the migration before replacing it"
           );
         }
         if (
@@ -6400,7 +6400,7 @@ async function uninstallOwnedRemoteDeepSeekHarnessDeployment(options = {}) {
           }
           const stillOwned = after.kind === "ours" || after.kind === "ours-unlinked";
           if (stillOwned || after.dependencyPresent || after.bundlePresent || after.winnerRealpath) {
-            return remoteError("uninstall-unconfirmed", "The desktop profile still references the Clawd bridge after removal", {
+            return remoteError("uninstall-unconfirmed", "The desktop profile still references the Orcamon bridge after removal", {
               healthReason: after.kind,
               winnerRealpath: after.winnerRealpath || null,
             });

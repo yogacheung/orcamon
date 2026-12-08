@@ -2,7 +2,7 @@
 
 const { isAccessoryMirrored } = require("./pet-accessory-mirror");
 
-// Clawd draws some visuals mirrored: every mini visual against the left screen
+// Orcamon draws some visuals mirrored: every mini visual against the left screen
 // edge (#pet-facing-stage), a dedicated roam visual while the walk heads left
 // and an opted-in idle animation while the pet sits on the right half of its
 // display (#pet-asset-direction-stage); pet-accessory-mirror.js owns that rule.

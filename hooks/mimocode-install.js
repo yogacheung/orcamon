@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Register Clawd's mimocode plugin in the user's global mimocode config.
+// Register Orcamon's mimocode plugin in the user's global mimocode config.
 //
 // Thin wrapper over the shared opencode-family installer
 // (hooks/opencode-family-install.js). It preserves the FULL legacy surface —

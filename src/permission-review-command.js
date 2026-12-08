@@ -2,7 +2,7 @@
 
 // Optional external review command (issue #995).
 //
-// Clawd runs one user-configured executable when permission automation is
+// Orcamon runs one user-configured executable when permission automation is
 // about to answer `allow` by itself, hands it the request on stdin, and reads
 // its exit code. The command can only DOWNGRADE that decision: exit 0 means
 // "no objection to the automatic allow"; every other outcome -- a non-zero
@@ -52,7 +52,7 @@ const MAX_PAYLOAD_BYTES = 1024 * 1024;
 const NOT_REVIEWED_TAG = "not-inspected";
 
 // Process-global registry so the app can terminate in-flight reviews on quit.
-// A gate script that is still running after Clawd exits has no reader left.
+// A gate script that is still running after Orcamon exits has no reader left.
 const activeReviews = new Set();
 
 function isStringArray(value) {

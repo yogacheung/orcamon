@@ -7,7 +7,7 @@ const { validateAppRunContent } = require("./verify-appimage-apprun");
 
 // verify-appimage-apprun.js requires this value lazily inside verifyArtifact()
 // to avoid a load-time cycle; keep exporting it from here.
-const PREFIX = `# Clawd AppImage lifetime guard (#1048). Start Electron from regular files.
+const PREFIX = `# Orcamon AppImage lifetime guard (#1048). Start Electron from regular files.
 # Manual AppDir/extract-and-run launches already have regular backing files.
 if [[ -n "\${APPIMAGE:-}" && -n "\${APPDIR:-}" ]]; then
   # Compare the stable FUSE magic number; coreutils 9.6 renamed fuseblk to fuse.

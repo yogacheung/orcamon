@@ -2,8 +2,8 @@
 
 [Back to setup guide](setup-guide.md)
 
-Feishu / Lark approval is an optional remote approval path for existing Clawd
-permission bubbles. When a supported agent asks for tool permission, Clawd keeps
+Feishu / Lark approval is an optional remote approval path for existing Orcamon
+permission bubbles. When a supported agent asks for tool permission, Orcamon keeps
 the local desktop bubble and also sends an interactive card to your Feishu or
 Lark self-built app. The first explicit Allow or Deny decision resolves the same
 pending permission, and the card updates to show how it was handled.
@@ -18,7 +18,7 @@ same product. They have separate open platforms, separate apps, and separate API
 hosts — an app created on one **cannot** be used on the other, and the
 credentials are not interchangeable.
 
-Clawd ships a single approval channel for both. Pick your platform in
+Orcamon ships a single approval channel for both. Pick your platform in
 **Settings → Permissions & approval → IM channels → Feishu / Lark → setup block**:
 
 | | Feishu (China) | Lark (International) |
@@ -37,11 +37,11 @@ Notes:
   no action. Your saved App ID / App Secret keep working and do not need to be
   re-entered.
 - **No custom domains.** Only the two official platforms above can be selected.
-  Your App Secret travels on these requests, so Clawd will not send it to a host
+  Your App Secret travels on these requests, so Orcamon will not send it to a host
   you type in.
 - **No auto-detection.** Self-built App IDs start with `cli_` on *both*
   platforms, so credentials alone cannot identify the platform. Trying each in
-  turn would mean sending your App Secret to a platform you do not use, so Clawd
+  turn would mean sending your App Secret to a platform you do not use, so Orcamon
   asks instead of guessing.
 - If you pick the wrong platform, the long connection fails to establish and the
   card reports it — re-check the platform row before touching your credentials.
@@ -61,7 +61,7 @@ guide) renders.
    app's event settings.
 
    Credentials are stored outside `clawd-prefs.json`, in `feishu-approval.env`
-   in Clawd's user-data directory, with `0600` permissions where the OS supports
+   in Orcamon's user-data directory, with `0600` permissions where the OS supports
    it.
 
 2. **Approver.** Enter the user id that will receive and approve cards, and
@@ -92,7 +92,7 @@ In your app's open-platform console:
 ## Permissions
 
 > **Status: not yet verified end-to-end.** The list below is the starting point
-> derived from Clawd's actual API calls and the official docs — it has **not**
+> derived from Orcamon's actual API calls and the official docs — it has **not**
 > been confirmed against a clean app on real Feishu or Lark tenants yet. Treat it
 > as a first-round starting point, not a verified minimum. When it is verified,
 > replace this note with the result (including any error codes seen).
@@ -101,7 +101,7 @@ Start from:
 
 - `im:message:send_as_bot` — application-identity permission for sending the card.
 
-Clawd does **not** call CardKit entity, card template, message-read, or
+Orcamon does **not** call CardKit entity, card template, message-read, or
 message-recall APIs, so do **not** add these:
 
 - `cardkit:card:read`, `cardkit:card:write`, `cardkit:template:read`
@@ -130,9 +130,9 @@ otherwise the approver will not match and the button press is ignored.
 
 ## Card language
 
-Cards follow Clawd's current language setting (English, 简体中文, 繁體中文,
+Cards follow Orcamon's current language setting (English, 简体中文, 繁體中文,
 한국어, 日本語, Português (Brasil), Español) — titles, field labels, buttons, question steps, result status,
-and the source label. Switching Clawd's language affects cards sent afterwards
+and the source label. Switching Orcamon's language affects cards sent afterwards
 and does not drop the long connection.
 
 The source label shows the platform you selected: a Lark card is labelled as a
@@ -146,7 +146,7 @@ Lark card, never as a Feishu card.
   rather than blocking.
 - DND does not auto-decide. See the DND behavior described in
   [telegram-approval.md](telegram-approval.md) — the same principle applies:
-  Clawd never makes the permission decision for you.
+  Orcamon never makes the permission decision for you.
 - Long connection timeout is configurable in the **Advanced** group. Reaching the timeout marks
   the connection failed in the UI; the SDK may still keep reconnecting in the
   background.

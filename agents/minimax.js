@@ -28,7 +28,7 @@ module.exports = {
     linux: ["mcode", "MiniMax Code"],
   },
   // The desktop app is long-lived and does not represent an active turn, and
-  // `mcode` CLI processes are not reliably attributable at Clawd startup.
+  // `mcode` CLI processes are not reliably attributable at Orcamon startup.
   startupRecoveryProcessNames: { win: [], mac: [], linux: [] },
   eventSource: "hook",
   // PascalCase event names match MiniMax's Claude-compatible hook_event_name

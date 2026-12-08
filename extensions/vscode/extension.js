@@ -1,7 +1,7 @@
 const vscode = require("vscode");
 const http = require("http");
 
-// Port range for Clawd terminal-focus extension instances.
+// Port range for Orcamon terminal-focus extension instances.
 // Each editor window gets its own extension host → each needs a unique port.
 // main.js broadcasts to all ports; only the one with the matching PID responds 200.
 const PORT_BASE = 23456;
@@ -23,7 +23,7 @@ async function focusTerminalByPids(pids) {
 
 function tryListen(port, maxPort) {
   if (port > maxPort) {
-    console.log("Clawd terminal-focus: all ports in use, HTTP server disabled");
+    console.log("Orcamon terminal-focus: all ports in use, HTTP server disabled");
     return;
   }
 
@@ -64,7 +64,7 @@ function tryListen(port, maxPort) {
 
   server.listen(port, "127.0.0.1", () => {
     boundPort = port;
-    console.log(`Clawd terminal-focus: listening on 127.0.0.1:${port}`);
+    console.log(`Orcamon terminal-focus: listening on 127.0.0.1:${port}`);
   });
 }
 

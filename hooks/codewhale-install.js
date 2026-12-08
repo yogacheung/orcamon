@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Register Clawd's CodeWhale hooks in the user's codewhale config.
+// Register Orcamon's CodeWhale hooks in the user's codewhale config.
 //
 // Strategy: append [[hooks.hooks]] entries into ~/.codewhale/config.toml.
 // Idempotent — existing clawd-managed entries are updated, others preserved.
@@ -98,7 +98,7 @@ function buildHookEntry(event, background, hookScriptPath, options = {}) {
   const nodePath = normalizePath(nodeBin);
   const hookPath = normalizePath(hookScriptPath);
 
-  // Use the same node binary that runs Clawd, so the hook can require() our
+  // Use the same node binary that runs Orcamon, so the hook can require() our
   // shared modules (server-config, shared-process). Windows node.exe must be
   // quoted in TOML when the path contains spaces.
   const command = formatNodeHookCommand(nodePath, hookPath, {

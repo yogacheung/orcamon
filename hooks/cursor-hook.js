@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd — Cursor Agent hook (stdin JSON, hook_event_name; stdout JSON for gating hooks)
+// Orcamon — Cursor Agent hook (stdin JSON, hook_event_name; stdout JSON for gating hooks)
 // Registered in ~/.cursor/hooks.json by hooks/cursor-install.js
 
 const {

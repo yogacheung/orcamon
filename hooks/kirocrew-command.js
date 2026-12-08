@@ -1,7 +1,7 @@
 "use strict";
 
 // KiroCrew hooks.json has no ownership field. Treat only the exact simple
-// launcher shapes Clawd writes as ours; a marker
+// launcher shapes Orcamon writes as ours; a marker
 // substring in another command is not proof of ownership.
 
 function parseTwoTokenCommand(command) {

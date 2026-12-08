@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Merge Clawd Qoder / Qoder CN hooks into their initialized user settings.
+// Merge Orcamon Qoder / Qoder CN hooks into their initialized user settings.
 //
-// Phase 1 is state-only: the registered hook script posts state to Clawd and
+// Phase 1 is state-only: the registered hook script posts state to Orcamon and
 // always returns `{}`, so Qoder's native permission flow stays in control.
 
 const fs = require("fs");
@@ -82,7 +82,7 @@ function buildQoderHookEntry(command) {
 // Bash — verified against a real qodercli 1.0.38 run for issue #597, where
 // the previous PowerShell -EncodedCommand form died with
 // `/usr/bin/bash: C:WINDOWSSystem32...powershell.exe: command not found`:
-// bash eats unquoted backslashes, so no hook event ever reached Clawd).
+// bash eats unquoted backslashes, so no hook event ever reached Orcamon).
 // The portable form (unquoted forward-slash node token + double-quoted
 // args) parses under bash and cmd alike.
 function buildQoderHookCommand(nodeBin, hookScript, event, options = {}) {
@@ -123,7 +123,7 @@ function normalizeQoderHookEntries(entries, desiredCommand) {
     const entry = entries[index];
     if (!entry || typeof entry !== "object") continue;
 
-    // Legacy flat Clawd entry ({ command }) — normalize into the nested shape.
+    // Legacy flat Orcamon entry ({ command }) — normalize into the nested shape.
     if (isClawdHookCommand(entry.command)) {
       matched = true;
       if (dedicatedIndex === -1) {
@@ -151,7 +151,7 @@ function normalizeQoderHookEntries(entries, desiredCommand) {
     if (clawdHookCount === 0) continue;
 
     matched = true;
-    // The entry mixes a Clawd hook with user hooks — strip ours, keep theirs.
+    // The entry mixes a Orcamon hook with user hooks — strip ours, keep theirs.
     if (otherHooks.length > 0) {
       entry.hooks = otherHooks;
       changed = true;
@@ -188,7 +188,7 @@ function normalizeQoderHookEntries(entries, desiredCommand) {
 }
 
 // Qoder's `hooksConfig.disabled` list can name a hook group by id ("clawd") or
-// by raw command. Collapse Clawd command references into the "clawd" id and
+// by raw command. Collapse Orcamon command references into the "clawd" id and
 // de-duplicate so Doctor can reliably see whether our group is disabled.
 function normalizeQoderDisabledHooks(settings) {
   const hooksConfig = settings && typeof settings === "object" ? settings.hooksConfig : null;
@@ -235,7 +235,7 @@ function readSettings(settingsPath) {
 }
 
 /**
- * Register Clawd hooks in every initialized Qoder edition (or one explicit file).
+ * Register Orcamon hooks in every initialized Qoder edition (or one explicit file).
  * @param {object} [options]
  * @param {boolean} [options.silent]
  * @param {string} [options.settingsPath]
@@ -313,7 +313,7 @@ function registerQoderHooks(options = {}) {
 }
 
 /**
- * Remove Clawd hooks from both editions (or one explicit file).
+ * Remove Orcamon hooks from both editions (or one explicit file).
  * @param {object} [options]
  * @param {boolean} [options.silent]
  * @param {string} [options.settingsPath]

@@ -316,13 +316,13 @@ function applyWslSourceFields(body, options = {}) {
 // ── runtime.json identity (#681) ─────────────────────────────────────────────
 // The file carries app + port + ownerPid. `app` has always been written but was
 // never validated on read; `ownerPid` is new in #681 and is the liveness anchor
-// that lets a hook decide "Clawd is gone" WITHOUT spawning anything.
+// that lets a hook decide "Orcamon is gone" WITHOUT spawning anything.
 //
 // Two readers with deliberately different strictness:
 //   - readRuntimePort()     — the PORT reader every POST path already uses.
 //     Stays permissive about ownerPid so a runtime.json written by an older
-//     Clawd (no ownerPid) keeps routing state/permission POSTs. It DOES now
-//     require a matching `app`, which every Clawd that ever wrote this file
+//     Orcamon (no ownerPid) keeps routing state/permission POSTs. It DOES now
+//     require a matching `app`, which every Orcamon that ever wrote this file
 //     stamped, so no released shape regresses.
 //   - readRuntimeIdentity() — the strict gate for hooks/shared-process.js.
 //     Requires app + port + ownerPid. Missing ownerPid is fail-closed: the hook
@@ -428,7 +428,7 @@ function resolveInstallServerPort(explicitPort, options = {}) {
 }
 
 // Strict identity for the zero-spawn resolver gate. ok=true means the file is a
-// well-formed Clawd runtime with a usable ownerPid — it does NOT mean Clawd is
+// well-formed Orcamon runtime with a usable ownerPid — it does NOT mean Orcamon is
 // alive (the caller checks that) and it is NOT an authentication or ownership
 // proof: any process running as this user can write this file, and a PID can be
 // reused. It is a liveness hint inside an existing trust boundary, nothing more.
@@ -715,7 +715,7 @@ function getStatePostTimeoutMs(options = {}) {
 function getPermissionProbeTimeoutMs(options = {}) {
   // Permission discovery also crosses the reverse tunnel in remote mode.
   // This can make the all-ports-dead path slower, but avoids missing a
-  // healthy local Clawd behind a high-latency tunnel.
+  // healthy local Orcamon behind a high-latency tunnel.
   return normalizeHookHttpTimeout(
     options.probeTimeoutMs,
     DEFAULT_HOOK_HTTP_TIMEOUT_MS,
@@ -1213,7 +1213,7 @@ function resolveWindowsNodeBinSync(options = {}) {
   };
 
   // 1. process.execPath / options.execPath when it's actually node[.exe].
-  //    In packaged Clawd builds this is `Orcamon.exe`, so it falls
+  //    In packaged Orcamon builds this is `Orcamon.exe`, so it falls
   //    through; mostly useful for unit tests and non-Electron Node runs.
   const execHit = checkAccess(validateWindowsNodeCandidate(options.execPath || process.execPath));
   if (execHit) return execHit;

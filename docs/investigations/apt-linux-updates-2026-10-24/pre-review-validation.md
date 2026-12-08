@@ -57,4 +57,4 @@
 
 ## 证明范围
 
-这些结果仅证明原生 APT/dpkg 的方案基础。尚未验证产品实现、正式签名密钥、线上 Pages 发布、真实 amd64 Clawd 安装/升级、GUI 或 AppImage 更新。这些仍需实现后验收。
+这些结果仅证明原生 APT/dpkg 的方案基础。尚未验证产品实现、正式签名密钥、线上 Pages 发布、真实 amd64 Orcamon 安装/升级、GUI 或 AppImage 更新。这些仍需实现后验收。

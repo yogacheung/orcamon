@@ -13,7 +13,7 @@ This release welcomes **seven first-time contributors**.
 - **WorkBuddy support** (#618) — optional Claude Code-compatible command hooks
   support the current `~/.workbuddy-ai/settings.json` location and the legacy
   `~/.workbuddy/settings.json` location. WorkBuddy is state + Notification only:
-  approval remains in WorkBuddy's native sandbox and GUI, and Clawd never
+  approval remains in WorkBuddy's native sandbox and GUI, and Orcamon never
   registers a `/permission` hook. Thanks to first-time contributor @kkirito16.
 - **MiMo Code support** (#607) — MiMo joins the opencode family through
   `@mimo-ai/plugin`, with comment-preserving JSONC install/repair/uninstall,
@@ -75,13 +75,13 @@ This release welcomes **seven first-time contributors**.
 - **No residual Windows Terminal prompt flash** (#672) — foreground Windows
   Terminal sampling moves into the already-running Electron process, removing
   the remaining per-prompt PowerShell spawn. Hook process-tree inspection is
-  also skipped when Clawd is offline and temporary caches no longer retain agent
+  also skipped when Orcamon is offline and temporary caches no longer retain agent
   command lines (#681). Thanks to @Dxy2326.
 - **Windows DWM cloak recovery** (#525, #701) — the pet can detect and recover
   from an unexpectedly cloaked window across watchdog and power/display-wake
   paths.
 - **Windows first-frame visibility recovery** — after the first pet visual is
-  actually rendered, Clawd replays the existing window bounds and native
+  actually rendered, Orcamon replays the existing window bounds and native
   visibility/topmost recovery sequence without relocating the saved pet
   position. This prevents an upgrade launch from requiring the tray recovery
   action before the pet appears.
@@ -127,7 +127,7 @@ Thanks also to returning contributors **@KaiC5504**, **@Yike-Ye**, and
   `~/.workbuddy/settings.json` path remains supported.
 - Custom HTTP senders must continue discovering the active port from
   `~/.clawd/runtime.json`; port 23333 must not be hardcoded.
-- After upgrading from v0.12.0 or earlier, fully quit and start Clawd once so
+- After upgrading from v0.12.0 or earlier, fully quit and start Orcamon once so
   `~/.clawd/runtime.json` gains its `ownerPid`. Until that first restart, hooks
   fail closed for process-tree metadata: state/approval routing still works,
   but terminal PID and click-to-focus metadata may be temporarily absent.

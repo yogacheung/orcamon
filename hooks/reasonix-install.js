@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd Reasonix hooks into the active current/legacy settings.json
+// Merge Orcamon Reasonix hooks into the active current/legacy settings.json
 // (append-only, idempotent), and remove managed hooks from both on uninstall.
 // Reasonix hook format: { "hooks": { "EventName": [{ "match", "command", ... }] } }
 
@@ -291,7 +291,7 @@ function normalizeReasonixHookEntries(entries, desiredCommand) {
 }
 
 /**
- * Register Clawd hooks into <Reasonix home>/settings.json
+ * Register Orcamon hooks into <Reasonix home>/settings.json
  * @param {object} [options]
  * @param {boolean} [options.silent]
  * @param {string} [options.settingsPath]

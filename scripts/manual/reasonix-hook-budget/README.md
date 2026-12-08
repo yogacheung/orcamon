@@ -27,7 +27,7 @@ and network settings; do not install a different toolchain to hide a failure.
 ## Run on Windows
 
 Set `driver` to this directory's `run-consumer.cjs`, `consumer` to the built
-executable, and `fixedRepo` / `oldRepo` to isolated Clawd checkouts. The old
+executable, and `fixedRepo` / `oldRepo` to isolated Orcamon checkouts. The old
 control uses the original hook from `c52e2df6`. Run sequentially:
 
 ```powershell
@@ -40,11 +40,11 @@ node $driver --consumer $consumer --repo $oldRepo --mode stream --delay-ms 1800 
 Each command checks both events and prints JSON evidence. `--event` selects one
 event; `--repeat 2` repeats sequentially. The driver owns a real loopback HTTP
 fixture at port 23337, refusing to reuse an occupied port (`--port` may select
-another free Clawd port in 23333–23337). Settings, runtime identity, PID cache
+another free Orcamon port in 23333–23337). Settings, runtime identity, PID cache
 and optional preload all use a new temporary home, removed after the run.
-No installer or live Clawd service is needed.
+No installer or live Orcamon service is needed.
 
-Normal HTTP returns the Clawd identity header and a completed response.
+Normal HTTP returns the Orcamon identity header and a completed response.
 Streaming HTTP sends a byte every 30ms without an identity header or EOF;
 this keeps the socket inactivity timeout alive without monkeypatching HTTP.
 The optional delay is injected **before** the hook script starts its clock.
@@ -64,7 +64,7 @@ session or production failure frequency. Its consequences differ by event:
 
 ## Recorded check: 2026-10-15
 
-Windows x64, Node 24.12.0, Go 1.26.3; Clawd fix `fd713a3a`, baseline
+Windows x64, Node 24.12.0, Go 1.26.3; Orcamon fix `fd713a3a`, baseline
 `c52e2df6`, and the pinned official Reasonix source above. Each row ran once
 per event and received exactly one real POST. No model or live user session ran.
 
@@ -149,10 +149,10 @@ All six actual hook POSTs arrived with `agent_id=reasonix`: `SessionStart`,
 `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`, and `SessionEnd`.
 The full session took 5137ms (not a per-hook duration), with no hook timeout or
 block. The generated hook path contained spaces and literal `& %PATH%!$`.
-No paid model, live Clawd UI, user configuration or proxy setting was changed.
+No paid model, live Orcamon UI, user configuration or proxy setting was changed.
 
 The initial CLI fixture used `http://127.0.0.1:23337/v1` and stalled even with
-all Clawd hooks removed. A temporary diagnostic build of the same upstream
+all Orcamon hooks removed. A temporary diagnostic build of the same upstream
 v1.13.1 source traced that request to `127.0.0.1:7897`, the existing system
 proxy. Its `internal/sysproxy/sysproxy.go` bypass matcher only handles leading
 wildcards, so the existing Windows `127.*` trailing-wildcard entry did not
@@ -160,7 +160,7 @@ match. The fixture endpoint was changed to `http://localhost:23337/v1`, which
 matches the already-existing exact `localhost` exclusion. The successful run
 above used the installed original executable, not the diagnostic build.
 This change was limited to the disposable test endpoint; proxy settings and
-the production Clawd integration remained untouched. It verifies the full
+the production Orcamon integration remained untouched. It verifies the full
 CLI path with deterministic model replies, not a live provider or desktop
 animation, and does not replace the reporter's own slower-machine retest.
 
@@ -220,7 +220,7 @@ passed all 54 tests (Node 24.12.0), including Doctor validation of the generated
 command. Another 166 related Doctor checks passed with one platform skip. The
 full macOS suite passed 13,321 tests with
 73 platform skips and no failures (Node 24.18.0). No paid model, user settings,
-live Clawd UI, or proxy configuration was changed. Node 22.22.2 was not run
+live Orcamon UI, or proxy configuration was changed. Node 22.22.2 was not run
 on this machine because the separate runtime download did not complete; the
 reporter's exact runtime/slow-host combination still needs a retest.
 

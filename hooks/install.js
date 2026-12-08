@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd Desktop Pet — Hook Installer
+// Orcamon Desktop Pet — Hook Installer
 // Safely merges hook commands into ~/.claude/settings.json
 // Does NOT overwrite existing hooks — appends to arrays
 
@@ -587,10 +587,10 @@ function isPosixPathInside(dir, target) {
 // options.env still drives CLAUDE_CONFIG_DIR / shell installer semantics.
 //
 // APPIMAGE/APPDIR are plain inherited environment variables: a non-AppImage
-// Clawd launched from another AppImage's shell (e.g. VSCodium) also sees them.
+// Orcamon launched from another AppImage's shell (e.g. VSCodium) also sees them.
 // Presence alone is therefore NOT evidence that *this* process runs from a
-// Clawd AppImage, and must never be used to write that foreign executable into
-// a marker. Ownership requires APPDIR to contain Clawd's own source scripts;
+// Orcamon AppImage, and must never be used to write that foreign executable into
+// a marker. Ownership requires APPDIR to contain Orcamon's own source scripts;
 // APPDIR is set by the AppImage runtime to this process's mount, so a foreign
 // mount cannot contain our hooks. deb/source/direct all fail this check.
 function claudeSourcesInsideAppDir(sources, appDir) {
@@ -803,7 +803,7 @@ function shouldUseClaudeExecForm(nodeBin, settings, versionInfo, options) {
   // failing bare Node command in its scrollback. Keep PowerShell when present.
   if ((grokHome && fs.existsSync(grokHome))
     || fs.existsSync(path.join(options.homeDir || os.homedir(), ".grok"))) return false;
-  // The async probe caches known versions until Clawd restarts, so runtime downgrades need a restart.
+  // The async probe caches known versions until Orcamon restarts, so runtime downgrades need a restart.
   if (versionInfo.status === "known") {
     return !versionLessThan(versionInfo.version, CLAUDE_EXEC_FORM_MIN_VERSION);
   }
@@ -1370,7 +1370,7 @@ function reconcileVersionedHooks(settings, supportedEvents, versionInfo) {
 }
 
 /**
- * Register Clawd hooks into ~/.claude/settings.json.
+ * Register Orcamon hooks into ~/.claude/settings.json.
  * Safe to call multiple times — skips already-registered hooks.
  * @param {object} [options]
  * @param {boolean} [options.silent] - suppress console output (for auto-registration)

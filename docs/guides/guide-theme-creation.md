@@ -1,12 +1,12 @@
 # Theme Creation And Installation Guide
 
-Install a downloaded Clawd theme, or create your own desktop pet theme with custom characters and animations.
+Install a downloaded Orcamon theme, or create your own desktop pet theme with custom characters and animations.
 
-`states.executing` is an optional animation for Claude Code's tool-call phase. Without it, Clawd reuses the complete `working` visual selection, including session tiers, animation overrides and applicable display hints/eye tracking. It does not add a new required asset or a synthetic theme binding. A theme that supplies `executing` gets its own Settings animation card; `timings.minDisplay.executing` defaults to the theme's working duration. Mini mode continues using `mini-working`.
+`states.executing` is an optional animation for Claude Code's tool-call phase. Without it, Orcamon reuses the complete `working` visual selection, including session tiers, animation overrides and applicable display hints/eye tracking. It does not add a new required asset or a synthetic theme binding. A theme that supplies `executing` gets its own Settings animation card; `timings.minDisplay.executing` defaults to the theme's working duration. Mini mode continues using `mini-working`.
 
 ## Install A Downloaded Theme
 
-A Clawd theme is a folder whose top level contains `theme.json`. The folder name is the theme id; the display name shown in Clawd comes from `theme.json.name`.
+A Orcamon theme is a folder whose top level contains `theme.json`. The folder name is the theme id; the display name shown in Orcamon comes from `theme.json.name`.
 
 1. Download, clone, or unzip the theme.
 
@@ -21,12 +21,12 @@ A Clawd theme is a folder whose top level contains `theme.json`. The folder name
    ```
    If unzipping creates `pixel-cat/pixel-cat/theme.json`, move the inner folder into the themes directory.
 
-3. Put the theme folder in your Clawd user themes directory:
+3. Put the theme folder in your Orcamon user themes directory:
    - Windows: `%APPDATA%/orcamon/themes/pixel-cat/`
    - macOS: `~/Library/Application Support/orcamon/themes/pixel-cat/`
    - Linux: `~/.config/orcamon/themes/pixel-cat/`
 
-4. Open `Settings...` -> `Theme` and select the theme. If Clawd was already open and the theme does not appear, restart Clawd.
+4. Open `Settings...` -> `Theme` and select the theme. If Orcamon was already open and the theme does not appear, restart Orcamon.
 
 Avoid using a folder id that matches a built-in theme (`clawd`, `calico`, or `cloudling`) or an official downloadable theme id (`hash-sage` or `whale-chan`). Built-in themes take priority over user themes with the same id, and an official id is reserved for the downloadable official theme manager. Importing a theme with a reserved id is rejected.
 
@@ -36,7 +36,7 @@ Avoid using a folder id that matches a built-in theme (`clawd`, `calico`, or `cl
    ```bash
    node scripts/create-theme.js my-theme
    ```
-   The script writes to your Clawd user themes directory by default:
+   The script writes to your Orcamon user themes directory by default:
    - Windows: `%APPDATA%/orcamon/themes/my-theme/`
    - macOS: `~/Library/Application Support/orcamon/themes/my-theme/`
    - Linux: `~/.config/orcamon/themes/my-theme/`
@@ -51,7 +51,7 @@ Avoid using a folder id that matches a built-in theme (`clawd`, `calico`, or `cl
 
 4. Create your assets in the `assets/` folder
 
-5. Open `Settings...` -> `Theme` and select your theme. Restart Clawd if the new folder is not listed yet.
+5. Open `Settings...` -> `Theme` and select your theme. Restart Orcamon if the new folder is not listed yet.
 
 6. (Optional) Validate:
    ```bash
@@ -124,13 +124,13 @@ External themes are treated as untrusted input. SVG files in user themes are san
 - CSS animation in `<style>` is allowed, but `@import` and unsafe `url(...)` references are stripped
 - `url(#local-id)` fragment references for filters, masks, gradients, and markers are allowed
 
-Do not build a user theme that depends on JavaScript inside SVG files. The built-in Cloudling theme uses `trustedRuntime.scriptedSvgFiles`, but that capability is only honored for themes loaded from Clawd's packaged/repo `themes/` directory. If an external theme declares `trustedRuntime`, Clawd ignores it.
+Do not build a user theme that depends on JavaScript inside SVG files. The built-in Cloudling theme uses `trustedRuntime.scriptedSvgFiles`, but that capability is only honored for themes loaded from Orcamon's packaged/repo `themes/` directory. If an external theme declares `trustedRuntime`, Orcamon ignores it.
 
 Ordinary CSS and SMIL animation can run in Chromium's lower-power `<img>` channel, but that channel does not expose `contentDocument` for runtime controls such as reliable pause/resume or document inspection. List a sanitized SVG basename in `rendering.objectChannelFiles` only when that specific asset has been verified to require document-backed behavior; do not list every animated SVG. Listed files become required theme assets and opt the theme into the higher-power scripted rendering profile. This field does not enable JavaScript: external theme SVGs are still sanitized first, including dynamic SMIL attribute values.
 
-The `<object>` channel hands its animation timeline to the compositor, which advances it once per display refresh — needlessly expensive for a background pet on high-refresh displays. When a listed object-channel SVG should animate more coarsely than that, add it to `rendering.discreteSampling` with an integer steps-per-second value between `1` and `60`. Clawd snaps each infinite CSS animation's period and delay onto a `1/rate`-second grid and gives them a shared start time, so the document as a whole changes at most `rate` times per second when every continuous visual change comes from those aligned animations (a 12-second loop at `24` becomes `steps(288, end)`). Loops at least half a grid step long move by at most half a grid step — 20.8 ms at `24` — while shorter loops are promoted to a full grid step (1 ms becomes 41.67 ms), so a fast loop can read differently and should be watched before it is declared. Transitions, finite animations, scripted animations, and SMIL keep their own timing and can still update outside the grid. Do not declare sprite-style assets that already switch frames with `step-end`; verify each asset and start from `24`. Keys must be SVG basenames that also route through the object channel (or set `rendering.svgChannel` to `"object"`). On displays above or below 100% scaling, Clawd sets a reciprocal root `zoom` so these animations can stay on the compositor; the root must have a `viewBox`, otherwise scale cancellation is skipped and animations stay on the main thread. Avoid CSS lengths on the root element itself (rather than its children), because they do not scale with the viewBox.
+The `<object>` channel hands its animation timeline to the compositor, which advances it once per display refresh — needlessly expensive for a background pet on high-refresh displays. When a listed object-channel SVG should animate more coarsely than that, add it to `rendering.discreteSampling` with an integer steps-per-second value between `1` and `60`. Orcamon snaps each infinite CSS animation's period and delay onto a `1/rate`-second grid and gives them a shared start time, so the document as a whole changes at most `rate` times per second when every continuous visual change comes from those aligned animations (a 12-second loop at `24` becomes `steps(288, end)`). Loops at least half a grid step long move by at most half a grid step — 20.8 ms at `24` — while shorter loops are promoted to a full grid step (1 ms becomes 41.67 ms), so a fast loop can read differently and should be watched before it is declared. Transitions, finite animations, scripted animations, and SMIL keep their own timing and can still update outside the grid. Do not declare sprite-style assets that already switch frames with `step-end`; verify each asset and start from `24`. Keys must be SVG basenames that also route through the object channel (or set `rendering.svgChannel` to `"object"`). On displays above or below 100% scaling, Orcamon sets a reciprocal root `zoom` so these animations can stay on the compositor; the root must have a `viewBox`, otherwise scale cancellation is skipped and animations stay on the main thread. Avoid CSS lengths on the root element itself (rather than its children), because they do not scale with the viewBox.
 
-Every animation in a file listed in `rendering.objectChannelFiles` must stay on Chromium's compositor: `@keyframes` may only animate `transform` or `opacity`; Chromium refuses the independent `translate`, `rotate`, and `scale` properties on SVG targets, so they are not allowed (the project also keeps `filter`/`backdrop-filter` out of this allowlist as a stricter local policy). A `<use>` element with non-zero `x`/`y` — including offsets supplied by CSS — must not also animate `transform`; an element referenced by `<use>`, and all of its descendants, must not carry animations themselves; SMIL elements (`<animate>`, `<animateTransform>`, `<animateMotion>`, `<set>`) and nested `<svg>` elements are not allowed. The built-in Clawd theme is guarded by `test/clawd-object-channel-compositing.test.js`, and third-party theme authors can apply the same checks before shipping. This test covers known static rules only: passing it does not prove compositing, because Chromium also has target restrictions such as effective zoom and `vector-effect`; use the trace check for a definitive result.
+Every animation in a file listed in `rendering.objectChannelFiles` must stay on Chromium's compositor: `@keyframes` may only animate `transform` or `opacity`; Chromium refuses the independent `translate`, `rotate`, and `scale` properties on SVG targets, so they are not allowed (the project also keeps `filter`/`backdrop-filter` out of this allowlist as a stricter local policy). A `<use>` element with non-zero `x`/`y` — including offsets supplied by CSS — must not also animate `transform`; an element referenced by `<use>`, and all of its descendants, must not carry animations themselves; SMIL elements (`<animate>`, `<animateTransform>`, `<animateMotion>`, `<set>`) and nested `<svg>` elements are not allowed. The built-in Orcamon theme is guarded by `test/clawd-object-channel-compositing.test.js`, and third-party theme authors can apply the same checks before shipping. This test covers known static rules only: passing it does not prove compositing, because Chromium also has target restrictions such as effective zoom and `vector-effect`; use the trace check for a definitive result.
 
 ## theme.json Reference
 
@@ -272,7 +272,7 @@ The existing schema fields are the only runtime truth. They already act as the t
 | `workingTiers` | Optional multi-session working overrides. Omit to fall back to `states.working`. A tier may list several `files` to pick from (see Working Tiers). |
 | `jugglingTiers` | Optional subagent juggling overrides. Its legacy `minSessions` / `maxSessions` fields count live subagents, not top-level sessions. Omit to fall back to `states.juggling` if you provide that state. |
 | `customization.petTint` | Opts the theme into the app's built-in pet color filters. Omit it or set it to `false` when filters distort authored colors. Themes cannot provide custom CSS filter strings. |
-| `customization.accessories` | Opts the theme into Clawd's built-in **head** accessory catalog only when every reachable visual has a deterministic attachment or an explicit hidden policy. Exact `files` entries may also prepare optional assets exposed by the animation-override picker; those files become required theme assets. |
+| `customization.accessories` | Opts the theme into Orcamon's built-in **head** accessory catalog only when every reachable visual has a deterministic attachment or an explicit hidden policy. Exact `files` entries may also prepare optional assets exposed by the animation-override picker; those files become required theme assets. |
 | `customization.mouthAccessories` | Independently opts the theme into the built-in mouth accessory catalog under the same complete-coverage rule, including optional picker assets declared by exact `files` entries. Omit it for head-only themes. |
 
 The loader also derives read-only metadata such as `idleMode` (`tracked` / `animated` / `static`) from these fields, but that metadata is not a second schema authority.
@@ -339,7 +339,7 @@ Head and mouth accessories render as separate layers outside the pet media, so t
 - `default` covers root-viewBox files. `mini` covers mini-viewBox files. A file with its own `fileViewBoxes` entry needs an exact `files[basename]` descriptor.
 - `followTarget.id` is an exact SVG element id, not a CSS selector. Its `frame` coordinates are expressed in that target element's local SVG coordinate system, before the target's own and ancestor transforms. It is used only while that file renders through an accessible `<object>` document; `<img>`, PNG, APNG, GIF, and WebP use the required static fallback.
 - Mouth targets may set `normalizeReflection: "x"` when an internally mirrored target would otherwise reverse an asymmetric mouth item. The runtime keeps the full projected position and only flips the accessory pixels around that projected rectangle's own center.
-- Head attachments may define sparse `itemOverrides.<catalog-id>.files` entries. An exact item/file descriptor wins over the materialized base file descriptor; there is no additional default or mini fallback. `itemOverrides` requires the PR #811 accessory runtime (the first release after 0.16.0); Clawd 0.16.0 and older reject this new key instead of ignoring it.
+- Head attachments may define sparse `itemOverrides.<catalog-id>.files` entries. An exact item/file descriptor wins over the materialized base file descriptor; there is no additional default or mini fallback. `itemOverrides` requires the PR #811 accessory runtime (the first release after 0.16.0); Orcamon 0.16.0 and older reject this new key instead of ignoring it.
 - `mouthAccessories` intentionally has no `itemOverrides` in this schema version.
 - Use `{ "visibility": "hidden" }` for poses where an accessory should disappear, such as a covered sleeping pose. Do not combine `visibility` with placement fields.
 - Every reachable state, reaction, idle animation, tier, display hint, mini state, low-power override, update visual, DND sleep transition, and declared idle easter egg must be covered. Incomplete or stale metadata disables only the affected head or mouth capability.
@@ -390,7 +390,7 @@ Different animations based on how many agent sessions are running concurrently:
 
 `jugglingTiers` uses the same object shape, but its legacy `minSessions` and `maxSessions` names count live subagents within a session.
 
-A tier can list several files in `files` instead of a single `file`, and Clawd picks one of them at random:
+A tier can list several files in `files` instead of a single `file`, and Orcamon picks one of them at random:
 
 ```json
 "workingTiers": [
@@ -400,8 +400,8 @@ A tier can list several files in `files` instead of a single `file`, and Clawd p
 ```
 
 - The same applies to `states.thinking`, to `states.working` when there are no `workingTiers`, and to `states.juggling` when there are no `jugglingTiers`: when they list several files, one is picked at random.
-- A pick holds for as long as the pet stays in that state, so repeated hook events (every tool call) keep the same file. Clawd picks again when the pet enters the state anew (for example thinking → working → thinking), when the tier changes because the session or subagent count crossed a `minSessions` threshold, and after a theme reload.
-- `files` wins over `file`. Keep `file` next to `files` only when the theme must also run on Clawd 1.3.0 or earlier, which reads `file` and ignores `files`; list that file inside `files` too. `validate-theme` warns when it is missing from `files`.
+- A pick holds for as long as the pet stays in that state, so repeated hook events (every tool call) keep the same file. Orcamon picks again when the pet enters the state anew (for example thinking → working → thinking), when the tier changes because the session or subagent count crossed a `minSessions` threshold, and after a theme reload.
+- `files` wins over `file`. Keep `file` next to `files` only when the theme must also run on Orcamon 1.3.0 or earlier, which reads `file` and ignores `files`; list that file inside `files` too. `validate-theme` warns when it is missing from `files`.
 - Every file in `files` is a required asset, and accessory attachments must cover it like any other visual.
 - A matching `displayHintMap` entry still wins over the pool.
 - Settings → Animation Overrides shows one card per tier with the first file of its pool. Replacing it swaps that first file and keeps the rest of the pool, as it does for a state with several files.
@@ -529,11 +529,11 @@ Mini mode hides the character at the screen edge. Set `"supported": false` or om
 
 If `miniMode.supported` is `true`, the validator expects all 8 mini states shown above. `mini-idle` only needs to be SVG when `mini-idle` is listed in `eyeTracking.states`.
 
-`mini-working` is optional. If you provide `miniMode.states["mini-working"]`, Clawd can show a compact working animation while the pet is in mini mode. If you omit it, working/thinking/juggling events do not break mini mode; Clawd keeps the current mini visual.
+`mini-working` is optional. If you provide `miniMode.states["mini-working"]`, Orcamon can show a compact working animation while the pet is in mini mode. If you omit it, working/thinking/juggling events do not break mini mode; Orcamon keeps the current mini visual.
 
 Two more mini states are optional:
 
-- `mini-peek-hold` plays in a loop after `mini-peek` reaches its `miniMode.timings.autoReturn["mini-peek"]` time while the pointer is still over the pet. Without it, Clawd shows `mini-idle` as before. Leaving the pet returns to `mini-idle` and slides the window home.
+- `mini-peek-hold` plays in a loop after `mini-peek` reaches its `miniMode.timings.autoReturn["mini-peek"]` time while the pointer is still over the pet. Without it, Orcamon shows `mini-idle` as before. Leaving the pet returns to `mini-idle` and slides the window home.
 - `mini-sleep-peek` plays while hovering over a sleeping mini pet. Without it, the window still slides but `mini-sleep` remains visible. Leaving returns to `mini-sleep`; turning off Do Not Disturb slides home and shows `mini-idle`.
 
 The hover slide can also be tuned without changing the entry or resting position. `miniMode.offsetRatio` above controls how far the pet hides at rest; the following `peek.offsetRatio` controls the extra distance it slides on hover:
@@ -552,7 +552,7 @@ The hover slide can also be tuned without changing the entry or resting position
 
 `offsetRatio` moves `Math.round(current window width × offsetRatio)` pixels; omit it for 25px. `delayMs` is the wait after hover before the window starts sliding (default 0ms). `durationMs` sets both the outward and return slide (default 200ms); easing remains `t × (2 − t)`. Each omitted `sleepPeek` field inherits the matching `peek` field, then the default. Valid ranges are `offsetRatio` 0–0.5, `delayMs` 0–5000, and `durationMs` 16–5000. Invalid fields are ignored with a loader warning. A pointer that leaves during the delay cancels the pending slide. All fields and both states are opt-in; themes that omit them keep the existing hover behavior.
 
-`mirroredFiles` (top level) is optional. Clawd mirrors some visuals: every mini visual against the left screen edge, and a dedicated `roam` visual while the walk heads left (including the pre-entry crabwalk toward the left edge). Raster art with legible text or glyphs (a scroll, a talisman, code symbols) reads backwards once mirrored. Map each such file to a variant whose glyphs are pre-mirrored; whenever Clawd draws that file mirrored it shows the variant instead, and the mirror turns its text the right way round:
+`mirroredFiles` (top level) is optional. Orcamon mirrors some visuals: every mini visual against the left screen edge, and a dedicated `roam` visual while the walk heads left (including the pre-entry crabwalk toward the left edge). Raster art with legible text or glyphs (a scroll, a talisman, code symbols) reads backwards once mirrored. Map each such file to a variant whose glyphs are pre-mirrored; whenever Orcamon draws that file mirrored it shows the variant instead, and the mirror turns its text the right way round:
 
 ```json
 "mirroredFiles": {
@@ -609,10 +609,10 @@ A theme can ship two complete asset sets instead of publishing two theme IDs. Ke
 
 - `assetsDir` must be a single directory name (`A–Z`, `a–z`, `0–9`, `_`, `-`; up to 64 characters) directly inside the theme folder. It cannot be `assets` (case-insensitive) or a symbolic link.
 - The dark directory must mirror every regular file in `assets/` at the same relative path. Extra dark-only files are allowed but unused; top-level extra SVGs are still sanitized and their raster references are checked, so a missing image in one of them also makes the whole dark set unavailable. There is no per-file fallback to the light set.
-- Raster files referenced by dark SVGs must also live in the dark directory. Clawd sanitizes the dark SVGs into a separate cache; if a referenced image is missing there, the whole dark set is treated as unavailable.
-- If anything above is wrong, Clawd silently keeps using the light set and logs one `dark appearance unavailable` warning per load. A missing raster also produces the cache layer's existing `Missing raster dependency` warning. The theme still loads — `strict` mode does not make an incomplete dark directory fatal.
+- Raster files referenced by dark SVGs must also live in the dark directory. Orcamon sanitizes the dark SVGs into a separate cache; if a referenced image is missing there, the whole dark set is treated as unavailable.
+- If anything above is wrong, Orcamon silently keeps using the light set and logs one `dark appearance unavailable` warning per load. A missing raster also produces the cache layer's existing `Missing raster dependency` warning. The theme still loads — `strict` mode does not make an incomplete dark directory fatal.
 - Dark support applies to external themes only. Built-in themes ignore `appearance`.
-- Older Clawd versions do not know this field. They ignore it and load `assets/`, so declaring a dark directory does **not** require raising `minAppVersion`.
+- Older Orcamon versions do not know this field. They ignore it and load `assets/`, so declaring a dark directory does **not** require raising `minAppVersion`.
 - Users choose **Follow system**, **Light**, or **Dark** in **Settings → Theme → [your theme] → Appearance**. A missing preference follows the operating system, and the switch only appears when the dark set is usable.
 
 Run `node scripts/validate-theme.js <theme-dir>` before publishing: the validator additionally checks the directory name, completeness, and dark SVG raster references.
@@ -663,7 +663,7 @@ This is mainly for special transition assets. Prefer one shared canvas unless a 
 
 ### Layout Normalization
 
-If two themes have very different visible body heights even though the window size is the same, add a `layout` block. This lets Clawd align the character by visible body area and baseline instead of the raw file canvas:
+If two themes have very different visible body heights even though the window size is the same, add a `layout` block. This lets Orcamon align the character by visible body area and baseline instead of the raw file canvas:
 
 ```json
 "layout": {
@@ -690,7 +690,7 @@ The theme card's preview file is the optional top-level `preview` when you decla
 The size slider sets the window size, not the character size. How much of that window the character fills is up to the theme, so two themes can look very different at the same slider position. To match the built-in themes:
 
 - Make `contentBox` hug the idle pose: measure the pose's visible bounding box in viewBox units. Transparent canvas margins are not part of the body.
-- Aim for that bounding box to have `sqrt(width × height)` at about 36% of the window's side length. Clawd, Calico and Cloudling all sit within a few percent of that.
+- Aim for that bounding box to have `sqrt(width × height)` at about 36% of the window's side length. Orcamon, Calico and Cloudling all sit within a few percent of that.
 - With a tight `contentBox`, that works out to `visibleHeightRatio ≈ 0.36 × sqrt(contentBox.height / contentBox.width)`:
 
   | Tight `contentBox`, height : width | `visibleHeightRatio` |
@@ -699,8 +699,8 @@ The size slider sets the window size, not the character size. How much of that w
   | square, 1 : 1 | about 0.36 |
   | standing figure, 1.5 : 1 | about 0.44 |
 
-- Do not copy `0.58` from the example above onto a tight `contentBox`. Clawd's own `contentBox` is about twice as tall as its body, which is why its ratio is that large. With a box that hugs the body, `0.58` makes the character clearly too large: about 1.6 times the built-in size for a square pose, and close to twice for a wide one.
-- The formula is a starting point. Check the result next to Clawd at the same slider position and nudge the ratio until the two appear about the same size. Every normal-mode state scales with this ratio. Once the pet is in mini mode, the ratio no longer applies.
+- Do not copy `0.58` from the example above onto a tight `contentBox`. Orcamon's own `contentBox` is about twice as tall as its body, which is why its ratio is that large. With a box that hugs the body, `0.58` makes the character clearly too large: about 1.6 times the built-in size for a square pose, and close to twice for a wide one.
+- The formula is a starting point. Check the result next to Orcamon at the same slider position and nudge the ratio until the two appear about the same size. Every normal-mode state scales with this ratio. Once the pet is in mini mode, the ratio no longer applies.
 
 ## Asset Guidelines
 
@@ -825,6 +825,6 @@ To submit your theme for the downloadable catalog, follow [Contributing external
 1. Download/clone the theme to the themes directory (see paths above)
 2. In `Settings...` -> `Theme`, check the capability badges (`Tracked idle`, `Animated idle`, `Static theme`, `Mini`, `Direct sleep`, `Fine motion`, `No reactions`) to confirm what the theme supports
 3. Select the theme card. The theme appears by its `name` field from `theme.json`.
-4. Restart Clawd only if a newly copied theme folder does not appear yet.
+4. Restart Orcamon only if a newly copied theme folder does not appear yet.
 
 > **Security note:** Third-party SVG files are automatically sanitized — `<script>`, event handlers, and `javascript:` URLs are stripped before rendering.

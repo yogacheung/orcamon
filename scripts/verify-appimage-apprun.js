@@ -239,12 +239,12 @@ function verifyArtifact(artifactPath) {
   const { PREFIX } = require("./prepare-appimage-launcher");
   const guardIndex = extracted.content.indexOf(PREFIX);
   if (guardIndex === -1) {
-    throw new Error("Final AppImage is missing the reviewed Clawd runtime lifetime guard");
+    throw new Error("Final AppImage is missing the reviewed Orcamon runtime lifetime guard");
   }
   const guardLine = extracted.content.slice(0, guardIndex).split(/\r?\n/).length;
   const firstExportLine = Math.min(...Object.values(exports).map((entry) => entry.line));
   if (guardLine >= firstExportLine) {
-    throw new Error("Final AppImage runs the Clawd runtime lifetime guard after its reviewed path exports");
+    throw new Error("Final AppImage runs the Orcamon runtime lifetime guard after its reviewed path exports");
   }
   const launcher = extractAppRun(resolvedArtifact, "clawd-appimage-launcher.sh");
   const expectedLauncher = fs.readFileSync(path.join(__dirname, "../build/appimage-launcher.sh"), "utf8");

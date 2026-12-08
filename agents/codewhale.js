@@ -2,7 +2,7 @@
 // Perception via lifecycle hooks: [[hooks.hooks]] in ~/.codewhale/config.toml
 // Hook scripts receive context via environment variables (DEEPSEEK_SESSION_ID,
 // DEEPSEEK_TOOL_NAME, DEEPSEEK_MODE, DEEPSEEK_WORKSPACE, etc.) and POST to
-// Clawd's /state endpoint.
+// Orcamon's /state endpoint.
 //
 // Phase 1: state-only integration — no permission bubbles, no subagent tracking.
 

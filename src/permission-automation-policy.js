@@ -260,7 +260,7 @@ function classifyPermissionInteraction({
     // ZCode 3.16.3 carries a real human-question protocol over this same
     // transport: the AskUserQuestion input schema has an optional `answers`
     // record ("User answers collected by the permission component") and an
-    // allow decision with updatedInput is applied as a modify, so Clawd can
+    // allow decision with updatedInput is applied as a modify, so Orcamon can
     // submit the user's choice verbatim — the same contract the Claude Code
     // elicitation path implements. Manual answers only: zcode's tool taxonomy
     // is not automation-audited, so both automation modes stay off and the

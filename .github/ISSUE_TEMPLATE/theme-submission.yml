@@ -55,7 +55,7 @@ body:
       label: States and testing
       description: >-
         For working themes and updates, please fill this in. List states, optional features, theme
-        version, tested Clawd version and OS, validator results, and known issues. Mark untested
+        version, tested Orcamon version and OS, validator results, and known issues. Mark untested
         items; proposals may say not implemented.
     validations:
       required: false

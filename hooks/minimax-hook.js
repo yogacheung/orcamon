@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd — MiniMax Code hook (stdin JSON with hook_event_name; stdout JSON for gating hooks)
+// Orcamon — MiniMax Code hook (stdin JSON with hook_event_name; stdout JSON for gating hooks)
 // Deployed as the local plugin ~/.minimax/plugins/clawd-state/ by hooks/minimax-install.js
 // MiniMax Code parses plugin hook documents in the Claude Code-compatible format
 // (sourceFormat CLAUDE) and feeds hooks a snake_case Claude-compatible stdin payload.
@@ -16,7 +16,7 @@ const {
   applyOrcaPaneKey,
 } = require("./shared-process");
 
-// MiniMax hook event → { state, event } for the Clawd state machine.
+// MiniMax hook event → { state, event } for the Orcamon state machine.
 // PermissionRequest is deliberately not registered (see agents/minimax.js):
 // the plugin-hook runner's 1–10s timeout budget makes blocking approval
 // impossible, so MiniMax keeps its native permission flow.
@@ -173,7 +173,7 @@ function commandBasename(token) {
 // the launcher itself, the npm package directory (`/@minimax-ai/code/`), or the
 // official installer's `.minimax-code` directory — but only where a script
 // argument sits, never from an arbitrary option value or later argument. Without
-// an agent pid Clawd cannot tell when the CLI exits — MiniMax sends no SessionEnd
+// an agent pid Orcamon cannot tell when the CLI exits — MiniMax sends no SessionEnd
 // on exit — and the session row would outlive it as long as the terminal is open.
 function isMinimaxAgentCommandLine(cmd) {
   if (typeof cmd !== "string") return false;
@@ -238,7 +238,7 @@ const SAFETY_TIMEOUT_MS = 800;
 
 // Everything that runs the real hook lifecycle — reading stdin, arming the
 // safety timer, answering MiniMax on stdout, the fire-and-forget POST to
-// Clawd, and process exit — lives inside main(), which only runs when this
+// Orcamon, and process exit — lives inside main(), which only runs when this
 // file is the entry point. Importing the module for tests must not read stdin,
 // arm timers, write stdout, or exit.
 function main(deps = {}) {
@@ -250,7 +250,7 @@ function main(deps = {}) {
 
   // Write the stdout response exactly once. Kept separate from process exit so
   // the hook can answer MiniMax immediately yet still let the fire-and-forget
-  // POST to Clawd leave the process before it exits. Exit in the write callback
+  // POST to Orcamon leave the process before it exits. Exit in the write callback
   // so a pipe-backed stdout actually flushes before the process terminates.
   function writeStdoutOnce(outLine, done) {
     if (_wrote) {

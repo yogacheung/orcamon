@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd Antigravity hooks into ~/.gemini/config/hooks.json.
+// Merge Orcamon Antigravity hooks into ~/.gemini/config/hooks.json.
 
 const fs = require("fs");
 const path = require("path");
@@ -30,7 +30,7 @@ const DEFAULT_STATUSLINE_SETTINGS_PATH = path.join(DEFAULT_STATUSLINE_SETTINGS_D
 // PreToolUse intentionally NOT registered. Antigravity 1.0.1 LLMs proactively
 // call the built-in `ask_permission` tool before sensitive actions, which then
 // triggers agy's native 5-option menu — there's no way for a hook to suppress
-// that menu. Layering a Clawd bubble on top of (or in front of) the native
+// that menu. Layering a Orcamon bubble on top of (or in front of) the native
 // menu yields 8-10 confirmations for a single user task.
 // Antigravity stays a state-only integration; agy native menu owns permission.
 const ANTIGRAVITY_HOOK_EVENTS = [

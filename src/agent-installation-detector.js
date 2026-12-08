@@ -20,10 +20,10 @@ const { identifyCustomApplication, isLaunchable } = require("./custom-applicatio
 
 // Agents whose detector parent dir the DEFAULT startup sync creates on its own,
 // before the agent has left any evidence of its own. For those, "the directory
-// exists" only proves Clawd ran, so they are excluded from local detection.
+// exists" only proves Orcamon ran, so they are excluded from local detection.
 //
 // #895: this used to be the whole default-integration list, on the assumption
-// that Clawd creates both ~/.claude and ~/.codex. Only the first is true —
+// that Orcamon creates both ~/.claude and ~/.codex. Only the first is true —
 // hooks/install.js writes ~/.claude/settings.json into a missing directory,
 // while hooks/codex-install-utils.js bails out when ~/.codex is absent and
 // writes nothing. Codex was therefore excluded on a false premise, and Settings
@@ -46,9 +46,9 @@ const GEMINI_PRODUCT_ARTIFACT_FILES = Object.freeze([
 ]);
 
 // Product-owned artifacts for the hook-config agents whose settings file is
-// also the registry Clawd writes into (#958 ruled the file alone out as
+// also the registry Orcamon writes into (#958 ruled the file alone out as
 // evidence). Each list is closed: files or directories that only the product
-// creates — auth stores and runtime data — never anything Clawd or a generic
+// creates — auth stores and runtime data — never anything Orcamon or a generic
 // tool would write. Sources:
 // - ZCode: official FAQ (zcode-ai.com/newdocs/qa) — ~/.zcode/v2/ holds the
 //   per-device credentials.json, telemetry-state.json and provider config;
@@ -56,13 +56,13 @@ const GEMINI_PRODUCT_ARTIFACT_FILES = Object.freeze([
 //   as needed".
 // - Qoder: the CLI device-flow auth store lives at ~/.qoder/.auth/ (user
 //   credential file inside); projects/, logs/, bin/ and state.json are
-//   runtime data the CLI maintains itself. Clawd only ever writes
+//   runtime data the CLI maintains itself. Orcamon only ever writes
 //   ~/.qoder/settings.json.
 // - CodeBuddy: official docs (codebuddy.ai/docs/cli/codebuddy-dir) mark
 //   logs/, projects/, sessions/, history.jsonl, traces/, shell-snapshots/,
 //   local_storage/, usage-data/, debug/, tasks/, teams/, blobs/, channels/,
 //   computer-use/ and file-history/ as "maintained automatically by
-//   CodeBuddy Code". Clawd only ever writes ~/.codebuddy/settings.json.
+//   CodeBuddy Code". Orcamon only ever writes ~/.codebuddy/settings.json.
 // Pin the documented file/directory kinds as well as the names: a directory
 // named credentials.json or a file named logs is not that product artifact.
 // null retains the existing kind compatibility where the contract is unpinned;
@@ -397,7 +397,7 @@ function isOwnedZcodeHook(entry) {
   if (zcode.isClawdZcodeHook(entry)) return true;
   if (zcode.isClaudeHookCommand(entry && entry.command)) return true;
   // ZCode can import Claude process hooks with the marker in args rather than
-  // command. Those are still Clawd residue and must not become product proof.
+  // command. Those are still Orcamon residue and must not become product proof.
   try {
     return hasClawdMarkerText(JSON.stringify(entry), zcode.CLAUDE_MARKER);
   } catch {
@@ -781,7 +781,7 @@ function detectClawdIntegration(descriptor, paths, options) {
       return {
         detected: true,
         reason: "managed-plugin",
-        detail: `${pluginHealth.profileDir} contains the verified Clawd bridge`,
+        detail: `${pluginHealth.profileDir} contains the verified Orcamon bridge`,
         paths: {
           profileDir: webHealth.profileDir,
           pluginDir: pluginHealth.resolved && pluginHealth.resolved.packageDir,
@@ -789,7 +789,7 @@ function detectClawdIntegration(descriptor, paths, options) {
         },
       };
     }
-    // Neither side is healthy: report web's status, unless web has no Clawd
+    // Neither side is healthy: report web's status, unless web has no Orcamon
     // state at all while desktop still does (then desktop's status says more).
     const webHasState = webHealth.status !== "absent" && webHealth.status !== "profile-missing";
     const desktopHasState = desktopHealth.status !== "absent" && desktopHealth.status !== "profile-missing";
@@ -806,14 +806,14 @@ function detectClawdIntegration(descriptor, paths, options) {
     const markerPath = path.join(paths.configPath, descriptor.markerFile || ".clawd-managed.json");
     return fileExists(fsImpl, markerPath)
       ? { detected: true, reason: "marker-file", detail: `${markerPath} exists`, paths: { markerPath } }
-      : { detected: false, reason: "not-found", detail: `No Clawd-managed ${label} extension marker found` };
+      : { detected: false, reason: "not-found", detail: `No Orcamon-managed ${label} extension marker found` };
   }
   if (descriptor.agentId === "hermes") {
     const files = Array.isArray(descriptor.managedFiles) ? descriptor.managedFiles : [];
     const found = files.some((file) => fileExists(fsImpl, path.join(paths.configPath, file)));
     return found
-      ? { detected: true, reason: "managed-files", detail: `${paths.configPath} contains Clawd plugin files`, paths: { pluginDir: paths.configPath } }
-      : { detected: false, reason: "not-found", detail: "No Clawd-managed Hermes plugin files found" };
+      ? { detected: true, reason: "managed-files", detail: `${paths.configPath} contains Orcamon plugin files`, paths: { pluginDir: paths.configPath } }
+      : { detected: false, reason: "not-found", detail: "No Orcamon-managed Hermes plugin files found" };
   }
   if (descriptor.configMode === "grok-hooks") {
     const inspected = grok.inspectGrokHookFile({
@@ -827,7 +827,7 @@ function detectClawdIntegration(descriptor, paths, options) {
       return {
         detected: true,
         reason: "structured-marker",
-        detail: `${inspected.configPath} contains the verified Clawd handler marker`,
+        detail: `${inspected.configPath} contains the verified Orcamon handler marker`,
         paths: { configPath: inspected.configPath },
         stalePreview: inspected.stalePreview,
         warnings: inspected.warnings,
@@ -1068,7 +1068,7 @@ async function refreshWslDetection(options = {}) {
 
       // Batch all dir-exists checks into a single wsl.exe spawn.
       // Each line emits "OK N" or "NO N" for the Nth check; two trailing
-      // DEPFILE/DEPREG lines report the distro's Clawd hook deployment
+      // DEPFILE/DEPREG lines report the distro's Orcamon hook deployment
       // state (see below).
       const batchLines = checks.map((c, i) => {
         const escaped = c.wslParentDir.replace(/'/g, "'\\''");

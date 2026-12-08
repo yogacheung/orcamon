@@ -76,9 +76,9 @@ function isLegacyAppImageHookPath(value, filename) {
   if (!escaped || /[\/\\]/.test(String(filename || ""))) return false;
   return new RegExp(
     // AppImage uses the first six basename characters plus six random
-    // alphanumerics. Released Clawd artifacts used `Orcamon-*` (and the
+    // alphanumerics. Released Orcamon artifacts used `Orcamon-*` (and the
     // older electron-builder default `Orcamon-*`), so their exact mount
-    // prefixes are `Clawd-` and `Clawd `. A broad `Clawd*` prefix would still
+    // prefixes are `Clawd-` and `Orcamon `. A broad `Orcamon*` prefix would still
     // claim an unrelated `ClawdSomething.AppImage` mount (`ClawdSXXXXXX`).
     `^/tmp/\\.mount_Clawd(?:-| )[A-Za-z0-9]{6}(?:/[^/]+)*/resources/app\\.asar\\.unpacked/hooks/${escaped}$`
   ).test(normalized);

@@ -6,11 +6,11 @@ Most lifecycle events from agents (Claude Code hooks, Codex JSONL, Copilot hooks
 
 Local interactive Claude Code main sessions can additionally show `executing` ("Handling tools"). A fresh, identified `PreToolUse` for a recognized tool supplies this hint; it describes the tool-call phase, which starts before permission checks, not confirmed OS process execution. Question/plan-review tools, child sessions, remote/WSL/headless sources and ambiguous identities keep their existing behavior. The table's working visuals also serve as the default executing visuals; themes may supply an optional `states.executing` animation. Mini mode reuses `mini-working`.
 
-An ordinary tool result returns to `working`, even when another parallel call has no result yet; only an accepted `PostToolBatch` proves the transition back to `thinking`. Failures retain the existing error/interrupted behavior. A denied or undecided local main-session approval returned through Clawd's normal resolution flow invalidates the hint and suppresses late tool-start callbacks until a distinct prompt or accepted batch; allow does not upgrade a working session. If the result arrives after the prior prompt closes, suppression covers the next adopted prompt too, because a queued prompt may not have sent its first hook yet. Subagent work keeps `juggling` priority and never restores an old execution hint. Hooks and persisted recovery/history still use `working`; the runtime derives `executing` internally. Other agents are unchanged.
+An ordinary tool result returns to `working`, even when another parallel call has no result yet; only an accepted `PostToolBatch` proves the transition back to `thinking`. Failures retain the existing error/interrupted behavior. A denied or undecided local main-session approval returned through Orcamon's normal resolution flow invalidates the hint and suppresses late tool-start callbacks until a distinct prompt or accepted batch; allow does not upgrade a working session. If the result arrives after the prior prompt closes, suppression covers the next adopted prompt too, because a queued prompt may not have sent its first hook yet. Subagent work keeps `juggling` priority and never restores an old execution hint. Hooks and persisted recovery/history still use `working`; the runtime derives `executing` internally. Other agents are unchanged.
 
 This hint deliberately favors uncertainty: a duplicate Pre can return to `working`, and cleanup of an approval already answered in the native terminal can temporarily suppress it. Hiding approval bubbles through DND or Settings does not itself run the normal resolution callback or invalidate the hint. Without a per-tool identity in the approval result, an accepted older batch can still release suppression before another denied call's late Pre arrives; this remains an event-ordering limitation.
 
-Subagent events still map to the logical `juggling` state, but Clawd now chooses a tiered asset by live subagent count: 1 subagent uses `clawd-headphones-groove.svg`, while 2+ subagents use `clawd-working-juggling.svg`. The old Clawd conducting asset is retired; Calico and Cloudling still use their conducting animations for their 2+ subagent tier.
+Subagent events still map to the logical `juggling` state, but Orcamon now chooses a tiered asset by live subagent count: 1 subagent uses `clawd-headphones-groove.svg`, while 2+ subagents use `clawd-working-juggling.svg`. The old Orcamon conducting asset is retired; Calico and Cloudling still use their conducting animations for their 2+ subagent tier.
 
 The default theme also uses headphones for two ordinary working/thinking sessions. After the last child finishes, the parent can correctly return to `working` while the pet keeps the same headphones asset for other active conversations. Use the parent's HUD state and `activeSubagentCount` to distinguish this from a child that is still active; the asset alone does not prove a stuck subagent.
 
@@ -24,9 +24,9 @@ Known pending local Codex approvals and native questions expose a separate `pend
 
 The idle rows below describe the theme's stock behavior. Settings → Animation & Sound → Animations can instead choose any idle visual declared by the active theme as its persistent resting look. This changes only the visual shown while the logical state is `idle`: task, permission, completion, sleep, reaction, and roam states still take precedence and return to the selected look afterward. The choice is stored per theme and falls back to the theme default if the file disappears. Non-default idle visuals intentionally do not use cursor eye tracking or spin-to-dizzy.
 
-Clawd also has a conditional Outlaw idle easter egg: while both the Western cowboy hat and cigarette are selected, an eligible ordinary idle roll has a 50% chance to play `clawd-outlaw-bender.svg`, with a 30-minute cooldown. Hidden, low-power, mini, roaming, dragging, menu-open, and non-idle periods do not consume the roll or cooldown. The animation embeds its own hat and cigarette, so the two external accessory layers are hidden only for that file.
+Orcamon also has a conditional Outlaw idle easter egg: while both the Western cowboy hat and cigarette are selected, an eligible ordinary idle roll has a 50% chance to play `clawd-outlaw-bender.svg`, with a 30-minute cooldown. Hidden, low-power, mini, roaming, dragging, menu-open, and non-idle periods do not consume the roll or cooldown. The animation embeds its own hat and cigarette, so the two external accessory layers are hidden only for that file.
 
-| Agent Event | State | Animation | Clawd | Calico | Cloudling |
+| Agent Event | State | Animation | Orcamon | Calico | Cloudling |
 |---|---|---|---|---|---|
 | Idle (no activity) | idle | Eye-tracking follow | <img src="../../assets/gif/clawd-idle.gif" width="160"> | <img src="../../assets/gif/calico-idle.gif" width="130"> | <img src="../../assets/gif/cloudling-idle.gif" width="140"> |
 | Idle (random) | idle | Reading / patrol | <img src="../../assets/gif/clawd-idle-reading.gif" width="160"> | | <img src="../../assets/gif/cloudling-idle-reading.gif" width="140"> |
@@ -45,13 +45,13 @@ Clawd also has a conditional Outlaw idle easter egg: while both the Western cowb
 | 60s mouse idle | sleeping | Sleep | <img src="../../assets/gif/clawd-sleeping.gif" width="160"> | <img src="../../assets/gif/calico-sleeping.gif" width="130"> | <img src="../../assets/gif/cloudling-sleeping.gif" width="140"> |
 | SessionEnd | remove session; idle if no live sessions | No sleep transition | | | |
 
-In the Clawd theme, a direct Claude Code `/design` command selects the painting visual through `UserPromptExpansion`. The accepted main-session `Stop` selects heart eyes; this marks a completed turn, not successful publication. Temporary tool failures, notifications and automatic compaction keep the design hint for resumed work, while terminal failures, session end and the next ordinary prompt clear it. Both poses retain the selected head accessory and temporarily hide the mouth accessory, which returns on supported ordinary poses. Other themes use their normal state visuals.
+In the Orcamon theme, a direct Claude Code `/design` command selects the painting visual through `UserPromptExpansion`. The accepted main-session `Stop` selects heart eyes; this marks a completed turn, not successful publication. Temporary tool failures, notifications and automatic compaction keep the design hint for resumed work, while terminal failures, session end and the next ordinary prompt clear it. Both poses retain the selected head accessory and temporarily hide the mouth accessory, which returns on supported ordinary poses. Other themes use their normal state visuals.
 
 Claude Code 2.1.280+ additionally registers `PostToolBatch`. An accepted main-session batch returns to `thinking` before the next model request, without marking the turn complete. It requires the current `prompt_id` and exact bounded tool identities; early batches wait for ordinary correlated evidence for every named tool. Missing/ambiguous identity, pending approvals, child batches, headless sessions and delayed old callbacks do not produce this phase change. Prompt identity is turn correlation, not message deduplication: additional same-id messages still run normal handling, queued turns can start from identified tools after the prior turn closes without another Submit, and fresh tools after a vetoed Stop can continue that turn. An unseen id while a turn is open disables phase inference without retiring the open prompt. SessionEnd is authoritative regardless of prompt id. Settled success tails preserve thinking while retaining metadata, permission cleanup and the AskUserQuestion transcript completion fallback; a current failure plays its error cue and resumes the established model phase afterward. Live subagent cues retain their priority. Older/unknown Claude versions do not register the new batch hook. The phase event does not change persisted recovery leases or session history. The 2.1.280 gate is a conservative verified baseline, not a claim about the first release supporting the event. See [Claude's hook contract](https://code.claude.com/docs/en/hooks#posttoolbatch).
 
 ## Kimi Code CLI (Kimi-CLI) Hook Events
 
-Kimi Code CLI (Kimi-CLI) now uses hook-only integration (`~/.kimi/config.toml`), and maps these 13 hook events to shared Clawd states:
+Kimi Code CLI (Kimi-CLI) now uses hook-only integration (`~/.kimi/config.toml`), and maps these 13 hook events to shared Orcamon states:
 
 | Kimi Hook Event | State |
 |---|---|
@@ -73,7 +73,7 @@ Kimi Code CLI (Kimi-CLI) now uses hook-only integration (`~/.kimi/config.toml`),
 
 Gemini CLI stays on hook-only integration, but two Gemini-native events are intentionally not forced into the shared Claude/Codex semantics:
 
-| Gemini Hook Event | Clawd behavior |
+| Gemini Hook Event | Orcamon behavior |
 |---|---|
 | AfterAgent | Recorded as `AfterAgent` and the session returns to `idle`. It does not remap to shared `Stop`, so Gemini turns no longer auto-show the `attention` / done animation. |
 | PreCompress | Recorded as `PreCompress` in session history, but does not switch the pet to `sweeping`. The current visible state (usually `thinking` or `working`) stays in place. |
@@ -92,7 +92,7 @@ ZCode uses config-file hooks under `~/.zcode/cli/config.json`:
 | Stop | attention |
 | PermissionRequest | notification (fail-closed path, no-capability drops) |
 
-`PermissionRequest` is a blocking permission approval since Phase 2: the hook waits on Clawd's local bubble or remote approval and answers a manual allow/deny via `hookSpecificOutput` on stdout. Permission automation deliberately defers for ZCode until its tool surface and session identity are audited. The `notification` mapping above fires on the fail-closed path (missing/unknown tool name), when Clawd is not running, and — since #1264 — server-side whenever Clawd drops a request it may not decide (no-capability interactions such as ZCode's real ExitPlanMode, or an AskUserQuestion whose shape has no answerable surface): the pet flashes the transient notification (~5s auto-return, no HUD row) instead of staying silent while ZCode waits on its native prompt. A shown bubble or remote card keeps posting `/state` as before. ZCode does not provide a `SessionEnd` hook in this integration, so completion relies on `Stop` plus Clawd's normal process-liveness and stale-session cleanup. When Clawd yields no decision (timeout, disconnect, DND, bubbles off), the hook prints `{}` and ZCode's own permission flow takes over.
+`PermissionRequest` is a blocking permission approval since Phase 2: the hook waits on Orcamon's local bubble or remote approval and answers a manual allow/deny via `hookSpecificOutput` on stdout. Permission automation deliberately defers for ZCode until its tool surface and session identity are audited. The `notification` mapping above fires on the fail-closed path (missing/unknown tool name), when Orcamon is not running, and — since #1264 — server-side whenever Orcamon drops a request it may not decide (no-capability interactions such as ZCode's real ExitPlanMode, or an AskUserQuestion whose shape has no answerable surface): the pet flashes the transient notification (~5s auto-return, no HUD row) instead of staying silent while ZCode waits on its native prompt. A shown bubble or remote card keeps posting `/state` as before. ZCode does not provide a `SessionEnd` hook in this integration, so completion relies on `Stop` plus Orcamon's normal process-liveness and stale-session cleanup. When Orcamon yields no decision (timeout, disconnect, DND, bubbles off), the hook prints `{}` and ZCode's own permission flow takes over.
 
 ## Grok Build Hook Events
 
@@ -120,9 +120,9 @@ Grok never registers `/permission`; the adapter always emits `{}`. Subagent even
 
 ## Pi Extension Events
 
-Pi uses a global extension (`~/.pi/agent/extensions/orcamon`) and maps interactive-session lifecycle events to shared Clawd states:
+Pi uses a global extension (`~/.pi/agent/extensions/orcamon`) and maps interactive-session lifecycle events to shared Orcamon states:
 
-| Pi Extension Event | Clawd Event | State |
+| Pi Extension Event | Orcamon Event | State |
 |---|---|---|
 | session_start | SessionStart | idle |
 | before_agent_start | UserPromptSubmit | thinking |
@@ -134,13 +134,13 @@ Pi uses a global extension (`~/.pi/agent/extensions/orcamon`) and maps interacti
 | session_compact | PostCompact | attention |
 | session_shutdown | SessionEnd | remove session; idle if no live sessions |
 
-Pi is state-only in Clawd: Clawd does not intercept permissions or add confirmation prompts, so Pi keeps its default YOLO execution behavior.
+Pi is state-only in Orcamon: Orcamon does not intercept permissions or add confirmation prompts, so Pi keeps its default YOLO execution behavior.
 
 ## OMP Extension Events
 
-OMP (oh-my-pi) uses a per-agent extension directory — `~/.omp/agent/extensions/orcamon` for the default environment — and maps interactive-session lifecycle events to shared Clawd states:
+OMP (oh-my-pi) uses a per-agent extension directory — `~/.omp/agent/extensions/orcamon` for the default environment — and maps interactive-session lifecycle events to shared Orcamon states:
 
-| OMP Extension Event | Clawd Event | State |
+| OMP Extension Event | Orcamon Event | State |
 |---|---|---|
 | session_start | SessionStart | idle |
 | session_switch / session_branch | SessionStart | idle |
@@ -155,17 +155,17 @@ OMP (oh-my-pi) uses a per-agent extension directory — `~/.omp/agent/extensions
 
 Three behaviours differ from the Pi extension deliberately:
 
-- **Completion is committed across `session_stop` and the following `agent_end`.** `session_stop` is a pre-settle aggregation hook: another extension can still request a hidden continuation after Clawd's handler runs. Clawd records a main-session candidate there, then commits it only when OMP's following `agent_end` does not carry `willContinue: true`. Scheduling pauses, built-in retries and extension continuations therefore do not play the finish chime.
+- **Completion is committed across `session_stop` and the following `agent_end`.** `session_stop` is a pre-settle aggregation hook: another extension can still request a hidden continuation after Orcamon's handler runs. Orcamon records a main-session candidate there, then commits it only when OMP's following `agent_end` does not carry `willContinue: true`. Scheduling pauses, built-in retries and extension continuations therefore do not play the finish chime.
 - **`session_switch` / `session_branch` are reported, and the session being left is retired** with a synthetic `SessionEnd`. OMP can move an interactive terminal to another conversation with no shutdown for the old one, which would otherwise leave a live HUD row for a session nothing reports on again.
 - **A `session_title` is always sent.** Several interactive OMP sessions legitimately share one working directory, and the folder-name fallback would render every row — and every jump target — identically.
 
-OMP is state-only in Clawd: Clawd does not intercept permissions or add confirmation prompts, so OMP keeps its own execution behavior.
+OMP is state-only in Orcamon: Orcamon does not intercept permissions or add confirmation prompts, so OMP keeps its own execution behavior.
 
 ## Mini Mode
 
 Drag to the right screen edge (or right-click → "Mini Mode") to enter mini mode — half-body visible at screen edge, peeking out on hover.
 
-| Trigger | Mini Reaction | Clawd | Calico | Cloudling |
+| Trigger | Mini Reaction | Orcamon | Calico | Cloudling |
 |---|---|---|---|---|
 | Default | Breathing + blinking + eye tracking | <img src="../../assets/gif/clawd-mini-idle.gif" width="100"> | <img src="../../assets/gif/calico-mini-idle.gif" width="80"> | <img src="../../assets/gif/cloudling-mini-idle.gif" width="90"> |
 | Hover | Peek out + wave | <img src="../../assets/gif/clawd-mini-peek.gif" width="100"> | <img src="../../assets/gif/calico-mini-peek.gif" width="80"> | <img src="../../assets/gif/cloudling-mini-peek.gif" width="90"> |
@@ -174,11 +174,11 @@ Drag to the right screen edge (or right-click → "Mini Mode") to enter mini mod
 
 ## Click Reactions
 
-Easter eggs — try double-clicking, rapid 4-clicks, or poking Clawd repeatedly to discover hidden reactions.
+Easter eggs — try double-clicking, rapid 4-clicks, or poking Orcamon repeatedly to discover hidden reactions.
 
 ## Hash Sage (optional official theme)
 
-Hash Sage (哈希仙人) is **not** bundled with Clawd. It is an optional official theme downloaded on demand from the independent `rullerzhou-afk/clawd-themes` repository (Settings → Theme → Official themes). Once installed it runs as an external APNG theme with the same logical states, the approved SVG effects baked into each APNG, and no cursor eye tracking:
+Hash Sage (哈希仙人) is **not** bundled with Orcamon. It is an optional official theme downloaded on demand from the independent `rullerzhou-afk/clawd-themes` repository (Settings → Theme → Official themes). Once installed it runs as an external APNG theme with the same logical states, the approved SVG effects baked into each APNG, and no cursor eye tracking:
 
 | State | Hash Sage animation |
 |---|---|
@@ -200,11 +200,11 @@ Hash Sage (哈希仙人) is **not** bundled with Clawd. It is an optional offici
 | mini alert / task complete / working | 摇铃 / 竖卷收功 / 挥符 |
 | mini enter-sleep / sleep (DND) | 闭眼入场 / 贴墙睡眠呼吸 |
 
-Re-downloading after an uninstall is a lossy upgrade: it clears this theme's customizations and Clawd-managed sound overrides.
+Re-downloading after an uninstall is a lossy upgrade: it clears this theme's customizations and Orcamon-managed sound overrides.
 
 ## Whale-chan (optional official theme)
 
-Whale-chan (鲸鱼娘) is **not** bundled with Clawd either. It is an optional official theme downloaded on demand from the same `rullerzhou-afk/clawd-themes` repository (Settings → Theme → Official themes) and requires Clawd 1.2.0. Once installed it runs as an external animated-image theme (animated WebP since theme 1.0.1) with the same logical states, effects baked into each animation, and no cursor eye tracking:
+Whale-chan (鲸鱼娘) is **not** bundled with Orcamon either. It is an optional official theme downloaded on demand from the same `rullerzhou-afk/clawd-themes` repository (Settings → Theme → Official themes) and requires Orcamon 1.2.0. Once installed it runs as an external animated-image theme (animated WebP since theme 1.0.1) with the same logical states, effects baked into each animation, and no cursor eye tracking:
 
 | State | Whale-chan animation |
 |---|---|

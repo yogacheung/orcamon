@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 
-// Installs the Clawd <-> OMP (oh-my-pi) extension into
+// Installs the Orcamon <-> OMP (oh-my-pi) extension into
 // ~/.omp/agent/extensions/orcamon/. Derived from hooks/pi-install.js;
 // OMP is a fork of the same agent and the install contract is identical.
 
@@ -18,7 +18,7 @@ const CORE_FILE = "omp-extension-core.js";
 const MARKER_FILE = ".clawd-managed.json";
 // The community bridge (github.com/Crosery/orcamon-omp) installs as a
 // single sibling file in the same extensions directory and reports the same
-// lifecycle events through Clawd's custom-application channel. OMP would load
+// lifecycle events through Orcamon's custom-application channel. OMP would load
 // both and POST twice per event, so its presence blocks this installer.
 const STANDALONE_BRIDGE_FILE = "orcamon-omp.ts";
 const OMP_CONFIG_DIR_NAME = ".omp";
@@ -216,7 +216,7 @@ function resolveOmpAgentDir(options = {}) {
 }
 
 // Every OTHER loadable profile on this machine, i.e. the agent directories
-// this installation does NOT manage. Clawd resolves exactly one, so a machine
+// this installation does NOT manage. Orcamon resolves exactly one, so a machine
 // that runs OMP under a profile loads nothing from it; Doctor says so rather
 // than reporting bare "verified".
 function listOtherOmpProfileAgentDirs(options = {}) {
@@ -301,8 +301,8 @@ function registerOmpExtension(options = {}) {
 
   const standaloneBridge = findStandaloneBridge({ ...options, extensionDir });
   if (standaloneBridge) {
-    // Clawd may have installed first, with the bridge added afterwards. The
-    // bridge owns the same lifecycle events, so leaving Clawd's copy in place
+    // Orcamon may have installed first, with the bridge added afterwards. The
+    // bridge owns the same lifecycle events, so leaving Orcamon's copy in place
     // makes OMP load BOTH and report every event twice. Retire only the copy
     // this installer verifiably wrote; a foreign directory stays untouched.
     const oursHere = dirExists(extensionDir, fsImpl)

@@ -1,7 +1,7 @@
 {
   "name": "clawd-opencode-plugin",
   "version": "0.1.0",
-  "description": "Orcamon plugin for opencode — reports session/tool events to the Clawd desktop pet",
+  "description": "Orcamon plugin for opencode — reports session/tool events to the Orcamon desktop pet",
   "type": "module",
   "main": "index.mjs",
   "private": true,

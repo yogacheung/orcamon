@@ -10,7 +10,7 @@
 // this module maps that one status into the same compact verdict shape the
 // Agents-tab badge already consumes for Codex, so both surfaces agree.
 //
-// Only the states that mean "Clawd stopped keeping the hook healthy and the
+// Only the states that mean "Orcamon stopped keeping the hook healthy and the
 // user must act" raise a warning (#898):
 //   - manual-fix-required: automatic repair exhausted its attempts.
 //   - guarded: a suspicious settings.json shrink paused auto-repair to avoid

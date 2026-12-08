@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Install/uninstall the Clawd state-reporting plugin for MiniMax Code.
+// Install/uninstall the Orcamon state-reporting plugin for MiniMax Code.
 //
 // MiniMax Code carries hooks inside local plugins discovered under
 // `<dataDir>/plugins/` (default `~/.minimax/plugins`, honor `MINIMAX_DATA_DIR`
-// and `MAVIS_DATA_DIR`). The whole plugin directory is Clawd-owned: install
+// and `MAVIS_DATA_DIR`). The whole plugin directory is Orcamon-owned: install
 // writes it in full, unregister removes it after an ownership check. A
 // directory that exists but is not provably ours is never mutated — install
 // fails closed, uninstall leaves it and reports it. The one exception is an
@@ -34,7 +34,7 @@ const PLUGIN_DIR_NAME = "clawd-state";
 const MARKER = "minimax-hook.js";
 const OWNER_MARKER_FILE = ".clawd-managed.json";
 const OWNER_MARKER_VERSION = 1;
-// Every path Clawd reads ownership from or writes through.
+// Every path Orcamon reads ownership from or writes through.
 const MANAGED_PATHS = [
   OWNER_MARKER_FILE,
   ".claude-plugin",
@@ -70,7 +70,7 @@ const MINIMAX_HOOK_EVENTS = [
 
 // MiniMax parses `timeout` as whole seconds and drops any handler whose value
 // is not an integer in 1–10 (it is rejected, not clamped). The hook answers
-// stdout immediately and POSTs to Clawd with a 100ms budget, so 2s leaves
+// stdout immediately and POSTs to Orcamon with a 100ms budget, so 2s leaves
 // ample headroom under the 3s SessionEnd event budget.
 const HOOK_TIMEOUT_SECONDS = 2;
 
@@ -180,7 +180,7 @@ function isHookScriptArg(value) {
   return value.replace(/\\/g, "/").endsWith(`/hooks/${MARKER}`);
 }
 
-// The `command` of every handler that runs Clawd's hook script in exec form
+// The `command` of every handler that runs Orcamon's hook script in exec form
 // (its first argument is an absolute path to hooks/minimax-hook.js). Used by
 // recordedNodeBin, which needs that exact node path — the broader
 // documentReferencesClawdHook below covers shell-form handlers too.
@@ -213,10 +213,10 @@ function collectHookHandlers(doc) {
   return handlers;
 }
 
-// Whether any handler could run Clawd's hook script: exec-form args, a shell
+// Whether any handler could run Orcamon's hook script: exec-form args, a shell
 // `command` (MiniMax runs command-only CLAUDE handlers through a shell), or the
 // Windows command fields. A case-insensitive `minimax-hook.js` substring in any
-// of them counts. This is only "may still be running Clawd's hook" and
+// of them counts. This is only "may still be running Orcamon's hook" and
 // over-reports on purpose — it is never an ownership signal; ownership stays
 // the marker file alone.
 function documentReferencesClawdHook(doc) {
@@ -246,7 +246,7 @@ function readOwnership(pluginRoot, fsImpl) {
   // that was interrupted between mkdir and its first write.
   if (isEmptyDirectory(f, pluginRoot)) return { owned: false, reason: "empty-directory" };
   // Ownership is only ever read from, and files only ever written through,
-  // real paths inside this directory: a linked marker could borrow a Clawd
+  // real paths inside this directory: a linked marker could borrow a Orcamon
   // marker from elsewhere, and a linked `hooks/` would carry a Repair outside.
   for (const relative of MANAGED_PATHS) {
     const state = lstatState(f, path.join(pluginRoot, relative));
@@ -276,9 +276,9 @@ function readOwnership(pluginRoot, fsImpl) {
 // this: undefined → hooks/hooks.json; a non-empty string (or an object with a
 // non-empty string `path`) → that one file, trimmed; any other plain object →
 // the inline document itself; an array → each string / { path } element, also
-// trimmed, with everything else invalid and ignored. Clawd follows the same
+// trimmed, with everything else invalid and ignored. Orcamon follows the same
 // rules so a hook document declared anywhere else is not mistaken for "no
-// Clawd hook".
+// Orcamon hook".
 function declaredHookEntries(declared) {
   if (declared === undefined) return [{ path: "hooks/hooks.json" }];
   if (typeof declared === "string") {
@@ -305,7 +305,7 @@ function declaredHookEntries(declared) {
 
 // Read a JSON document that a manifest points at, staying inside the plugin
 // directory. Returns `{ kind: "value", value }`, `{ kind: "missing" }`, or
-// `{ kind: "unknown" }` for anything Clawd cannot safely resolve or parse.
+// `{ kind: "unknown" }` for anything Orcamon cannot safely resolve or parse.
 function readContainedJson(f, root, relative) {
   if (typeof relative !== "string" || !relative) return { kind: "unknown" };
   if (relative.includes("\0")) return { kind: "unknown" };
@@ -333,16 +333,16 @@ function readContainedJson(f, root, relative) {
   }
 }
 
-// Whether the directory still runs Clawd's hook under MiniMax's real loading
+// Whether the directory still runs Orcamon's hook under MiniMax's real loading
 // rules: true when a handler referencing our script is found anywhere; false
-// when Clawd can positively confirm there is none; null when some part is
-// unmodellable or unreadable and no Clawd handler was found — never "gone".
+// when Orcamon can positively confirm there is none; null when some part is
+// unmodellable or unreadable and no Orcamon handler was found — never "gone".
 function hooksReferenceClawdHook(pluginRoot, fsImpl) {
   const f = fsImpl || fs;
   const rootState = lstatState(f, pluginRoot);
   if (rootState.kind === "missing") return false;
   if (rootState.kind === "error") return null;
-  // Clawd does not follow links; whether a given MiniMax version skips a linked
+  // Orcamon does not follow links; whether a given MiniMax version skips a linked
   // plugin is a version detail, so a link is "unknown", not "no hook".
   if (isSymlinkStat(rootState.stat)) return null;
   if (!rootState.stat.isDirectory()) return false;
@@ -355,7 +355,7 @@ function hooksReferenceClawdHook(pluginRoot, fsImpl) {
     else if (read.kind === "value" && documentReferencesClawdHook(read.value)) found = true;
   };
 
-  // Manifest formats Clawd does not model could still declare a hook document
+  // Manifest formats Orcamon does not model could still declare a hook document
   // that runs our script, so their presence reads as unknown rather than "no".
   for (const manifestRelative of ["plugin.json", ".minimax-plugin/plugin.json", ".codex-plugin/plugin.json"]) {
     if (lstatState(f, path.join(pluginRoot, manifestRelative)).kind !== "missing") unknown = true;
@@ -380,7 +380,7 @@ function hooksReferenceClawdHook(pluginRoot, fsImpl) {
     }
   }
 
-  // Always also check Clawd's own location, even when the manifest named a
+  // Always also check Orcamon's own location, even when the manifest named a
   // different file: over-reporting only keeps Uninstall from claiming success.
   inspectDocument("hooks/hooks.json");
 
@@ -526,7 +526,7 @@ function publishFreshPlugin(pluginRoot, workParent, desired, writeJson) {
 }
 
 /**
- * Install (or refresh) the Clawd MiniMax plugin directory.
+ * Install (or refresh) the Orcamon MiniMax plugin directory.
  * @param {object} [options]
  * @param {boolean} [options.silent]
  * @param {string} [options.homeDir] internal override for tests
@@ -541,7 +541,7 @@ function installMinimaxPlugin(options = {}) {
   const writeJson = typeof options.writeJsonAtomic === "function" ? options.writeJsonAtomic : writeJsonAtomic;
 
   // A root that cannot be inspected must not be treated as absent: writing
-  // there could race or collide with content Clawd never saw.
+  // there could race or collide with content Orcamon never saw.
   const rootState = lstatState(fs, pluginRoot);
   if (rootState.kind === "error") {
     const detail = (rootState.error && (rootState.error.code || rootState.error.message)) || rootState.error;
@@ -561,7 +561,7 @@ function installMinimaxPlugin(options = {}) {
         freshPublish = true;
       } else {
         throw new Error(
-          `Refusing to modify ${pluginRoot}: existing directory is not a Clawd plugin (${ownership.reason})`
+          `Refusing to modify ${pluginRoot}: existing directory is not a Orcamon plugin (${ownership.reason})`
         );
       }
     }
@@ -618,15 +618,15 @@ function installMinimaxPlugin(options = {}) {
   return { ...result, pluginRoot };
 }
 
-// Uninstall result for a directory Clawd will not delete. When that directory
-// still runs Clawd's hook (or that cannot be read), the registration is not
+// Uninstall result for a directory Orcamon will not delete. When that directory
+// still runs Orcamon's hook (or that cannot be read), the registration is not
 // gone: report registrationRemoved false / null with the exact path so
 // Settings and About cleanup keep the install intent and tell the user.
 function refusedUninstallResult(pluginRoot, reason) {
   const runsClawdHook = hooksReferenceClawdHook(pluginRoot);
   if (runsClawdHook === false) {
     // The registration really is gone, but the directory stays and blocks the
-    // next Install. No residualPaths: this directory is not Clawd's, so the
+    // next Install. No residualPaths: this directory is not Orcamon's, so the
     // user must not be led to delete it as if it were.
     return {
       removed: 0,
@@ -635,8 +635,8 @@ function refusedUninstallResult(pluginRoot, reason) {
       reason,
       registrationRemoved: true,
       warnings: [
-        `${pluginRoot} is not a Clawd plugin (${reason}), so Clawd left it untouched. `
-          + "It does not run Clawd's hook, but Install will refuse to write there until you remove or rename it.",
+        `${pluginRoot} is not a Orcamon plugin (${reason}), so Orcamon left it untouched. `
+          + "It does not run Orcamon's hook, but Install will refuse to write there until you remove or rename it.",
       ],
     };
   }
@@ -648,13 +648,13 @@ function refusedUninstallResult(pluginRoot, reason) {
     registrationRemoved: runsClawdHook === true ? false : null,
     activeEntryRemaining: runsClawdHook === true ? true : null,
     residualPaths: [pluginRoot],
-    message: `${pluginRoot} ${runsClawdHook === true ? "still runs" : "may still run"} Clawd's MiniMax hook, `
-      + `but Clawd cannot prove it owns that directory (${reason}), so it was left untouched. `
+    message: `${pluginRoot} ${runsClawdHook === true ? "still runs" : "may still run"} Orcamon's MiniMax hook, `
+      + `but Orcamon cannot prove it owns that directory (${reason}), so it was left untouched. `
       + "Delete the directory manually to finish uninstalling.",
   };
 }
 
-// After the verified directory has left plugins/, another Clawd instance could
+// After the verified directory has left plugins/, another Orcamon instance could
 // have seen the root as missing and published a fresh plugin there. Re-read the
 // location once, so a reinstall already present at this check is reported
 // instead of being claimed removed. This is a snapshot: an install that lands
@@ -673,8 +673,8 @@ function recheckReinstalledAtRoot(pluginRoot, result) {
       registrationRemoved: false,
       activeEntryRemaining: true,
       residualPaths,
-      message: `Clawd removed the original MiniMax plugin, but a new plugin was installed at ${pluginRoot} `
-        + "before this uninstall returned (possibly by another Clawd instance). It is still registered; "
+      message: `Orcamon removed the original MiniMax plugin, but a new plugin was installed at ${pluginRoot} `
+        + "before this uninstall returned (possibly by another Orcamon instance). It is still registered; "
         + "close that instance and uninstall again.",
     };
   }
@@ -686,8 +686,8 @@ function recheckReinstalledAtRoot(pluginRoot, result) {
       registrationRemoved: false,
       activeEntryRemaining: true,
       residualPaths,
-      message: `${pluginRoot} still runs Clawd's MiniMax hook but Clawd cannot prove it owns that directory `
-        + `(${ownership.reason}); close the other Clawd instance and uninstall again, or delete it manually.`,
+      message: `${pluginRoot} still runs Orcamon's MiniMax hook but Orcamon cannot prove it owns that directory `
+        + `(${ownership.reason}); close the other Orcamon instance and uninstall again, or delete it manually.`,
     };
   }
   if (runsClawdHook === null) {
@@ -696,11 +696,11 @@ function recheckReinstalledAtRoot(pluginRoot, result) {
       registrationRemoved: null,
       activeEntryRemaining: null,
       residualPaths,
-      message: `${pluginRoot} may still run Clawd's MiniMax hook and cannot be confirmed removed `
+      message: `${pluginRoot} may still run Orcamon's MiniMax hook and cannot be confirmed removed `
         + `(${ownership.reason}); inspect it manually before relying on this uninstall.`,
     };
   }
-  // Nothing of Clawd's runs there: keep the removal result's own leftovers but
+  // Nothing of Orcamon's runs there: keep the removal result's own leftovers but
   // do not list this foreign directory as residue (same rule as
   // refusedUninstallResult) — only warn that it blocks the next Install.
   return {
@@ -708,14 +708,14 @@ function recheckReinstalledAtRoot(pluginRoot, result) {
     registrationRemoved: true,
     warnings: [
       ...(Array.isArray(result.warnings) ? result.warnings : []),
-      `${pluginRoot} is not a Clawd plugin (${ownership.reason}), so Clawd left it untouched. `
-        + "It does not run Clawd's hook, but Install will refuse to write there until you remove or rename it.",
+      `${pluginRoot} is not a Orcamon plugin (${ownership.reason}), so Orcamon left it untouched. `
+        + "It does not run Orcamon's hook, but Install will refuse to write there until you remove or rename it.",
     ],
   };
 }
 
 /**
- * Remove the Clawd MiniMax plugin directory after verifying ownership.
+ * Remove the Orcamon MiniMax plugin directory after verifying ownership.
  * @param {object} [options]
  * @param {boolean} [options.silent]
  * @param {string} [options.homeDir] internal override for tests
@@ -744,7 +744,7 @@ function unregisterMinimaxPlugin(options = {}) {
     const detail = (rootState.error && (rootState.error.code || rootState.error.message)) || rootState.error;
     return {
       status: "error",
-      message: `Could not inspect ${pluginRoot} (${detail}); Clawd cannot confirm the MiniMax plugin was removed.`,
+      message: `Could not inspect ${pluginRoot} (${detail}); Orcamon cannot confirm the MiniMax plugin was removed.`,
       removed: 0,
       changed: false,
       pluginRoot,
@@ -757,7 +757,7 @@ function unregisterMinimaxPlugin(options = {}) {
   const ownership = readOwnership(pluginRoot);
   if (!ownership.owned) {
     if (ownership.reason === "empty-directory") {
-      // Unclaimed and empty: it does not run Clawd's hook and does not block a
+      // Unclaimed and empty: it does not run Orcamon's hook and does not block a
       // later Install (which publishes over it), so the registration is gone.
       return { removed: 0, changed: false, pluginRoot, registrationRemoved: true };
     }
@@ -806,7 +806,7 @@ function unregisterMinimaxPlugin(options = {}) {
       registrationRemoved: null,
       activeEntryRemaining: null,
       residualPaths,
-      message: `Clawd moved ${pluginRoot} to ${removing} but could not verify what it moved (${moved.reason}) `
+      message: `Orcamon moved ${pluginRoot} to ${removing} but could not verify what it moved (${moved.reason}) `
         + `or move it back (${detail}). Inspect both paths and delete them manually to finish uninstalling.`,
     };
   }

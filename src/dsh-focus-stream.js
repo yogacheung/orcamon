@@ -1,9 +1,9 @@
 "use strict";
 
-// Carries "open this DSH session" from Clawd (an outside process) into the DSH
+// Carries "open this DSH session" from Orcamon (an outside process) into the DSH
 // page. Only the page can switch sessions: the DSH client service
 // `uiWorkspace.openSession()` is what dsh-pet and the workbench call, and a
-// plugin's browser half is the only outside code allowed to run there. So Clawd
+// plugin's browser half is the only outside code allowed to run there. So Orcamon
 // owns a loopback SSE endpoint and its own DSH plugin subscribes to it.
 //
 // One slot, newest wins: a click nobody was listening for must not ambush a

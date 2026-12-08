@@ -5,7 +5,7 @@
 // The process name on macOS is "千问办公" (Chinese); on Windows it is
 // "QwenWorkCN.exe".
 //
-// Clawd observes QwenWork's lifecycle events as passive state changes only —
+// Orcamon observes QwenWork's lifecycle events as passive state changes only —
 // the hook always returns `{}` so QwenWork's native permission flow stays in
 // control.
 // See docs/project/agent-runtime-architecture.md.

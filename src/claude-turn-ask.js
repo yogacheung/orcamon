@@ -4,8 +4,8 @@
 // "next-step box" instead of an AskUserQuestion picker. The model draws it by
 // calling the Desktop's built-in MCP tool `mcp__ccd_turn__wrap_up` with
 // `{ recap, ask, actions: [{ label, message? }] }`. The call never goes through
-// PermissionRequest, so Clawd's question bubble never fired for it — the only
-// signal Clawd gets is the PreToolUse hook (matcher "").
+// PermissionRequest, so Orcamon's question bubble never fired for it — the only
+// signal Orcamon gets is the PreToolUse hook (matcher "").
 //
 // This module owns the two pieces that are easy to get wrong, so the /state
 // route stays a thin caller and the rules are unit-testable:

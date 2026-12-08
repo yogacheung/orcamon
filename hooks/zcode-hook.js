@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd - ZCode lifecycle and permission hook.
+// Orcamon - ZCode lifecycle and permission hook.
 // Registered in ~/.zcode/cli/config.json by hooks/zcode-install.js.
 //
 // ZCode (智谱/Z.ai) is an Electron desktop ADE. Legacy 3.4.x builds spawned a
@@ -79,7 +79,7 @@ const EVENT_TO_STATE = {
   PostToolUseFailure: "error",
   Stop: "attention",
   // Only reached on the fail-closed path (missing/unknown tool_name) or when
-  // Clawd is not running: the request itself is answered by the permission
+  // Orcamon is not running: the request itself is answered by the permission
   // branch, and a notification keeps the pet reacting without spamming states.
   PermissionRequest: "notification",
 };
@@ -294,7 +294,7 @@ function buildNoDecisionOutput() {
 // ZCode 3.5.x's hook stdout schema defines PermissionRequest as a strict union:
 // allow accepts optional
 // permissionUpdates/updatedPermissions/updatedInput, deny accepts optional
-// interrupt/message. Clawd deliberately emits only the minimal legal forms and
+// interrupt/message. Orcamon deliberately emits only the minimal legal forms and
 // never rewrites tool input or permission rules — the single exception is the
 // AskUserQuestion answer object (#1264), whose shape is re-validated below
 // before it reaches stdout because the server response is trusted less than
@@ -338,7 +338,7 @@ function sanitizeZcodePermissionDecision(decision) {
   if (behavior === "deny" && typeof decision.message === "string" && decision.message) {
     out.message = decision.message;
   }
-  // #1264: the only updatedInput Clawd ever sends is the validated elicitation
+  // #1264: the only updatedInput Orcamon ever sends is the validated elicitation
   // answer object. A present-but-invalid updatedInput means the answer cannot
   // be vouched for — answer "{}" (no decision) so ZCode's native prompt keeps
   // the question, instead of a bare allow that would run it with no answers.
@@ -474,7 +474,7 @@ async function run(payload, argvEvent, deps = {}) {
 
   // Permission requests short-circuit before the state path: the long-blocking
   // /permission POST IS the answer for this event, so no /state is posted and
-  // stdout carries the decision (or "{}" when Clawd has no decision).
+  // stdout carries the decision (or "{}" when Orcamon has no decision).
   const permissionBody = buildPermissionBody(hookName, payload || {}, resolve, bodyOptions);
   if (permissionBody) {
     return new Promise((resolveRun) => {

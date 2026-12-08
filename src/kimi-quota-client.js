@@ -86,7 +86,7 @@ function createKimiQuotaClient(options = {}) {
   const appVersion = /^[0-9A-Za-z._+-]{1,64}$/.test(requestedVersion)
     ? requestedVersion
     : "unknown";
-  const userAgent = `Clawd/${appVersion} KimiQuota/experimental`;
+  const userAgent = `Orcamon/${appVersion} KimiQuota/experimental`;
 
   function fetchUsage(apiKey, fetchOptions = {}) {
     if (typeof apiKey !== "string"

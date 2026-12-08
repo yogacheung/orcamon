@@ -256,7 +256,7 @@ async function applyDshNoticeOutcome(managedRoot, profile, outcome = {}, deps = 
   }
 
   if (outcome.notApplicable) {
-    // A profile Clawd no longer touches has no failing target to report.
+    // A profile Orcamon no longer touches has no failing target to report.
     notices = notices.filter((notice) => notice.kind !== "failed-target");
   } else if (outcome.failure) {
     ({ notices, sequence } = upsertFailedNotice(notices, sequence, profile, outcome));

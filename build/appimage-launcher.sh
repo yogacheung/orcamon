@@ -31,7 +31,7 @@ stop_child() {
 trap stop_child TERM INT HUP
 
 fail() {
-  printf 'Clawd: cannot prepare an AppImage runtime directory: %s\n' "$1" >&2
+  printf 'Orcamon: cannot prepare an AppImage runtime directory: %s\n' "$1" >&2
   if [[ -n "$run_dir" && -d "$run_dir" && ! -L "$run_dir" ]]; then
     command -p rm -rf -- "$run_dir"
   fi
@@ -89,5 +89,5 @@ for (( attempt=0; attempt<50; attempt++ )); do
   fi
   command -p sleep 0.1
 done
-printf 'Clawd: retaining runtime files for a process still exiting: %s\n' "$run_dir" >&2
+printf 'Orcamon: retaining runtime files for a process still exiting: %s\n' "$run_dir" >&2
 exit "$status"

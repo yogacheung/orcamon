@@ -98,7 +98,7 @@ function normalizeOrcaPaneKey(value) {
 // itself.
 //
 // Orca's managed SSH PTY is different: upstream forwards ORCA_PANE_KEY but does
-// not forward TERM_PROGRAM. Accept that shape only under Clawd's secure Remote
+// not forward TERM_PROGRAM. Accept that shape only under Orcamon's secure Remote
 // SSH pair (CLAWD_REMOTE + CLAWD_SSH_REMOTE), never for a generic remote/manual
 // hook. The nested-terminal veto still applies on the remote host.
 //
@@ -709,7 +709,7 @@ function getWindowsProcessSnapshot(execFileSync, timeoutMs = 3000, walkOptions =
 // Two ways the Windows walk can produce no usable metadata, both of which used
 // to end in a WRONG-but-plausible PID:
 //
-//   1. Clawd is not running. The hook still ran the snapshot PowerShell before
+//   1. Orcamon is not running. The hook still ran the snapshot PowerShell before
 //      discovering that nobody would receive the POST — so a normal Quit left
 //      every CLI's leftover hook reading the whole machine's process list on
 //      every event (#681). The gate below is checked BEFORE
@@ -989,7 +989,7 @@ function createPidResolver(options) {
     : new Set(DEFAULT_AGENT_CMDLINE_NAMES);
 
   // #681 seams. Injected so tests never read the real ~/.clawd/runtime.json and
-  // never depend on whether the developer's Clawd happens to be running.
+  // never depend on whether the developer's Orcamon happens to be running.
   const readRuntimeIdentityFn = options.readRuntimeIdentity || readRuntimeIdentity;
   const gateEnv = options.env || process.env;
   const getWindowsProcessSnapshotFn = typeof options.getWindowsProcessSnapshot === "function"
@@ -1024,7 +1024,7 @@ function createPidResolver(options) {
   //
   // ownerPid liveness is a LIVENESS hint, not an ownership proof. processAlive
   // maps EPERM to "alive" (a PID we may not signal still exists), which says
-  // nothing about whether that PID is still Clawd. PID reuse, and an Electron
+  // nothing about whether that PID is still Orcamon. PID reuse, and an Electron
   // owner that outlives its HTTP server, stay explicit residuals — see plan
   // §14.1. Do not describe this as authentication.
   function windowsSkipReason() {

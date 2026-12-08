@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd Gemini CLI hooks into ~/.gemini/settings.json (append-only, idempotent)
+// Merge Orcamon Gemini CLI hooks into ~/.gemini/settings.json (append-only, idempotent)
 
 const fs = require("fs");
 const path = require("path");
@@ -173,7 +173,7 @@ function normalizeGeminiDisabledHooks(settings) {
 }
 
 /**
- * Register Clawd hooks into ~/.gemini/settings.json
+ * Register Orcamon hooks into ~/.gemini/settings.json
  * @param {object} [options]
  * @param {boolean} [options.silent]
  * @param {string} [options.settingsPath]

@@ -115,7 +115,7 @@ const BUBBLE_STRINGS = {
     kiroWaitingApproval: "Kiro is waiting for confirmation",
     kiroWaitingInput: "Kiro is waiting for your answer",
     goToKiro: "Go to Kiro",
-    kiroReminderReadOnly: "Confirm in Kiro. Clawd leaves the decision to you.",
+    kiroReminderReadOnly: "Confirm in Kiro. Orcamon leaves the decision to you.",
     goToCodex: "Go to Codex",
     answerInCodex: "Choose or type your answer in Codex.",
     claudeNeedsInput: "Claude Needs Input",
@@ -179,7 +179,7 @@ const BUBBLE_STRINGS = {
     kiroWaitingApproval: "Kiro 在等你确认",
     kiroWaitingInput: "Kiro 在等你回答",
     goToKiro: "去 Kiro",
-    kiroReminderReadOnly: "在 Kiro 里确认，Clawd 不会替你决定",
+    kiroReminderReadOnly: "在 Kiro 里确认，Orcamon 不会替你决定",
     goToCodex: "\u524D\u5F80 Codex",
     answerInCodex: "\u8BF7\u5728 Codex \u4E2D\u9009\u62E9\u6216\u8F93\u5165\u56DE\u7B54\u3002",
     claudeNeedsInput: "Claude \u9700\u8981\u4F60\u7684\u56DE\u7B54",
@@ -243,7 +243,7 @@ const BUBBLE_STRINGS = {
     kiroWaitingApproval: "Kiro 在等你確認",
     kiroWaitingInput: "Kiro 在等你回答",
     goToKiro: "前往 Kiro",
-    kiroReminderReadOnly: "請在 Kiro 裡確認，Clawd 不會替你決定",
+    kiroReminderReadOnly: "請在 Kiro 裡確認，Orcamon 不會替你決定",
     goToCodex: "前往 Codex",
     answerInCodex: "請在 Codex 中選擇或輸入回答。",
     claudeNeedsInput: "Claude 需要你的回答",
@@ -920,7 +920,7 @@ function renderSessionTrustError(message) {
 
 // #1326: Codex request_user_input and Claude Desktop's wrap_up question share
 // the read-only native-question card (compact: title, question, "go to"
-// button). Clawd can answer neither one, so the Codex card lists no options;
+// button). Orcamon can answer neither one, so the Codex card lists no options;
 // the Claude card adds one muted line of the box's button labels under the
 // question. Only the agent-facing copy otherwise differs.
 function isNativeQuestionData(data) {

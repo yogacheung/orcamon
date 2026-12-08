@@ -2,7 +2,7 @@
 !include "getProcessInfo.nsh"
 Var pid
 
-; PowerShell 5.1 leaves .Count empty for one CimInstance, missing the last Clawd process (#882, electron-builder#10454).
+; PowerShell 5.1 leaves .Count empty for one CimInstance, missing the last Orcamon process (#882, electron-builder#10454).
 ; These macros match electron-builder 26.15.7 line for line except for @(...) and the CLAWD_FIND_PROCESS name.
 ; Resync with the template when upgrading electron-builder; remove this override once upstream fixes the count.
 !macro CLAWD_FIND_PROCESS _FILE _RETURN

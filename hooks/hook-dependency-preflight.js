@@ -64,7 +64,7 @@ function formatMissingHookDependencies(missing) {
   }
   lines.push(
     "",
-    "Restore missing files from the same complete Clawd source directory.",
+    "Restore missing files from the same complete Orcamon source directory.",
     "For unreadable files, check their permissions; copying alone may not fix them.",
     "For a manual WSL copy, include every top-level JavaScript file:",
     "",

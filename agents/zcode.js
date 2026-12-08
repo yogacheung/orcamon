@@ -8,7 +8,7 @@
 // PermissionRequest, PostToolUse, PostToolUseFailure, Stop. It does NOT support
 // SessionEnd or Notification.
 // Phase 2: all 7 events are registered. PermissionRequest long-blocks on
-// Clawd's /permission and answers allow/deny via hookSpecificOutput (strict
+// Orcamon's /permission and answers allow/deny via hookSpecificOutput (strict
 // ZCode output schema); "{}" (no decision) falls back to ZCode's native
 // permission flow. Phase 2 is manual-only: global and per-session permission
 // automation defer until ZCode's tool surface and identity are audited.

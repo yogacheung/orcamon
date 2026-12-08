@@ -1,10 +1,10 @@
 ## v1.5.0
 
-Clawd v1.5.0 gives each phone its own pairing, moves Linux `.deb` updates to an
+Orcamon v1.5.0 gives each phone its own pairing, moves Linux `.deb` updates to an
 official APT source, and animates the pet while Codex delegated subagents work.
 It also tidies the AI Coding Tools and Permissions & approval settings, adds
 support for community themes with author credits, shows Codex plan progress, and
-keeps Clawd's local server running when its default ports are unavailable.
+keeps Orcamon's local server running when its default ports are unavailable.
 
 ### Linux updates
 
@@ -14,21 +14,21 @@ keeps Clawd's local server running when its default ports are unavailable.
   when no desktop authorization window was available. The opt-in source at
   <https://apt.clawdondesk.com/> supports Debian 12/13 and Ubuntu 22.04/24.04 on
   amd64. Its signing key is limited to this source through `Signed-By`, and a pin
-  limits the source to Clawd's two packages. A release notification can arrive a
+  limits the source to Orcamon's two packages. A release notification can arrive a
   few minutes before the source has the new version. AppImage keeps its in-app
   updater, including when the folder it unpacks into is reached through a
   symbolic link. Other packaged Linux installs, such as an unpacked directory,
   show "Open Downloads" instead. Thanks to @Kris20030907 for reporting the failed
   update.
 
-> **Linux `.deb` updates now use APT.** Existing users can add the official source once using the [migration guide](https://apt.clawdondesk.com/), even if the old in-app update failed. Quit Clawd before updating, then reopen it. AppImage keeps its in-app updater.
+> **Linux `.deb` updates now use APT.** Existing users can add the official source once using the [migration guide](https://apt.clawdondesk.com/), even if the old in-app update failed. Quit Orcamon before updating, then reopen it. AppImage keeps its in-app updater.
 
-> **Linux `.deb` 改用 APT 更新。** 旧用户可按[迁移指南](https://apt.clawdondesk.com/#chinese)接入一次官方软件源，无需先修好旧版应用内更新。更新前请退出 Clawd，完成后重新打开。AppImage 保留应用内更新。
+> **Linux `.deb` 改用 APT 更新。** 旧用户可按[迁移指南](https://apt.clawdondesk.com/#chinese)接入一次官方软件源，无需先修好旧版应用内更新。更新前请退出 Orcamon，完成后重新打开。AppImage 保留应用内更新。
 
 ### Phone pairing
 
 - **One token per phone** (#1279; issues #487, #1281) — each phone now has its
-  own token, so locking the phone or restarting Clawd no longer leaves it holding
+  own token, so locking the phone or restarting Orcamon no longer leaves it holding
   a token that was replaced while it was away and forces a new pairing. To pair,
   open the pairing link on the phone and type the 8-character code from
   Settings → Permissions & approval → LAN approval. The code is single-use and
@@ -41,8 +41,8 @@ keeps Clawd's local server running when its default ports are unavailable.
   last-seen time. "Revoke" removes one phone, and "Revoke old token" cuts off
   every phone still using a link from before the update. "Regenerate Token" is
   now part of "Reset phone access".
-- **Safer phone connections** (#1289) — a phone connection that Clawd rejects,
-  for example because of a wrong token, could raise an unhandled error in Clawd's
+- **Safer phone connections** (#1289) — a phone connection that Orcamon rejects,
+  for example because of a wrong token, could raise an unhandled error in Orcamon's
   main process if it sent a malformed or oversized message while closing. Such
   connections are now handled safely, and a message from a phone may be at most
   4,096 bytes (the limit was about 100 MiB). Phone preview is off by default, and
@@ -57,7 +57,7 @@ keeps Clawd's local server running when its default ports are unavailable.
   completion cue (sound, taskbar flash, happy animation) is held back and plays
   once, when the last subagent really finishes or the parent exits. It is dropped
   if the parent starts a new turn or is interrupted first, and a subagent that
-  stays silent for 20 minutes is released. Clawd also reads recently active
+  stays silent for 20 minutes is released. Orcamon also reads recently active
   session logs first, which cut the delay before a subagent shows up from about
   6–10 seconds to 0.09–1.38 seconds in a small macOS measurement. This covers
   local sessions only; WSL and Remote SSH Codex sessions are unchanged. **Known
@@ -99,7 +99,7 @@ keeps Clawd's local server running when its default ports are unavailable.
   one main control (the master switch, or Install). Expand a card for its
   settings, grouped as Approvals, Alerts, Connection, WSL, Quota and Info, with
   explanations behind an (i) toggle. A "Disconnect …" link at the bottom of a card
-  reveals the Uninstall button, and uninstalling now uses Clawd's own confirmation
+  reveals the Uninstall button, and uninstalling now uses Orcamon's own confirmation
   dialog. A broken hook states its cause next to a "Fix it" link that opens
   Doctor. Under Discover and add, "Detected locally" offers "Install all" when two
   or more tools are found. No setting or command was removed, but four controls
@@ -118,15 +118,15 @@ keeps Clawd's local server running when its default ports are unavailable.
   Windows-only switch in Settings → General → Startup & system for machines where
   the pet turns into a black square at a screen edge. It uses a bit more CPU and
   applies after a restart: while the saved setting differs from the running one,
-  the row says "Not applied yet. Restart Clawd to switch." and offers a "Restart
-  Clawd" button. The reporter confirmed that the switch removes the black square.
+  the row says "Not applied yet. Restart Orcamon to switch." and offers a "Restart
+  Orcamon" button. The reporter confirmed that the switch removes the black square.
   Thanks to @Mouren-Lee for the report and testing.
 
 ### Agent integrations
 
 - **ZCode questions** (#1266; issue #1264) — ZCode's `AskUserQuestion` now opens a
-  Clawd question bubble, and your answer goes back to ZCode. Questions are never
-  answered automatically. Requests Clawd cannot answer, such as ExitPlanMode,
+  Orcamon question bubble, and your answer goes back to ZCode. Questions are never
+  answered automatically. Requests Orcamon cannot answer, such as ExitPlanMode,
   flash a short notification and stay in ZCode, and approvals ZCode does not send
   to hooks also stay there. Tested with ZCode 3.16.3 on macOS. Thanks to
   @xiaoshidefeng, and to @tianxingjian2406 for the report.
@@ -139,12 +139,12 @@ keeps Clawd's local server running when its default ports are unavailable.
   is safe. On the reporter's slow Windows host a hook went from 5.7–6.3 seconds to
   2.6–2.7 seconds. When no safe direct path exists, for example with non-ASCII
   profile paths or volumes without 8.3 short names, the previous launcher is still
-  used. State delivery is best effort: if Clawd is too slow to answer, the hook
+  used. State delivery is best effort: if Orcamon is too slow to answer, the hook
   gives up rather than delay Reasonix. Thanks to @200780381 for the report and the
   retests, and to @sLingli for the compatibility pointers.
 - **DeepSeek Harness** (#1242, #1224) — session rows keep the current title,
-  including after Clawd restarts or when the title changed while Clawd was closed.
-  On Windows, Clawd no longer holds the desktop app's `app.asar` open, which could
+  including after Orcamon restarts or when the title changed while Orcamon was closed.
+  On Windows, Orcamon no longer holds the desktop app's `app.asar` open, which could
   stop DeepSeek Harness from updating itself. Thanks to @Free-LZJ.
 - **WorkBuddy** (#1207; related #634) — hook processes now share a per-session
   process cache, so most tool events no longer trigger a Windows process
@@ -161,14 +161,14 @@ keeps Clawd's local server running when its default ports are unavailable.
   badge and a "By" credit with the author's name that stays visible for themes
   installed with this version, even offline. Community themes are added to the
   catalog separately from app releases, so none may be listed yet. A contribution
-  guide and an issue form explain how to submit one. Older Clawd versions show
+  guide and an issue form explain how to submit one. Older Orcamon versions show
   community themes as official.
 
 ### Platform
 
-- **Local server ports** (#1261; issue #1248) — if none of Clawd's default local
+- **Local server ports** (#1261; issue #1248) — if none of Orcamon's default local
   ports (23333–23337) can be used, because Windows has reserved them or another
-  program holds them, Clawd now falls back to a port chosen by the system and
+  program holds them, Orcamon now falls back to a port chosen by the system and
   saves it in `~/.clawd/runtime.json`, where the hooks it installed look for it.
   This applies on every platform. Before, the local server did not start and
   agent state and permission bubbles stopped working. Claude Code and CodeBuddy
@@ -179,9 +179,9 @@ keeps Clawd's local server running when its default ports are unavailable.
   Thanks to @dferrandizmont for the report.
 - **Curly quotes in Windows paths** (#1289) — PowerShell also reads ‘ ’ ‚ ‛ as
   single quotes, so a folder or install path containing one could end a quoted
-  string early. The command Clawd launched then failed to start, and a folder name
+  string early. The command Orcamon launched then failed to start, and a folder name
   crafted on purpose could add extra commands; this needed you to run from that
-  folder yourself. Clawd now quotes these characters correctly in the commands it
+  folder yourself. Orcamon now quotes these characters correctly in the commands it
   builds: opening a terminal in a folder, starting a Claude Code session, "Open in
   new terminal", and the Codex, Antigravity, Copilot and DeepSeek Harness hook
   launchers.
@@ -189,10 +189,10 @@ keeps Clawd's local server running when its default ports are unavailable.
   changing the main display, the click area returns to the pet instead of staying
   somewhere else. The reporter confirmed it on macOS. Thanks to @XYZliang.
 - **Eye tracking on Linux X11** (#1205; related #441) — on Xorg, and in the
-  XWayland mode Clawd restarts into, the eyes now follow the cursor across the
+  XWayland mode Orcamon restarts into, the eyes now follow the cursor across the
   whole desktop instead of stopping at the last position near the pet, and moving
   the mouse anywhere now counts as activity for the idle and sleep timers. Over
-  native Wayland windows the cursor is still not visible to Clawd. Thanks to
+  native Wayland windows the cursor is still not visible to Orcamon. Thanks to
   @Aminorsh, and to @DtDEncryption for asking for full-screen tracking in #441.
 
 ### Documentation and maintenance
@@ -218,14 +218,14 @@ keeps Clawd's local server running when its default ports are unavailable.
   23334–23338 and does not follow the local server to a fallback port. The two
   Codex temporary-chat switches do not affect it.
 - **Windows hardware acceleration:** the switch only applies after restarting
-  Clawd.
-- **ZCode:** ZCode reads its hook settings only when it starts. After Clawd
+  Orcamon.
+- **ZCode:** ZCode reads its hook settings only when it starts. After Orcamon
   installs or re-registers its ZCode hooks, restart ZCode; until then requests
   quietly stay in ZCode.
 - **DeepSeek Harness:** restart DeepSeek Harness (the desktop app, or `dsh web`)
   after updating so it loads the refreshed plugin. Settings → AI Coding Tools
   shows a notice when a restart is needed.
-- **Renamed controls:** "Show pop-up bubbles" is now "Permission prompts as Clawd
+- **Renamed controls:** "Show pop-up bubbles" is now "Permission prompts as Orcamon
   bubbles" (AI Coding Tools, Approvals group). "Collect local Claude usage" is now
   "Read local Claude quota and context usage" (AI Coding Tools → Claude Code,
   Quota group). "Pause automation for destructive actions" is now "Ask me before

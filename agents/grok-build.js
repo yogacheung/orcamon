@@ -3,7 +3,7 @@
 // (or $GROK_HOME/hooks/clawd-on-desk.json).
 //
 // Phase 1 is local / main-session / state-only:
-//   - Grok keeps every permission decision; Clawd never registers /permission
+//   - Grok keeps every permission decision; Orcamon never registers /permission
 //     and the hook always emits passive `{}` stdout.
 //   - No subagent aggregation, terminal focus, startup recovery, remote SSH,
 //     WSL, quota/context usage, or session-title extraction.

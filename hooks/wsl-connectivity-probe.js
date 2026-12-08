@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Probes whether the Windows-side Clawd HTTP server is reachable from this
+// Probes whether the Windows-side Orcamon HTTP server is reachable from this
 // environment. Prints "REACHABLE <port>" and exits 0, or "UNREACHABLE" and
 // exits 1.
 //

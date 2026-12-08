@@ -439,7 +439,7 @@ function materializeStableCodexHookLauncher(entryPath, options = {}) {
       // Windows startup sync must never point it back at a Windows-only target.
       posixPreserved = true;
     } else if (!existingPosix.ok && !legacyPosix.ok && fs.existsSync(paths.posixLauncherPath)) {
-      // Unknown/corrupt POSIX state may belong to WSL or a newer Clawd.
+      // Unknown/corrupt POSIX state may belong to WSL or a newer Orcamon.
       // Preserve it so a POSIX installer can inspect or repair its own artifact.
       posixPreserved = true;
     } else {
@@ -738,7 +738,7 @@ function windowsPathToWslPath(value) {
 // `command` is only executed by POSIX shells — for a Windows-authored
 // hooks.json that means WSL. Run the WINDOWS node.exe via WSL interop rather
 // than a Linux node: the hook then lives in a Windows process whose
-// 127.0.0.1 is the Windows loopback, so events reach Clawd's server (which
+// 127.0.0.1 is the Windows loopback, so events reach Orcamon's server (which
 // binds 127.0.0.1 only) even in WSL's default NAT mode, where a Linux-side
 // process gets connection-refused. Requires WSL interop (on by default).
 // Env-var prefixes (`KEY=value node.exe ...`) do NOT cross the interop
@@ -1034,7 +1034,7 @@ function ensureCodexHooksFeature(configPath, options = {}) {
 
 // includeWindowsVariant widens the match to commandWindows. Registration
 // passes it only on win32 hosts: a POSIX host must never claim (and rewrite
-// the command of) an entry whose only Clawd trace is a leftover
+// the command of) an entry whose only Orcamon trace is a leftover
 // commandWindows — that command could be a third-party hook. Uninstall, by
 // contrast, always matches both fields: removal must be complete on every
 // platform.
@@ -1267,7 +1267,7 @@ function classifyWindowsRemoteCodexHook(hook, options = {}) {
   if (native === "ours" || posix === "ours") return "conflict";
   if (native === "local") {
     // A local stable commandWindows is still safe to migrate only while its
-    // interop command is missing or still carries the Clawd marker. A
+    // interop command is missing or still carries the Orcamon marker. A
     // marker-less command means the user replaced it deliberately; keep it
     // and fail the install instead of overwriting their fix.
     return posix === "missing" || posix === "marker" ? "local-clawd" : "conflict";

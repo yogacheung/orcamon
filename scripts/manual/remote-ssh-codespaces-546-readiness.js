@@ -3,7 +3,7 @@
 
 // Standalone V10 contract check for #546. This deliberately uses a temporary
 // remoteHome under /tmp so the production readiness builder reads a test-only
-// identity. It never edits a deployed Clawd identity or exposes nonce/argv
+// identity. It never edits a deployed Orcamon identity or exposes nonce/argv
 // contents in its result.
 
 const childProcess = require("node:child_process");

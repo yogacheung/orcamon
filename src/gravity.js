@@ -15,7 +15,7 @@
 // are adapted from VS Code's chat pet (src/vs/workbench/contrib/chat/browser/widget/
 // chatPetWidget.ts @ 968fb17), Copyright (c) 2015 - present Microsoft
 // Corporation, MIT License (text at the end of this file). Gravity, the peak
-// measurement, the throw response curve and the one-turn spin are Clawd's own.
+// measurement, the throw response curve and the one-turn spin are Orcamon's own.
 
 const GRAVITY_PX_PER_S2 = 2800;
 const MAX_FALL_SPEED_PX_PER_S = 2400;
@@ -48,7 +48,7 @@ const SPIN_MIN_TURN_MS = 450;
 const SPIN_DONE_AT_LANDING = 0.9;
 // Safety stop: whatever happens in the air, the pet ends on the floor.
 const HARD_STOP_MS = 2 * THROW_MAX_DURATION_MS;
-// Clawd's throw tuning. VS Code averages the last 100 ms and caps at
+// Orcamon's throw tuning. VS Code averages the last 100 ms and caps at
 // 2400 px/s, which felt weak on a whole screen: here the fastest ~30 ms of
 // the last 120 ms counts (a flick that slows right before the release keeps
 // its force). Measured flicks go from ~700 to over 8000 px/s, so a soft cap

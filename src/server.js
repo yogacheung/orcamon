@@ -97,7 +97,7 @@ const writeRuntimeConfigFn = ctx.writeRuntimeConfig || writeRuntimeConfig;
 const readPortHint = ctx.readLocalServerPortHint || (() => null);
 const writePortHint = ctx.writeLocalServerPortHint || (() => true);
 // #681. Injectable so tests never read the developer's real ~/.clawd/runtime.json
-// (whose contents depend on whether Clawd happens to be running right now).
+// (whose contents depend on whether Orcamon happens to be running right now).
 const readRuntimeIdentityFn = ctx.readRuntimeIdentity
   || (() => readRuntimeIdentity({ runtimeConfigPath: ctx.runtimeConfigPath }));
 const isProcessAliveFn = ctx.isProcessAlive || processAlive;
@@ -268,7 +268,7 @@ function getRuntimeStatus() {
   // #681: the runtime file is now the hook resolver's offline gate, so its
   // identity — not just its port — decides whether hooks can report process
   // metadata at all. A stale ownerPid (a crashed instance's leftover file) reads
-  // as "Clawd offline" to every hook even while this server is happily
+  // as "Orcamon offline" to every hook even while this server is happily
   // listening, which is exactly the state Doctor must surface.
   const identity = readRuntimeIdentityFn();
   const runtimeOwnerPid = identity && identity.ok ? identity.ownerPid : null;
@@ -581,7 +581,7 @@ function registerClaudeHooksTask(meta) {
       return {
         status: "error",
         reason: "source-script-missing",
-        message: "Claude hook source script is missing; reinstall or re-extract Clawd",
+        message: "Claude hook source script is missing; reinstall or re-extract Orcamon",
       };
     }
 
@@ -647,7 +647,7 @@ function registerClaudeHooksTask(meta) {
         } else {
           claudeStatuslineIngressSuppressed = true;
           // Migration/startup cleanup is ownership-safe: the installer only
-          // removes a statusLine command carrying Clawd's marker.
+          // removes a statusLine command carrying Orcamon's marker.
           unregisterClaudeStatusline({ backup: true, silent: true, ...claudeMutationControls() });
           clearLocalClaudeStatuslineAuthority();
           clearLocalClaudeQuota();
@@ -766,7 +766,7 @@ function uninstallClaudeHooksQueued(callOptions = {}) {
 }
 
 // Settings → Claude Code → Config folders. Adding a folder installs and
-// verifies hooks there before prefs record it; removing one takes Clawd's
+// verifies hooks there before prefs record it; removing one takes Orcamon's
 // hooks back out. Both act on that folder only and never on the primary.
 function installClaudeConfigDirQueued(dir, callOptions = {}) {
   const source = typeof callOptions.source === "string" ? callOptions.source : "settings-claude-config-dir";
@@ -782,7 +782,7 @@ function installClaudeConfigDirQueued(dir, callOptions = {}) {
       return {
         status: "error",
         reason: "source-script-missing",
-        message: "Claude hook source script is missing; reinstall or re-extract Clawd",
+        message: "Claude hook source script is missing; reinstall or re-extract Orcamon",
       };
     }
     return registerHooksInClaudeConfigDir(normalized, {
@@ -874,7 +874,7 @@ function setClaudeQuotaCollectionEnabled(callOptions = {}) {
         status: "error",
         reason: "statusline-occupied",
         statuslineFingerprint: result.statuslineFingerprint,
-        message: "Claude Code already has a custom statusline; Clawd left it unchanged",
+        message: "Claude Code already has a custom statusline; Orcamon left it unchanged",
       };
     }
     if (result.installed !== true) {
@@ -926,7 +926,7 @@ function setClaudeAutoStart(callOptions = {}) {
       return {
         status: "error",
         reason: "source-script-missing",
-        message: "Claude hook source script is missing; reinstall or re-extract Clawd",
+        message: "Claude hook source script is missing; reinstall or re-extract Orcamon",
       };
     }
 
@@ -1071,7 +1071,7 @@ function repairRuntimeStatus() {
   }
   return {
     status: "error",
-    message: "Local server is not listening; restart Clawd",
+    message: "Local server is not listening; restart Orcamon",
   };
 }
 
@@ -1304,7 +1304,7 @@ function routeHttpRequest(req, res, remoteProfile = null) {
       });
     } else if (req.method === "GET" && req.url === "/dsh/focus-stream") {
       // The DSH page's browser half subscribes here to learn which session a
-      // Clawd click meant. Remote profiles have no local DSH page to tell.
+      // Orcamon click meant. Remote profiles have no local DSH page to tell.
       if (remoteProfile) {
         res.writeHead(404);
         res.end();

@@ -729,7 +729,7 @@ async function acquireDeployLock({
     reason,
     ownerSummary: String(result.stdout || "").trim().slice(0, 500),
     message: reason === "lock_busy"
-      ? "Another Clawd deployment owns this remote runtime; try again later."
+      ? "Another Orcamon deployment owns this remote runtime; try again later."
       : `Remote deployment lock is unavailable at ${layout.deployLockDir}; do not remove it until all deployers are stopped.`,
   };
 }
@@ -829,7 +829,7 @@ function buildClaudePermissionVerifyScript(layout) {
   return [
     // Match the installer's ownership test instead of "the first URL containing
     // 127.0.0.1:". A third-party approval hook can also live on loopback and
-    // be listed before Clawd's entry; a substring check would pick it up and
+    // be listed before Orcamon's entry; a substring check would pick it up and
     // fail the nonce comparison. The uploaded server-config.js is the source
     // of truth, so loading it must fail closed.
     `const c=require(${JSON.stringify(serverConfigPath)});`,
@@ -928,9 +928,9 @@ async function runOwnershipPreflight({
     ok: false,
     reason,
     message: reason === "local_clawd_conflict"
-      ? "A live Clawd desktop is using this remote account's default configuration. Deployment is blocked."
+      ? "A live Orcamon desktop is using this remote account's default configuration. Deployment is blocked."
       : (reason === "ownership_conflict"
-        ? "This remote runtime is owned by another Clawd installation or profile."
+        ? "This remote runtime is owned by another Orcamon installation or profile."
         : "Remote ownership could not be verified; no live files were changed."),
   };
 }
@@ -1373,7 +1373,7 @@ function hermesOuterTimeoutMs(targetCount) {
 
 // One progress line for the Hermes phase. Activation wording is the
 // maintainer's: enabling a plugin takes effect on the next session, while a
-// replaced module needs a gateway restart Clawd deliberately never performs.
+// replaced module needs a gateway restart Orcamon deliberately never performs.
 function summarizeHermesTargets(targets) {
   const counts = new Map();
   for (const target of targets) {
@@ -1463,7 +1463,7 @@ async function acquireWindowsDeployLock(context) {
   }
   if (result.code === 0 && result.detail && result.detail.ok === false && result.detail.reason === "lock_busy") {
     if (runtime && typeof runtime.setManagedLockStage === "function") runtime.setManagedLockStage("before-acquire");
-    return { ...result, reason: "lock_busy", message: "Another Clawd deployment owns this remote runtime; try again later." };
+    return { ...result, reason: "lock_busy", message: "Another Orcamon deployment owns this remote runtime; try again later." };
   }
   if (result.reason === "windows_node_changed") {
     if (runtime && typeof runtime.setManagedLockStage === "function") runtime.setManagedLockStage("before-acquire");
@@ -1695,10 +1695,10 @@ async function secureWindowsDeploy({ profile, installId, identityTxn, platformSn
     if (presence.identity !== true
       && (presence.legacyTraces > 0 || presence.legacyConfigTraces > 0 || dshLocalLinked)
       && legacyMigrationConfirmed !== true) {
-      return fail("preflight", "This remote runtime contains a legacy Clawd deployment with no verifiable owner. Confirm migration before changing it.", "legacy_deployment_confirmation_required");
+      return fail("preflight", "This remote runtime contains a legacy Orcamon deployment with no verifiable owner. Confirm migration before changing it.", "legacy_deployment_confirmation_required");
     }
     if (dshApplicable && presence.identity === true && dshLocalLinked && legacyMigrationConfirmed !== true) {
-      return fail("preflight", "The DeepSeek Harness desktop profile is linked to the local Clawd generation. Confirm migration before replacing it.", "dsh_local_migration_required");
+      return fail("preflight", "The DeepSeek Harness desktop profile is linked to the local Orcamon generation. Confirm migration before replacing it.", "dsh_local_migration_required");
     }
     const dshAllowMigration = dshApplicable && dshLocalLinked && legacyMigrationConfirmed === true;
     progress("preflight", "ok");
@@ -2010,7 +2010,7 @@ async function secureDeploy({
       && legacyMigrationConfirmed !== true) {
       return fail(
         "preflight",
-        "This remote runtime contains a legacy Clawd deployment with no verifiable owner. Confirm migration before changing it.",
+        "This remote runtime contains a legacy Orcamon deployment with no verifiable owner. Confirm migration before changing it.",
         "legacy_deployment_confirmation_required",
       );
     }
@@ -2362,7 +2362,7 @@ async function secureDeploy({
       if (hermesConflicts.length) {
         return fail(
           "install-hermes",
-          `Hermes plugin directory is not managed by Clawd: ${hermesConflicts.map((target) => target.home).join(", ")}`,
+          `Hermes plugin directory is not managed by Orcamon: ${hermesConflicts.map((target) => target.home).join(", ")}`,
           "hermes_plugin_ownership_conflict",
         );
       }

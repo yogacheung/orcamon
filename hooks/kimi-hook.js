@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd Desktop Pet — Kimi Hook Script (legacy Kimi CLI + Kimi Code)
+// Orcamon Desktop Pet — Kimi Hook Script (legacy Kimi CLI + Kimi Code)
 // Usage: node kimi-hook.js <event_name>
 // Reads stdin JSON (snake_case, identical shape across both generations) for
 // session_id, cwd, tool_name, etc.
@@ -38,7 +38,7 @@ const EVENT_TO_STATE = {
 };
 
 // Tools that typically trigger a user-approval prompt in the LEGACY Kimi CLI.
-// When these tools fire PreToolUse, we flash notification so Clawd
+// When these tools fire PreToolUse, we flash notification so Orcamon
 // visually signals that Kimi is waiting for permission.
 // Legacy Kimi CLI uses snake_case tool names in hook payloads (e.g. "shell",
 // "write_file") while logs show PascalCase.  Normalize before checking.

@@ -5,7 +5,7 @@
 // `{ id, setup }` plugin form, so the installer registers a v2 entry pointing
 // into the SAME managed generation as the v1 entry. On a detected v2 host the
 // legacy `plugin` key is SWEPT, not written: opencode 2.0.26 loads that key
-// through the same strict loader and surfaces Clawd's v1 function entry as
+// through the same strict loader and surfaces Orcamon's v1 function entry as
 // "Plugin failed: <path>" (probed on 2.0.15 it was only a load warning, hence
 // the earlier dual-key design). Verified host tolerances —
 // docs/investigations/opencode-v2-e1-evidence.md:
@@ -16,7 +16,7 @@
 //     parsing and the v1 entry keeps loading.
 //
 // The v1 managed planner (opencode-family-jsonc.js) is intentionally NOT
-// parameterized for this: the v2 key contract is a strict subset (Clawd only
+// parameterized for this: the v2 key contract is a strict subset (Orcamon only
 // ever writes bare string specifiers; v2 tuple/object entries are third-party
 // shapes that must be preserved verbatim). Sharing the v1 planner would thread
 // tuple/legacy-literal machinery through a path that can never use it, so this
@@ -126,7 +126,7 @@ function readV2Candidates(cfg, configPath) {
 
 // The shared classifier is shape-agnostic; for v2 the ONLY owned shape is a
 // bare string specifier (the object `{ package, options }` form is legal v2
-// config syntax but is third-party surface Clawd never writes — preserved
+// config syntax but is third-party surface Orcamon never writes — preserved
 // verbatim like any other foreign entry).
 function classifyV2PluginEntries(pluginArray, ctx) {
   const result = entryOwnership.classifyPluginEntries(pluginArray, ctx);
@@ -229,7 +229,7 @@ function describeV2Remediation(entry, candidatePath) {
     steps: [
       `Open ${candidatePath}.`,
       `In the top-level "${V2_PLUGIN_KEY}" array, remove or replace element ${entry.index}: ${literal}.`,
-      "Replace it with the managed Clawd v2 plugin path shown by Doctor/Install, then re-run Repair.",
+      "Replace it with the managed Orcamon v2 plugin path shown by Doctor/Install, then re-run Repair.",
     ],
   };
 }

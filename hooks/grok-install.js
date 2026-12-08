@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Merge Clawd Grok Build state hooks into
+// Merge Orcamon Grok Build state hooks into
 // $GROK_HOME/hooks/orcamon.json (fallback ~/.grok/hooks/orcamon.json).
 //
 // Ownership is the STRUCTURED handler marker in Grok's supported `env` map:
@@ -31,7 +31,7 @@ const {
 } = require("./json-utils");
 
 // Diagnostic only: an entry whose command contains this filename is reported
-// as a potential legacy Clawd entry, but is never adopted, rewritten, or
+// as a potential legacy Orcamon entry, but is never adopted, rewritten, or
 // deleted on that basis. The unsupported `clawd-bridge.py` marker from the
 // unshipped preview is intentionally NOT recognized in any way.
 const COMMAND_MARKER = "grok-hook.js";
@@ -337,9 +337,9 @@ function validateMatcherGroupShape(group, where) {
   });
 }
 
-// Fail-closed shape validation for every event Clawd may touch. Unknown
+// Fail-closed shape validation for every event Orcamon may touch. Unknown
 // top-level keys, other event groups, and foreign sibling handlers are
-// preserved (not rejected) — only the shapes Clawd must mutate are validated.
+// preserved (not rejected) — only the shapes Orcamon must mutate are validated.
 function validateTouchedDocument(doc, configPath) {
   if (!isPlainObject(doc)) {
     throw new Error(`Invalid Grok hook file ${configPath}: top level must be an object`);
@@ -493,7 +493,7 @@ function previewWarnings(configPath, fsImpl) {
   if (!pathExists(fsImpl, previewPath)) return [];
   return [
     `${previewPath} looks like a PR-preview duplicate from an unshipped Grok integration. `
-    + "Clawd will not modify or delete either file; inspect and remove the stale preview manually.",
+    + "Orcamon will not modify or delete either file; inspect and remove the stale preview manually.",
   ];
 }
 
@@ -549,7 +549,7 @@ function registerGrokHooks(options = {}) {
   }
 
   // A stale preview file next to the canonical path means two loadable Grok
-  // hook files could coexist. Clawd must not mutate either one; surface a
+  // hook files could coexist. Orcamon must not mutate either one; surface a
   // review-required result so Settings does not commit installed/enabled.
   const warnings = previewWarnings(configPath, fsImpl);
   if (warnings.length > 0) {
@@ -773,7 +773,7 @@ function inspectGrokHookFile(options = {}) {
     result.stalePreview = true;
     result.warnings.push(
       `${previewPath} looks like a PR-preview duplicate from an unshipped Grok integration; `
-      + "Clawd does not own or modify it. Inspect it manually."
+      + "Orcamon does not own or modify it. Inspect it manually."
     );
   }
 
@@ -827,7 +827,7 @@ function inspectGrokHookFile(options = {}) {
     result.legacyCommandLookalikes = legacyCommands.length;
     result.warnings.push(
       `${legacyCommands.length} handler command(s) reference ${COMMAND_MARKER} without the `
-      + `${MANAGED_MARKER_KEY} structured marker; they are diagnostic-only and never Clawd-owned.`
+      + `${MANAGED_MARKER_KEY} structured marker; they are diagnostic-only and never Orcamon-owned.`
     );
   }
 

@@ -268,7 +268,7 @@ function sessionDisplayFolder(id, sessionLike) {
     return "";
   }
   // Session metadata can cross operating-system boundaries (for example a
-  // Windows agent reported to a macOS/Linux Clawd). Select the path dialect
+  // Windows agent reported to a macOS/Linux Orcamon). Select the path dialect
   // from the value instead of the host, while preserving backslashes that
   // are legal characters in a POSIX path component.
   const windowsPath = /^[A-Za-z]:[\\/]/.test(cwd) || /^([\\/])\1/.test(cwd);
@@ -416,7 +416,7 @@ function shouldHideActiveCodexEphemeral(id, session, options = {}) {
   });
 }
 
-// "work" / "personal" chip for local Claude sessions when Clawd manages more
+// "work" / "personal" chip for local Claude sessions when Orcamon manages more
 // than one Claude config folder. Remote and WSL sessions report folders on
 // another machine, which the local list cannot name.
 function deriveSessionClaudeProfileLabel(session, claudeConfigDirs) {

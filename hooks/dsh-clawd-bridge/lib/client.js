@@ -1,23 +1,23 @@
 /**
  * Orcamon — DeepSeek Harness browser half.
  *
- * Only code inside the page can call `uiWorkspace.openSession`. Clawd raises
+ * Only code inside the page can call `uiWorkspace.openSession`. Orcamon raises
  * the desktop window with `dsh://open` and sends the selected session here.
  * An unavailable stream leaves the click as a plain window focus.
  */
 window.__ModuleLoader__.load({
 	id: "@dsh-external/dsh-clawd-bridge",
 	factory(require) {
-		// The browser cannot read Clawd's runtime port; try the five legacy ports.
+		// The browser cannot read Orcamon's runtime port; try the five legacy ports.
 		const PORTS = [23333, 23334, 23335, 23336, 23337];
 		// This read-only route grants the desktop page permission to subscribe.
 		const STREAM_PATH = "/dsh/focus-stream";
-		// Clawd writes headers immediately; two seconds is ample on loopback.
+		// Orcamon writes headers immediately; two seconds is ample on loopback.
 		const PROBE_TIMEOUT_MS = 2000;
 		// A dropped stream should recover promptly, including after a port change.
 		const RETRY_MS = 3000;
 		// If a click lands as 15s backoff starts, four ports accept but never respond,
-		// and Clawd is on the fifth: 15 + 4×2 + 2 = 25 seconds, below the 30s replay.
+		// and Orcamon is on the fifth: 15 + 4×2 + 2 = 25 seconds, below the 30s replay.
 		// This connection budget excludes the DSH page's own loading time.
 		const RETRY_MAX_MS = 15000;
 		// Bound a cold-start wait so an unavailable list cannot navigate much later.
@@ -65,7 +65,7 @@ window.__ModuleLoader__.load({
 
 				const openWhenListReady = (sessionId) => {
 					// Only the latest click waits. Manual navigation while the list loads
-					// does not cancel it: this is the latest explicit intent from Clawd.
+					// does not cancel it: this is the latest explicit intent from Orcamon.
 					cancelWaiting();
 					const target = { sessionId, unsubscribe: undefined, timer: undefined };
 					waiting = target;
@@ -133,7 +133,7 @@ window.__ModuleLoader__.load({
 					}
 					stream = undefined;
 					source.close();
-					// Clawd was just reachable, so reconnect in three seconds without backoff.
+					// Orcamon was just reachable, so reconnect in three seconds without backoff.
 					scheduleNextScan(RETRY_MS);
 				};
 

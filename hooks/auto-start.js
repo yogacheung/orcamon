@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd Desktop Pet — Auto-Start Script
+// Orcamon Desktop Pet — Auto-Start Script
 // Registered as a SessionStart hook BEFORE clawd-hook.js.
 // Checks if the Electron app is running; if not, launches it detached.
 // Uses shared server discovery helpers and should exit quickly in normal cases.
@@ -95,9 +95,9 @@ function resolveAppImageExecutable(hooksDir, options = {}) {
     );
   } catch {}
   // APPIMAGE/APPDIR belong to the running AppImage process, not arbitrary
-  // source shells: a deb/source Clawd launched from another AppImage's shell
+  // source shells: a deb/source Orcamon launched from another AppImage's shell
   // inherits both. Only trust the environment fallback while executing from
-  // this process's own APPDIR-owned asar tree (real Clawd AppImage with no
+  // this process's own APPDIR-owned asar tree (real Orcamon AppImage with no
   // materialized marker). A foreign APPDIR must never make us spawn an
   // unrelated executable.
   if (hooksDir.includes("app.asar")) {
@@ -156,7 +156,7 @@ function main(deps = {}) {
   const env = deps.env || process.env;
   const exit = deps.exit || ((code) => process.exit(code));
   // Grok scans Claude settings by default. SessionStart would otherwise cold-
-  // launch Clawd through the Claude auto-start hook even when Grok is not
+  // launch Orcamon through the Claude auto-start hook even when Grok is not
   // enabled in Settings. Emit the host-required passive stdout and exit
   // without discovering a port or launching anything.
   if (isGrokCompatibilityHookEnv(env)) {

@@ -59,10 +59,10 @@ header() { echo -e "\n${BOLD}${CYAN}[$1]${RESET} $2"; }
 header "0" "Pre-flight checks"
 
 if [ -z "$PORT" ]; then
-  fail "Clawd not found on ports 23333-23337. Start the app first: npm start"
+  fail "Orcamon not found on ports 23333-23337. Start the app first: npm start"
   exit 1
 fi
-pass "Clawd HTTP server is reachable on port $PORT"
+pass "Orcamon HTTP server is reachable on port $PORT"
 
 if [ "$(uname)" != "Darwin" ]; then
   fail "This script is for macOS only"
@@ -143,7 +143,7 @@ ACCESSIBILITY=$(osascript -e 'tell application "System Events" to return name of
 if echo "$ACCESSIBILITY" | grep -qi "not allowed\|assistive\|1002"; then
   fail "Accessibility permission NOT granted"
   info "Go to: System Settings → Privacy & Security → Accessibility"
-  info "Add your terminal app (or Clawd) to the allowed list"
+  info "Add your terminal app (or Orcamon) to the allowed list"
 else
   pass "Accessibility permission OK (frontmost app: $ACCESSIBILITY)"
 fi
@@ -157,7 +157,7 @@ curl -s -X POST "$BASE/state" \
   -d '{"state":"working","session_id":"focus-test","event":"PreToolUse","source_pid":'"$TERM_PID"',"cwd":"'"$(pwd)"'"}' > /dev/null
 
 echo ""
-echo -e "  ${YELLOW}>>> In 3 seconds, Clawd will try to focus THIS terminal <<<${RESET}"
+echo -e "  ${YELLOW}>>> In 3 seconds, Orcamon will try to focus THIS terminal <<<${RESET}"
 echo -e "  ${YELLOW}>>> Switch to another window NOW to verify it works    <<<${RESET}"
 sleep 3
 

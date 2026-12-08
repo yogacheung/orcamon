@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clawd — Kiro CLI hook (stdin JSON with hook_event_name; exit code gating)
+// Orcamon — Kiro CLI hook (stdin JSON with hook_event_name; exit code gating)
 // Registered in ~/.kiro/agents/clawd.json by hooks/kiro-install.js
 
 const {
@@ -16,7 +16,7 @@ const {
   processAlive,
 } = require("./shared-process");
 
-// Kiro CLI hook event → { state, event } for the Clawd state machine
+// Kiro CLI hook event → { state, event } for the Orcamon state machine
 const HOOK_MAP = {
   agentSpawn:       { state: "idle",      event: "agentSpawn" },
   userPromptSubmit: { state: "thinking",  event: "userPromptSubmit" },

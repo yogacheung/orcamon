@@ -2,7 +2,7 @@
 
 // ── KDE Plasma 6: load scripts into KWin over D-Bus ──
 //
-// KWin runs scripts inside the compositor, which is how Clawd reaches things a
+// KWin runs scripts inside the compositor, which is how Orcamon reaches things a
 // Wayland client cannot: raising another app's window (#1001, src/focus.js) and
 // the global cursor position (#1410, src/linux-kwin-cursor.js). Both go
 // through `gdbus call` so no D-Bus binding is needed.

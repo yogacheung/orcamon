@@ -7,12 +7,12 @@ example the bottom-right quarter of the screen, or a strip above the dock.
 ## Choose an area in Settings
 
 Open **Settings → Pet → Movement & position → When idle → Free roam**,
-then choose **Activity area → Choose area…**. Clawd opens an overlay
+then choose **Activity area → Choose area…**. Orcamon opens an overlay
 on the display where the pet currently sits. Drag a rectangle and confirm it;
-the change applies without restarting Clawd.
+the change applies without restarting Orcamon.
 
 The picker verifies that the entire pet window fits inside the selected
-rectangle on the current display. On a multi-display setup, Clawd stores the
+rectangle on the current display. On a multi-display setup, Orcamon stores the
 rectangle as proportions and applies the same proportions to each display's
 work area. Display shapes and proportional pet scaling can differ, so a very
 narrow area that works on one display may pause roaming on another until the
