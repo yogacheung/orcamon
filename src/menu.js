@@ -643,16 +643,45 @@ module.exports = function initMenu(ctx) {
         click: () => ctx.openSettingsWindow({ tab: "recap" }),
       },
       (() => {
-        const useGemini = typeof ctx.isGeminiSessionPrimary === "function" && ctx.isGeminiSessionPrimary();
+        const useIdeWindow = typeof ctx.isGeminiSessionPrimary === "function" && ctx.isGeminiSessionPrimary();
+        if (useIdeWindow) {
+          return {
+            label: t("newIdeWindow"),
+            submenu: [
+              {
+                label: t("newSessionSelectFolder"),
+                click: () => {
+                  if (typeof ctx.newIdeWindowWithFolder === "function") {
+                    ctx.newIdeWindowWithFolder(t);
+                  }
+                },
+              },
+              {
+                label: t("newSessionHomeDir"),
+                click: () => {
+                  if (typeof ctx.newIdeWindowInHomeDir === "function") {
+                    ctx.newIdeWindowInHomeDir();
+                  }
+                },
+              },
+              {
+                label: t("newIdeWindowEmpty"),
+                click: () => {
+                  if (typeof ctx.newIdeWindowEmpty === "function") {
+                    ctx.newIdeWindowEmpty();
+                  }
+                },
+              },
+            ],
+          };
+        }
         return {
-          label: useGemini ? "New Gemini Session" : t("newSession"),
+          label: t("newSession"),
           submenu: [
             {
               label: t("newSessionSelectFolder"),
               click: () => {
-                if (useGemini && typeof ctx.newGeminiSessionWithFolder === "function") {
-                  ctx.newGeminiSessionWithFolder(t);
-                } else if (typeof ctx.newSessionWithFolder === "function") {
+                if (typeof ctx.newSessionWithFolder === "function") {
                   ctx.newSessionWithFolder(t);
                 }
               },
@@ -660,9 +689,7 @@ module.exports = function initMenu(ctx) {
             {
               label: t("newSessionHomeDir"),
               click: () => {
-                if (useGemini && typeof ctx.newGeminiSessionInCurrentDir === "function") {
-                  ctx.newGeminiSessionInCurrentDir(t);
-                } else if (typeof ctx.newSessionInCurrentDir === "function") {
+                if (typeof ctx.newSessionInCurrentDir === "function") {
                   ctx.newSessionInCurrentDir(t);
                 }
               },

@@ -5070,19 +5070,23 @@ const _menuCtx = {
     } catch {}
     return false;
   },
-  newGeminiSessionWithFolder: async (t) => {
+  newIdeWindowWithFolder: async (t) => {
     const parent = win && !win.isDestroyed() ? win : null;
     const result = await electronDialog.showOpenDialog(parent, {
       title: t("selectFolder"),
       properties: ["openDirectory"],
     });
     if (result.canceled || !result.filePaths.length) return;
-    const { launchGeminiSession } = require("./gemini-session-launcher");
-    launchGeminiSession(result.filePaths[0]);
+    const { launchNewIdeWindow } = require("./ide-window-launcher");
+    launchNewIdeWindow(result.filePaths[0]);
   },
-  newGeminiSessionInCurrentDir: async () => {
-    const { launchGeminiSession } = require("./gemini-session-launcher");
-    launchGeminiSession(require("os").homedir());
+  newIdeWindowInHomeDir: async () => {
+    const { launchNewIdeWindow } = require("./ide-window-launcher");
+    launchNewIdeWindow(require("os").homedir());
+  },
+  newIdeWindowEmpty: async () => {
+    const { launchNewIdeWindow } = require("./ide-window-launcher");
+    launchNewIdeWindow(null);
   },
   launchClaudeSession: (mode, cwd, sessionId) => launchClaudeSession(mode, cwd, sessionId),
   newSessionWithFolder: async (t) => {
