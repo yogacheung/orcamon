@@ -11,6 +11,7 @@
     "permissionAutomationAutoToolsWarningDismissed",
     "permissionAutomationUnattendedWarningDismissed",
     "destructiveActionReminder",
+    "antigravityPermissionBubble",
   ]);
   const PERMISSION_AUTOMATION_OPTIONS = [
     { id: "off", labelKey: "permissionAutomationOff" },
@@ -271,6 +272,11 @@
   }
 
   function renderLocalBody(parent) {
+    const antigravityBubbleRow = helpers.buildSwitchRow({
+      key: "antigravityPermissionBubble",
+      labelKey: "rowAntigravityPermissionBubble",
+      descKey: "rowAntigravityPermissionBubbleDesc",
+    });
     const destructiveRow = helpers.buildSwitchRow({
       key: "destructiveActionReminder",
       labelKey: "rowDestructiveActionReminder",
@@ -280,6 +286,7 @@
     helpers.attachDescriptionDisclosure(destructiveRow, { includeExtra: true });
     parent.appendChild(helpers.buildSection(t("sectionPermissionLocal"), [
       buildPermissionAutomationRow(),
+      antigravityBubbleRow,
       destructiveRow,
     ]));
 

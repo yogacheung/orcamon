@@ -151,6 +151,84 @@ const openAtLogin = {
   },
 };
 
+const autoStartOnIdeOpen = {
+  validate: requireBoolean("autoStartOnIdeOpen"),
+  effect(value, deps) {
+    if (!deps || typeof deps.setAutoStartOnIdeOpen !== "function") {
+      return {
+        status: "error",
+        message: "autoStartOnIdeOpen effect requires setAutoStartOnIdeOpen dep",
+      };
+    }
+    try {
+      deps.setAutoStartOnIdeOpen(value);
+      return { status: "ok" };
+    } catch (err) {
+      return {
+        status: "error",
+        message: `autoStartOnIdeOpen: ${err && err.message}`,
+      };
+    }
+  },
+};
+
+const antigravityPermissionBubble = {
+  validate: requireBoolean("antigravityPermissionBubble"),
+  effect(value, deps) {
+    if (!deps || typeof deps.setAntigravityPermissionBubble !== "function") {
+      return { status: "ok" };
+    }
+    try {
+      deps.setAntigravityPermissionBubble(value);
+      return { status: "ok" };
+    } catch (err) {
+      return {
+        status: "error",
+        message: `antigravityPermissionBubble: ${err && err.message}`,
+      };
+    }
+  },
+};
+
+const autoStartOnIdeOpen = {
+  validate: requireBoolean("autoStartOnIdeOpen"),
+  effect(value, deps) {
+    if (!deps || typeof deps.setAutoStartOnIdeOpen !== "function") {
+      return {
+        status: "error",
+        message: "autoStartOnIdeOpen effect requires setAutoStartOnIdeOpen dep",
+      };
+    }
+    try {
+      deps.setAutoStartOnIdeOpen(value);
+      return { status: "ok" };
+    } catch (err) {
+      return {
+        status: "error",
+        message: `autoStartOnIdeOpen: ${err && err.message}`,
+      };
+    }
+  },
+};
+
+const antigravityPermissionBubble = {
+  validate: requireBoolean("antigravityPermissionBubble"),
+  effect(value, deps) {
+    if (!deps || typeof deps.setAntigravityPermissionBubble !== "function") {
+      return { status: "ok" };
+    }
+    try {
+      deps.setAntigravityPermissionBubble(value);
+      return { status: "ok" };
+    } catch (err) {
+      return {
+        status: "error",
+        message: `antigravityPermissionBubble: ${err && err.message}`,
+      };
+    }
+  },
+};
+
 async function installHooks(_payload, deps) {
   if (!deps || typeof deps.syncClaudeHooksNow !== "function") {
     return {
@@ -283,6 +361,10 @@ module.exports = {
   installHooks,
   manageClaudeHooksAutomatically,
   openAtLogin,
+  autoStartOnIdeOpen,
+  antigravityPermissionBubble,
+  autoStartOnIdeOpen,
+  antigravityPermissionBubble,
   repairLocalServer,
   restartClawd,
   uninstallHooks,

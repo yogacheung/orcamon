@@ -137,6 +137,8 @@ const {
   setWideHitboxOverride,
 } = require("./settings-actions-theme-overrides");
 const {
+  autoStartOnIdeOpen,
+  antigravityPermissionBubble,
   autoStartWithClaude,
   autoStartWithCodex,
   createRepairDoctorIssue,
@@ -671,12 +673,15 @@ const updateRegistry = {
   autoStartWithCodex,
   manageClaudeHooksAutomatically,
   openAtLogin,
+  autoStartOnIdeOpen,
+  antigravityPermissionBubble,
 
   // openAtLoginHydrated is set exactly once by hydrateSystemBackedSettings()
   //   on first run after the openAtLogin field is added. Pure validator —
   //   no effect. After hydration prefs becomes the source of truth and the
   //   user-visible toggle goes through the openAtLogin gate above.
   openAtLoginHydrated: requireBoolean("openAtLoginHydrated"),
+  autoStartOnIdeOpenHydrated: requireBoolean("autoStartOnIdeOpenHydrated"),
 
   // ── macOS visibility (cross-field validation) ──
   showTray(value, { snapshot }) {

@@ -12,6 +12,7 @@
     "showTray",
     "showDock",
     "openAtLogin",
+    "autoStartOnIdeOpen",
     "disableHardwareAcceleration",
   ]);
 
@@ -504,6 +505,11 @@
         key: "openAtLogin",
         labelKey: "rowOpenAtLogin",
         descKey: "rowOpenAtLoginDesc",
+      }),
+      helpers.buildSwitchRow({
+        key: "autoStartOnIdeOpen",
+        labelKey: "rowAutoStartOnIdeOpen",
+        descKey: "rowAutoStartOnIdeOpenDesc",
       }),
       ...buildMacAppPresenceRows(),
       helpers.buildSwitchRow({

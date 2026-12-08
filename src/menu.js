@@ -370,6 +370,18 @@ module.exports = function initMenu(ctx) {
       checked: ctx.openAtLogin,
       click: (menuItem) => { ctx.openAtLogin = menuItem.checked; },
     });
+    systemGroup.push({
+      label: t("autoStartOnIdeOpen"),
+      type: "checkbox",
+      checked: !!ctx.autoStartOnIdeOpen,
+      click: (menuItem) => { ctx.autoStartOnIdeOpen = menuItem.checked; },
+    });
+    systemGroup.push({
+      label: t("autoStartOnIdeOpen"),
+      type: "checkbox",
+      checked: !!ctx.autoStartOnIdeOpen,
+      click: (menuItem) => { ctx.autoStartOnIdeOpen = menuItem.checked; },
+    });
 
     const appGroup = [
       {

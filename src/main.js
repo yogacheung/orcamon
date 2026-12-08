@@ -590,6 +590,14 @@ const _settingsController = createSettingsController({
     startClaudeSettingsWatcher: () => _server.startClaudeSettingsWatcher(),
     stopClaudeSettingsWatcher: () => _server.stopClaudeSettingsWatcher(),
     setOpenAtLogin: _writeSystemOpenAtLogin,
+    setAutoStartOnIdeOpen: (enabled) => {
+      const { setIdeAutostartEnabled } = require("./ide-autostart");
+      setIdeAutostartEnabled(!!enabled);
+    },
+    setAntigravityPermissionBubble: (enabled) => {
+      const { setAntigravityPermissionHookEnabled } = require("./antigravity-permission-hook");
+      setAntigravityPermissionHookEnabled(!!enabled);
+    },
     startMonitorForAgent: (id, intent) => agentRuntime && agentRuntime.startMonitorForAgent(id, intent),
     stopMonitorForAgent: (id) => agentRuntime && agentRuntime.stopMonitorForAgent(id),
     syncIntegrationForAgent: (id, options) =>
@@ -797,19 +805,44 @@ function getDashboardI18nPayload() {
 // only stable after the app is ready. MUST run before createWindow() so the
 // first menu render reads the hydrated value.
 function hydrateSystemBackedSettings() {
-  if (_settingsController.get("openAtLoginHydrated")) return;
-  let systemValue = false;
-  try {
-    systemValue = !!_readSystemOpenAtLogin();
-  } catch (err) {
-    console.warn("Orcamon: failed to read system openAtLogin during hydration:", err && err.message);
+  if (!_settingsController.get("openAtLoginHydrated")) {
+    let systemValue = false;
+    try {
+      systemValue = !!_readSystemOpenAtLogin();
+    } catch (err) {
+      console.warn("Orcamon: failed to read system openAtLogin during hydration:", err && err.message);
+    }
+    const result = _settingsController.hydrate({
+      openAtLogin: systemValue,
+      openAtLoginHydrated: true,
+    });
+    if (result && result.status === "error") {
+      console.warn("Orcamon: openAtLogin hydration failed:", result.message);
+    }
   }
-  const result = _settingsController.hydrate({
-    openAtLogin: systemValue,
-    openAtLoginHydrated: true,
-  });
-  if (result && result.status === "error") {
-    console.warn("Orcamon: openAtLogin hydration failed:", result.message);
+  if (!_settingsController.get("autoStartOnIdeOpenHydrated")) {
+    let ideAutostart = false;
+    try {
+      const { isIdeAutostartInstalled } = require("./ide-autostart");
+      ideAutostart = !!isIdeAutostartInstalled();
+    } catch (err) {
+      console.warn("Orcamon: failed to read IDE autostart during hydration:", err && err.message);
+    }
+    const res = _settingsController.hydrate({
+      autoStartOnIdeOpen: ideAutostart,
+      autoStartOnIdeOpenHydrated: true,
+    });
+    if (res && res.status === "error") {
+      console.warn("Orcamon: autoStartOnIdeOpen hydration failed:", res.message);
+    }
+  }
+  try {
+    if (_settingsController.get("antigravityPermissionBubble") === true) {
+      const { setAntigravityPermissionHookEnabled } = require("./antigravity-permission-hook");
+      setAntigravityPermissionHookEnabled(true);
+    }
+  } catch (err) {
+    console.warn("Orcamon: antigravityPermissionBubble hook sync failed:", err && err.message);
   }
 }
 
@@ -1430,6 +1463,7 @@ let showDock = _settingsController.get("showDock");
 let manageClaudeHooksAutomatically = _settingsController.get("manageClaudeHooksAutomatically");
 let autoStartWithClaude = _settingsController.get("autoStartWithClaude");
 let openAtLogin = _settingsController.get("openAtLogin");
+let autoStartOnIdeOpen = _settingsController.get("autoStartOnIdeOpen");
 let bubbleFollowPet = _settingsController.get("bubbleFollowPet");
 let bubbleFollowPreference = _settingsController.get("bubbleFollowPreference");
 let bubbleFixedCorner = _settingsController.get("bubbleFixedCorner");
@@ -3414,6 +3448,8 @@ const _serverCtx = {
   isCodexNativeNotificationSoundEnabled: () => _runtimeAgentGate.isCodexNativeNotificationSoundEnabled(),
   getCodexPermissionMode: () => _runtimeAgentGate.getCodexPermissionMode(),
   isCodexPermissionInterceptEnabled: () => _runtimeAgentGate.isCodexPermissionInterceptEnabled(),
+  isAntigravityPermissionBubbleEnabled: () =>
+    _settingsController.get("antigravityPermissionBubble") === true,
   codexSubagentClassifier: agentRuntime.getCodexSubagentClassifier(),
   setState,
   updateSession: agentRuntime.updateSessionFromServer,
@@ -4942,6 +4978,8 @@ const _menuCtx = {
   set autoStartWithClaude(v) { _settingsController.applyUpdate("autoStartWithClaude", v); },
   get openAtLogin() { return openAtLogin; },
   set openAtLogin(v) { _settingsController.applyUpdate("openAtLogin", v); },
+  get autoStartOnIdeOpen() { return autoStartOnIdeOpen; },
+  set autoStartOnIdeOpen(v) { _settingsController.applyUpdate("autoStartOnIdeOpen", v); },
   get bubbleFollowPet() { return bubbleFollowPet; },
   set bubbleFollowPet(v) { _settingsController.applyUpdate("bubbleFollowPet", v); },
   get hideBubbles() { return getAllBubblesHidden(); },
@@ -5153,6 +5191,7 @@ const SETTINGS_MIRROR_SETTERS = {
   lang: (v) => { lang = v; }, size: (v) => { currentSize = v; resetKeepSizeFrozen(); }, showTray: (v) => { showTray = v; },
   showDock: (v) => { showDock = v; if (macHideController) macHideController.noteManualChange(); }, manageClaudeHooksAutomatically: (v) => { manageClaudeHooksAutomatically = v; },
   autoStartWithClaude: (v) => { autoStartWithClaude = v; }, openAtLogin: (v) => { openAtLogin = v; },
+  autoStartOnIdeOpen: (v) => { autoStartOnIdeOpen = v; },
   bubbleFollowPet: (v) => { bubbleFollowPet = v; },
   bubbleFollowPreference: (v) => { bubbleFollowPreference = v; },
   bubbleFixedCorner: (v) => { bubbleFixedCorner = v; },

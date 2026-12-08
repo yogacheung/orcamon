@@ -188,6 +188,10 @@ const SCHEMA = {
   // would see prefs report `false` and have it written back to the system.
   openAtLogin: { type: "boolean", default: false },
   openAtLoginHydrated: { type: "boolean", default: false },
+  autoStartOnIdeOpen: { type: "boolean", default: false },
+  autoStartOnIdeOpenHydrated: { type: "boolean", default: false },
+  autoStartOnIdeOpen: { type: "boolean", default: false },
+  autoStartOnIdeOpenHydrated: { type: "boolean", default: false },
   bubbleFollowPet: { type: "boolean", default: false },
   bubbleFollowPreference: { type: "string", default: "auto", enum: ["auto", "left", "right"] },
   bubbleFixedCorner: {
@@ -271,6 +275,8 @@ const SCHEMA = {
   },
   hideBubbles: { type: "boolean", default: false },
   permissionBubblesEnabled: { type: "boolean", default: true },
+  antigravityPermissionBubble: { type: "boolean", default: true },
+  antigravityPermissionBubble: { type: "boolean", default: true },
   // Global permission automation keeps the user's safe startup preference.
   // `off` and `auto-tools` survive relaunches; `unattended` is a runtime-only
   // elevation that validate() always downgrades to `auto-tools` for disk/load.
