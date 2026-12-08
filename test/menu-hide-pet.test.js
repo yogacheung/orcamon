@@ -507,7 +507,7 @@ describe("meeting mode menu items (#1382)", () => {
       item.submenu[1].click();
     }
     assert.deepStrictEqual(started, [60, 60]);
-    assert.strictEqual(tray.tooltip, "Clawd Desktop Pet");
+    assert.strictEqual(tray.tooltip, "Orcamon Desktop Pet");
   });
 
   it("while active, shows a single End item with the end time and sets the tray tooltip", () => {
@@ -527,7 +527,7 @@ describe("meeting mode menu items (#1382)", () => {
     assert.ok(!tray.template.some((entry) => entry.label === "Meeting Mode"));
     item.click();
     assert.strictEqual(ended, 1);
-    assert.match(tray.tooltip, /^Clawd: meeting mode until .*(2:30|14:30)/);
+    assert.match(tray.tooltip, /^Orcamon: meeting mode until .*(2:30|14:30)/);
   });
 
   it("is disabled when the runtime does not provide meeting mode", () => {

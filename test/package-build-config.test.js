@@ -126,8 +126,9 @@ describe("package build config", () => {
       for (const testFile of [
         "test/mac-dock-icon-runtime.test.js",
         "test/mac-dock-visibility.test.js",
-        "test/mac-tray-icon-assets.test.js",
-        "test/main-mac-dock-icon.test.js",
+        "test/orcamon-theme.test.js",
+        "test/character-builder.test.js",
+        "test/security-guards.test.js",
         "test/menu-hide-pet.test.js",
         "test/tray-flash-icon.test.js",
       ]) {

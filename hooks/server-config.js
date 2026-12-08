@@ -4,6 +4,7 @@ const os = require("os");
 const path = require("path");
 
 const CLAWD_SERVER_ID = "orcamon";
+const ACCEPTED_SERVER_IDS = new Set([CLAWD_SERVER_ID, "clawd-on-desk"]);
 const CLAWD_SERVER_HEADER = "x-clawd-server";
 const DEFAULT_SERVER_PORT = 23333;
 const SERVER_PORT_COUNT = 5;
@@ -640,11 +641,11 @@ function readHeader(res, headerName) {
 }
 
 function isClawdResponse(res, body) {
-  if (readHeader(res, CLAWD_SERVER_HEADER) === CLAWD_SERVER_ID) return true;
+  if (ACCEPTED_SERVER_IDS.has(readHeader(res, CLAWD_SERVER_HEADER))) return true;
   if (!body) return false;
   try {
     const data = JSON.parse(body);
-    return data && data.app === CLAWD_SERVER_ID;
+    return !!(data && ACCEPTED_SERVER_IDS.has(data.app));
   } catch {
     return false;
   }
@@ -783,7 +784,7 @@ function postStateToPort(port, payload, timeoutMs, callback, options = {}) {
       timeout: timeoutMs,
     },
     (res) => {
-      if (readHeader(res, CLAWD_SERVER_HEADER) === CLAWD_SERVER_ID) {
+      if (ACCEPTED_SERVER_IDS.has(readHeader(res, CLAWD_SERVER_HEADER))) {
         res.resume();
         callback(true, port);
         return;
@@ -922,7 +923,7 @@ function postPermissionToPort(port, payload, timeoutMs, callback, options = {}) 
         if (responseBody.length < 262144) responseBody += chunk;
       });
       res.on("end", () => {
-        finish(readHeader(res, CLAWD_SERVER_HEADER) === CLAWD_SERVER_ID, responseBody, res.statusCode || 0);
+        finish(ACCEPTED_SERVER_IDS.has(readHeader(res, CLAWD_SERVER_HEADER)), responseBody, res.statusCode || 0);
       });
     }
   );

@@ -739,7 +739,7 @@ describe("Codex official hook installer", () => {
       "no-op re-install must NOT print the reminder line");
     // Confirm summary lines DO still emit (this is the contract — keep
     // CLI feedback for users who want to verify the install state).
-    assert.match(joined, /Clawd .* hooks/, "summary header should still print");
+    assert.match(joined, /Orcamon .* hooks/, "summary header should still print");
     assert.match(joined, /Added: 0/, "Added/updated/skipped count should still print");
   });
 });

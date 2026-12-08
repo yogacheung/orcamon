@@ -4144,7 +4144,7 @@ it("issue #1316: Windows remote CLI preserves statusLine and removes only Clawd 
   assert.ok(hooks.some((hook) => JSON.stringify(hook) === JSON.stringify(thirdParty)));
   assert.strictEqual(hooks.filter((hook) => claudeHookHasMarker(hook, "auto-start.js")).length, 0);
   assert.deepStrictEqual(getManagedStateHookEntries(settings, "Stop")[0].args, [getClaudeHookScriptPath(), "Stop", "--clawd-ssh-remote"]);
-  assert.match(result.stdout, /Removed Clawd auto-start hooks for Windows remote mode/);
+  assert.match(result.stdout, /Removed Orcamon auto-start hooks for Windows remote mode/);
 });
 
 it("issue #1316: POSIX remote CLI preserves existing auto-start and third-party siblings", () => {
