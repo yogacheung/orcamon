@@ -5039,42 +5039,12 @@ const _menuCtx = {
       properties: ["openDirectory"],
     });
     if (result.canceled || !result.filePaths.length) return;
-    const folder = result.filePaths[0];
-    if (process.platform === "darwin") {
-      const escaped = folder.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-      const { execFile } = require("child_process");
-      execFile(
-        "osascript",
-        [
-          "-e",
-          `tell application "Terminal" to do script "cd " & quoted form of "${escaped}" & " && (command -v gemini >/dev/null 2>&1 && gemini || agy)"`,
-          "-e",
-          'tell application "Terminal" to activate',
-        ],
-        (err) => {
-          if (err) console.warn("Orcamon: failed to launch Gemini session:", err.message);
-        }
-      );
-    }
+    const { launchGeminiSession } = require("./gemini-session-launcher");
+    launchGeminiSession(result.filePaths[0]);
   },
   newGeminiSessionInCurrentDir: async () => {
-    const folder = require("os").homedir();
-    if (process.platform === "darwin") {
-      const escaped = folder.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-      const { execFile } = require("child_process");
-      execFile(
-        "osascript",
-        [
-          "-e",
-          `tell application "Terminal" to do script "cd " & quoted form of "${escaped}" & " && (command -v gemini >/dev/null 2>&1 && gemini || agy)"`,
-          "-e",
-          'tell application "Terminal" to activate',
-        ],
-        (err) => {
-          if (err) console.warn("Orcamon: failed to launch Gemini session:", err.message);
-        }
-      );
-    }
+    const { launchGeminiSession } = require("./gemini-session-launcher");
+    launchGeminiSession(require("os").homedir());
   },
   launchClaudeSession: (mode, cwd, sessionId) => launchClaudeSession(mode, cwd, sessionId),
   newSessionWithFolder: async (t) => {
