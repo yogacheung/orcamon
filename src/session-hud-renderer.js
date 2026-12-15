@@ -535,8 +535,124 @@ function createPinButton(pinned) {
   return btn;
 }
 
+function extractUsageLimitsSummary(currentSnapshot) {
+  if (!currentSnapshot || typeof currentSnapshot !== "object") return null;
+  const showQuota = currentSnapshot.hudShowQuota !== false;
+  const showContext = currentSnapshot.hudShowContextUsage !== false;
+  const displayMode = currentSnapshot.quotaRingDisplayMode === "remaining" ? "remaining" : "used";
+
+  if (showQuota && Array.isArray(currentSnapshot.accountQuota) && currentSnapshot.accountQuota.length > 0) {
+    const providerSpecs = [
+      {
+        key: "antigravityQuota",
+        label: "Antigravity",
+        shortFields: ["geminiFiveHour", "thirdPartyFiveHour"],
+        longFields: ["geminiWeekly", "thirdPartyWeekly"],
+      },
+      { key: "claudeQuota", label: "Claude", shortFields: ["claudeFiveHour"], longFields: ["claudeWeekly"] },
+      { key: "codexQuota", label: "Codex", shortFields: ["codexFiveHour"], longFields: ["codexWeekly"] },
+      { key: "kimiQuota", label: "Kimi", shortFields: ["kimiFiveHour"], longFields: ["kimiWeekly"] },
+    ];
+    const pickBucket = (source, fields) => {
+      let best = null;
+      for (const f of fields) {
+        const b = source && source[f];
+        if (b && Number.isFinite(Number(b.usedPercent))) {
+          if (!best || Number(b.usedPercent) > Number(best.usedPercent)) best = b;
+        }
+      }
+      return best;
+    };
+    const formatPct = (bucket) => {
+      const used = Math.max(0, Math.min(100, Math.round(Number(bucket.usedPercent))));
+      return displayMode === "remaining" ? `${100 - used}% left` : `${used}%`;
+    };
+
+    for (const source of currentSnapshot.accountQuota) {
+      for (const spec of providerSpecs) {
+        if (!source || !source[spec.key]) continue;
+        const shortB = pickBucket(source, spec.shortFields);
+        const longB = pickBucket(source, spec.longFields);
+        if (!shortB && !longB) continue;
+        const parts = [];
+        let maxUsed = 0;
+        if (shortB) {
+          parts.push(`5h ${formatPct(shortB)}`);
+          maxUsed = Math.max(maxUsed, Number(shortB.usedPercent) || 0);
+        }
+        if (longB) {
+          parts.push(`7d ${formatPct(longB)}`);
+          maxUsed = Math.max(maxUsed, Number(longB.usedPercent) || 0);
+        }
+        return {
+          badge: spec.label,
+          text: parts.join(" · "),
+          percent: Math.max(0, Math.min(100, Math.round(maxUsed))),
+          title: `${spec.label} Usage & Limits: ${parts.join(" · ")}`,
+        };
+      }
+    }
+  }
+
+  if (showContext) {
+    const sessions = orderedHudSessions(currentSnapshot);
+    for (const session of sessions) {
+      const usage = session && session.contextUsage;
+      if (usage && Number.isFinite(Number(usage.percent))) {
+        const pct = Math.max(0, Math.min(100, Math.round(Number(usage.percent))));
+        const usedStr = formatTokenCount(usage.usedTokens);
+        const totalStr = formatTokenCount(usage.totalTokens);
+        const tokens = usedStr && totalStr ? ` (${usedStr}/${totalStr})` : "";
+        return {
+          badge: "Usage",
+          text: `Context ${pct}%${tokens}`,
+          percent: pct,
+          title: `Context window usage: ${pct}%${tokens}`,
+        };
+      }
+    }
+  }
+
+  return null;
+}
+
+function createUsageLimitsRow(summary) {
+  const row = document.createElement("div");
+  row.className = "row row-usage-limits";
+  row.title = summary.title;
+
+  const left = document.createElement("div");
+  left.className = "usage-limits-left";
+
+  const badge = document.createElement("span");
+  badge.className = "usage-limits-badge";
+  badge.textContent = summary.badge;
+  left.appendChild(badge);
+
+  const text = document.createElement("span");
+  text.className = "usage-limits-text";
+  text.textContent = summary.text;
+  left.appendChild(text);
+
+  const track = document.createElement("div");
+  track.className = "usage-limits-bar-track";
+  const fill = document.createElement("div");
+  const sev = summary.percent >= 90 ? " sev-crit" : (summary.percent >= 75 ? " sev-warn" : "");
+  fill.className = `usage-limits-bar-fill${sev}`;
+  fill.style.width = `${Math.max(4, Math.min(100, summary.percent))}%`;
+  track.appendChild(fill);
+
+  row.appendChild(left);
+  row.appendChild(track);
+  row.addEventListener("click", () => {
+    window.sessionHudAPI.openDashboard();
+  });
+  return row;
+}
+
 function render() {
   const sessions = orderedHudSessions(snapshot);
+  const usageLimits = extractUsageLimitsSummary(snapshot);
   const currentIds = new Set(sessions.map((session) => session.id));
   for (const sessionId of pendingFolderSessions) {
     if (!currentIds.has(sessionId)) pendingFolderSessions.delete(sessionId);
@@ -549,9 +665,7 @@ function render() {
   updateUnread(sessions);
   hudEl.replaceChildren();
   hudEl.classList.add("has-pin");
-  // The HUD shows sessions only; account quota now lives in the pet-attached
-  // quota ring window (quota-ring.html).
-  if (!sessions.length) return;
+  if (!sessions.length && !usageLimits) return;
 
   const now = Date.now();
   const { expanded, folded } = splitHudLayout(sessions);
@@ -561,6 +675,9 @@ function render() {
   }
   if (folded.length > 0) {
     hudEl.appendChild(createFoldedRow(folded.length));
+  }
+  if (usageLimits) {
+    hudEl.appendChild(createUsageLimitsRow(usageLimits));
   }
 
   hudEl.appendChild(createPinButton(snapshot.hudPinned === true));

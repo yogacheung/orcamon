@@ -231,6 +231,12 @@ module.exports = function initMenu(ctx) {
     });
     ctx.tray = new Tray(icon);
     ctx.tray.setToolTip(TRAY_TOOLTIP);
+    // Keep the tray menu strictly in sync with live prefs (e.g. permissionAutomationMode
+    // changed from the pet context menu or Settings) every time the tray icon is clicked.
+    if (typeof ctx.tray.on === "function") {
+      ctx.tray.on("mouse-down", () => buildTrayMenu());
+      ctx.tray.on("right-click", () => buildTrayMenu());
+    }
     buildTrayMenu();
   }
 
@@ -369,12 +375,6 @@ module.exports = function initMenu(ctx) {
       // checkbox updates without explicit buildTrayMenu/buildContextMenu().
       checked: ctx.openAtLogin,
       click: (menuItem) => { ctx.openAtLogin = menuItem.checked; },
-    });
-    systemGroup.push({
-      label: t("autoStartOnIdeOpen"),
-      type: "checkbox",
-      checked: !!ctx.autoStartOnIdeOpen,
-      click: (menuItem) => { ctx.autoStartOnIdeOpen = menuItem.checked; },
     });
     systemGroup.push({
       label: t("autoStartOnIdeOpen"),

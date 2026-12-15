@@ -170,9 +170,40 @@ function getHudMaxExpandedRows(showStateLabels = true) {
   return showStateLabels === false ? HUD_MAX_EXPANDED_ROWS : HUD_MAX_EXPANDED_ROWS_LABELS;
 }
 
+function snapshotHasUsageLimitsRow(snapshot, options = {}) {
+  if (!snapshot || typeof snapshot !== "object") return false;
+  const showQuota = options.showQuota !== false;
+  const showContext = options.showContextUsage !== false;
+  if (showQuota && Array.isArray(snapshot.accountQuota) && snapshot.accountQuota.length > 0) {
+    const fields = [
+      "geminiFiveHour", "thirdPartyFiveHour", "geminiWeekly", "thirdPartyWeekly",
+      "claudeFiveHour", "claudeWeekly", "codexFiveHour", "codexWeekly",
+      "kimiFiveHour", "kimiWeekly",
+    ];
+    for (const source of snapshot.accountQuota) {
+      if (!source || typeof source !== "object") continue;
+      for (const f of fields) {
+        if (source[f] && Number.isFinite(Number(source[f].usedPercent))) return true;
+      }
+    }
+  }
+  if (showContext) {
+    const sessions = Array.isArray(snapshot.sessions) ? snapshot.sessions : [];
+    for (const s of sessions) {
+      if (isHudSession(s) && s.contextUsage && Number.isFinite(Number(s.contextUsage.percent))) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function computeHudLayout(snapshot, options = {}) {
   const sessions = (snapshot && Array.isArray(snapshot.sessions)) ? snapshot.sessions : [];
-  if (sessions.length === 0) return { expanded: [], folded: [], rowCount: 0 };
+  const hasUsageRow = snapshotHasUsageLimitsRow(snapshot, options);
+  if (sessions.length === 0) {
+    return { expanded: [], folded: [], hasUsageRow, rowCount: hasUsageRow ? 1 : 0 };
+  }
   const byId = new Map(sessions.map((s) => [s.id, s]));
   const orderedIds = (snapshot && Array.isArray(snapshot.orderedIds))
     ? snapshot.orderedIds
@@ -184,8 +215,8 @@ function computeHudLayout(snapshot, options = {}) {
   const maxExpandedRows = getHudMaxExpandedRows(options.showStateLabels);
   const expanded = visible.slice(0, maxExpandedRows);
   const folded = visible.slice(maxExpandedRows);
-  const rowCount = expanded.length + (folded.length > 0 ? 1 : 0);
-  return { expanded, folded, rowCount };
+  const rowCount = expanded.length + (folded.length > 0 ? 1 : 0) + (hasUsageRow ? 1 : 0);
+  return { expanded, folded, hasUsageRow, rowCount };
 }
 
 // A tagged fallback row renders "<label> · <tag>"; the HUD window needs extra
@@ -436,7 +467,11 @@ module.exports = function initSessionHud(ctx) {
       ? ctx.getNearestWorkArea(cx, cy)
       : { x: 0, y: 0, width: 1280, height: 800 };
     const hasTaggedFallback = layoutHasTaggedFallback(
-      computeHudLayout(snapshot, { showStateLabels: ctx.sessionHudShowStateLabels !== false })
+      computeHudLayout(snapshot, {
+      showStateLabels: ctx.sessionHudShowStateLabels !== false,
+      showQuota: ctx.sessionHudShowQuota !== false,
+      showContextUsage: ctx.sessionHudShowContextUsage !== false,
+    })
     );
     const width = getHudWidth(
       ctx.sessionHudShowElapsed !== false,
@@ -452,7 +487,11 @@ module.exports = function initSessionHud(ctx) {
     const hasSessions = snapshotHasVisibleSessions(snapshot);
     let contentBounds = null;
     if (hudEnabled && hasSessions) {
-      const layout = computeHudLayout(snapshot, { showStateLabels: ctx.sessionHudShowStateLabels !== false });
+      const layout = computeHudLayout(snapshot, {
+      showStateLabels: ctx.sessionHudShowStateLabels !== false,
+      showQuota: ctx.sessionHudShowQuota !== false,
+      showContextUsage: ctx.sessionHudShowContextUsage !== false,
+    });
       const height = computeHudHeight(layout.rowCount);
       const computed = computeSessionHudBounds({ hitRect, anchorRect, workArea, width, height, scale, widthScale });
       contentBounds = computed && computed.contentBounds;
@@ -661,6 +700,7 @@ module.exports = function initSessionHud(ctx) {
       hudShowElapsed: ctx.sessionHudShowElapsed !== false,
       hudShowContextUsage: ctx.sessionHudShowContextUsage !== false,
       hudShowQuota: ctx.sessionHudShowQuota !== false,
+      quotaRingDisplayMode: ctx.quotaRingDisplayMode === "remaining" ? "remaining" : "used",
       hudPinned: ctx.sessionHudPinned === true,
     });
   }
@@ -900,7 +940,11 @@ module.exports = function initSessionHud(ctx) {
     const workArea = typeof ctx.getNearestWorkArea === "function"
       ? ctx.getNearestWorkArea(cx, cy)
       : { x: 0, y: 0, width: 1280, height: 800 };
-    const layout = computeHudLayout(snapshot, { showStateLabels: ctx.sessionHudShowStateLabels !== false });
+    const layout = computeHudLayout(snapshot, {
+      showStateLabels: ctx.sessionHudShowStateLabels !== false,
+      showQuota: ctx.sessionHudShowQuota !== false,
+      showContextUsage: ctx.sessionHudShowContextUsage !== false,
+    });
     const height = computeHudHeight(layout.rowCount);
     const hasTaggedFallback = layoutHasTaggedFallback(layout);
     const width = getHudWidth(

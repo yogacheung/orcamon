@@ -114,6 +114,61 @@ body { padding: 2px 3px 8px; }
   cursor: default;
 }
 
+.row-usage-limits {
+  border-top: 1px solid var(--hud-border);
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.usage-limits-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.usage-limits-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #00b8d4;
+  white-space: nowrap;
+}
+
+.usage-limits-text {
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-limits-bar-track {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(128, 128, 140, 0.24);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.usage-limits-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #00d4ff;
+  transition: width 180ms ease;
+}
+
+.usage-limits-bar-fill.sev-warn {
+  background: #f59e0b;
+}
+
+.usage-limits-bar-fill.sev-crit {
+  background: #ef4444;
+}
+
 /* Plan progress is a bottom overlay, never a flex chip stealing title width.
    The parent row tooltip includes the localized full step count. */
 .plan-progress-track {

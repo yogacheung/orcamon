@@ -1401,7 +1401,9 @@ function handlePermissionPost(req, res, options) {
       // ── Antigravity CLI PreToolUse branch ──
       // When antigravityPermissionBubble is enabled (and bubbles are not
       // suppressed), show an Allow / Deny popup bubble via Orcamon and return
-      // the user's decision back to antigravity-hook.js. Otherwise fall back
+      // the user's decision back to antigravity-hook.js. Safe read-only/status
+      // tools and active auto-approve modes (`auto-tools` / `unattended`)
+      // auto-allow cleanly without interrupting the user. Otherwise fall back
       // to 204 no-decision so agy's native menu owns the prompt.
       if (agentId === "antigravity-cli") {
         const toolName = typeof data.tool_name === "string" && data.tool_name ? data.tool_name : "Unknown";
@@ -1427,15 +1429,63 @@ function handlePermissionPost(req, res, options) {
           return;
         }
 
+        const sendAntigravityAutoAllow = (reason) => {
+          recordRequestHookEvent.accepted();
+          ctx.permLog(`antigravity auto-allow (${reason}): tool=${toolName}`);
+          if (!res.writableEnded && !res.destroyed && !res.headersSent) {
+            res.writeHead(200, {
+              "Content-Type": "application/json",
+              [CLAWD_SERVER_HEADER]: CLAWD_SERVER_ID,
+            });
+            res.end(JSON.stringify({ decision: "allow", allowTool: true }));
+          }
+        };
+
+        const normalizedTool = toolName.toLowerCase();
+        const ANTIGRAVITY_SAFE_PASSTHROUGH_TOOLS = new Set([
+          "update_focus",
+          "update_steps",
+          "task_boundary",
+          "read_file",
+          "view_file",
+          "view_file_outline",
+          "view_code_item",
+          "list_dir",
+          "find_by_name",
+          "grep_search",
+          "search_web",
+          "read_url_content",
+          "list_plugin_accounts",
+          "search_marketplace",
+          "notify_user",
+        ]);
+        if (ANTIGRAVITY_SAFE_PASSTHROUGH_TOOLS.has(normalizedTool)) {
+          sendAntigravityAutoAllow("safe-readonly-tool");
+          return;
+        }
+
+        const rawInput = data.tool_input && typeof data.tool_input === "object" ? data.tool_input : {};
+        const permissionReminder = preparePermissionReminder(toolName, rawInput);
+        const effectiveMode = typeof ctx.getEffectivePermissionAutomationMode === "function"
+          ? ctx.getEffectivePermissionAutomationMode({ agentId: "antigravity-cli", sessionAutomationIdentity })
+          : "off";
+        const destructiveHold = typeof ctx.isDestructiveReminderEnabled === "function"
+          && ctx.isDestructiveReminderEnabled()
+          && permissionReminder
+          && permissionReminder.destructiveReminder
+          && permissionReminder.destructiveReminder.hold === true;
+        if ((effectiveMode === "auto-tools" || effectiveMode === "unattended") && !destructiveHold) {
+          sendAntigravityAutoAllow(`mode=${effectiveMode}`);
+          return;
+        }
+
         const interaction = classifyPermissionInteraction({
           agentId: "antigravity-cli",
           eventKind: "permission",
           toolName,
         });
-        const rawInput = data.tool_input && typeof data.tool_input === "object" ? data.tool_input : {};
         const toolInput = truncateDeep(rawInput);
         const permissionDetail = preparePermissionDetail(toolName, rawInput, { isAntigravity: true });
-        const permissionReminder = preparePermissionReminder(toolName, rawInput);
         const sessionIdentity = resolvePermissionSession(data.session_id, "antigravity:default");
         const sessionId = sessionIdentity.sessionId;
         const toolUseId = normalizeHookToolUseId(
