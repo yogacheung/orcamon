@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "name": "Arceus",
-  "author": "custom",
+  "author": "yogacheung",
   "version": "1.0.0",
-  "description": "Custom character theme generated from arceus.png",
+  "description": "Celestial white-and-gold mythical companion with radiant aura, flowing mane/tail, and orbiting Judgment orbs",
   "customization": {
     "petTint": true
   },
@@ -16,22 +16,36 @@
   "layout": {
     "contentBox": {
       "x": 24,
-      "y": 16,
+      "y": 14,
       "width": 218,
-      "height": 164
+      "height": 170
     },
     "centerX": 133,
-    "baselineY": 182,
-    "visibleHeightRatio": 0.42,
+    "baselineY": 184,
+    "visibleHeightRatio": 0.44,
     "baselineBottomRatio": 0.05
   },
   "eyeTracking": {
-    "enabled": false,
-    "states": []
+    "enabled": true,
+    "states": [
+      "idle"
+    ],
+    "eyeRatioX": 0.665,
+    "eyeRatioY": 0.3,
+    "maxOffset": 4.5,
+    "bodyScale": 0.32,
+    "shadowStretch": 0.14,
+    "shadowShift": 0.26,
+    "ids": {
+      "eyes": "eyes-js",
+      "body": "body-js",
+      "shadow": "shadow-js"
+    },
+    "shadowOrigin": "133px 184px"
   },
   "states": {
     "idle": [
-      "arceus-idle.apng"
+      "arceus-idle-follow.svg"
     ],
     "roam": [
       "arceus-roam.apng"
@@ -112,15 +126,15 @@
   "hitBoxes": {
     "default": {
       "x": 24,
-      "y": 18,
+      "y": 16,
       "w": 218,
-      "h": 164
+      "h": 168
     },
     "sleeping": {
       "x": 24,
-      "y": 34,
+      "y": 32,
       "w": 218,
-      "h": 148
+      "h": 152
     }
   },
   "sleepingHitboxFiles": [
@@ -149,7 +163,8 @@
   },
   "miniMode": {
     "supported": true,
-    "offsetRatio": 0.4,
+    "flipAssets": true,
+    "offsetRatio": 0.36,
     "states": {
       "mini-idle": [
         "arceus-mini-idle.apng"
@@ -190,10 +205,10 @@
       }
     },
     "hitBox": {
-      "x": 56,
-      "y": 56,
-      "w": 154,
-      "h": 132
+      "x": 86,
+      "y": 92,
+      "w": 94,
+      "h": 90
     }
   }
 }
