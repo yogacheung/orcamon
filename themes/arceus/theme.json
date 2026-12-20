@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "name": "Arceus",
+  "author": "custom",
+  "version": "1.0.0",
+  "description": "Custom character theme generated from arceus.png",
+  "customization": {
+    "petTint": true
+  },
+  "viewBox": {
+    "x": 0,
+    "y": 0,
+    "width": 266,
+    "height": 200
+  },
+  "layout": {
+    "contentBox": {
+      "x": 24,
+      "y": 16,
+      "width": 218,
+      "height": 164
+    },
+    "centerX": 133,
+    "baselineY": 182,
+    "visibleHeightRatio": 0.42,
+    "baselineBottomRatio": 0.05
+  },
+  "eyeTracking": {
+    "enabled": false,
+    "states": []
+  },
+  "states": {
+    "idle": [
+      "arceus-idle.apng"
+    ],
+    "roam": [
+      "arceus-roam.apng"
+    ],
+    "yawning": [
+      "arceus-yawning.apng"
+    ],
+    "dozing": [
+      "arceus-dozing.apng"
+    ],
+    "collapsing": [
+      "arceus-collapsing.apng"
+    ],
+    "thinking": [
+      "arceus-thinking.apng"
+    ],
+    "working": [
+      "arceus-working-typing.apng"
+    ],
+    "juggling": [
+      "arceus-working-juggling.apng"
+    ],
+    "sweeping": [
+      "arceus-working-sweeping.apng"
+    ],
+    "error": [
+      "arceus-error.apng"
+    ],
+    "attention": [
+      "arceus-happy.apng"
+    ],
+    "notification": [
+      "arceus-notification.apng"
+    ],
+    "carrying": [
+      "arceus-working-carrying.apng"
+    ],
+    "sleeping": [
+      "arceus-sleeping.apng"
+    ],
+    "waking": [
+      "arceus-waking.apng"
+    ]
+  },
+  "sleepSequence": {
+    "mode": "full"
+  },
+  "workingTiers": [
+    {
+      "minSessions": 3,
+      "file": "arceus-working-building.apng"
+    },
+    {
+      "minSessions": 2,
+      "file": "arceus-working-juggling.apng"
+    },
+    {
+      "minSessions": 1,
+      "file": "arceus-working-typing.apng"
+    }
+  ],
+  "jugglingTiers": [
+    {
+      "minSessions": 2,
+      "file": "arceus-working-conducting.apng"
+    },
+    {
+      "minSessions": 1,
+      "file": "arceus-working-juggling.apng"
+    }
+  ],
+  "idleAnimations": [
+    {
+      "file": "arceus-idle-pulse.apng",
+      "duration": 4800
+    }
+  ],
+  "hitBoxes": {
+    "default": {
+      "x": 24,
+      "y": 18,
+      "w": 218,
+      "h": 164
+    },
+    "sleeping": {
+      "x": 24,
+      "y": 34,
+      "w": 218,
+      "h": 148
+    }
+  },
+  "sleepingHitboxFiles": [
+    "arceus-sleeping.apng",
+    "arceus-dozing.apng",
+    "arceus-collapsing.apng"
+  ],
+  "reactions": {
+    "drag": {
+      "file": "arceus-react-drag.apng"
+    },
+    "clickLeft": {
+      "file": "arceus-react-left.apng",
+      "duration": 1800
+    },
+    "clickRight": {
+      "file": "arceus-react-right.apng",
+      "duration": 1800
+    },
+    "double": {
+      "files": [
+        "arceus-react-double.apng"
+      ],
+      "duration": 2200
+    }
+  },
+  "miniMode": {
+    "supported": true,
+    "offsetRatio": 0.4,
+    "states": {
+      "mini-idle": [
+        "arceus-mini-idle.apng"
+      ],
+      "mini-peek": [
+        "arceus-mini-peek.apng"
+      ],
+      "mini-working": [
+        "arceus-mini-typing.apng"
+      ],
+      "mini-alert": [
+        "arceus-mini-alert.apng"
+      ],
+      "mini-happy": [
+        "arceus-mini-happy.apng"
+      ],
+      "mini-sleep": [
+        "arceus-mini-sleep.apng"
+      ],
+      "mini-enter": [
+        "arceus-mini-enter.apng"
+      ],
+      "mini-enter-sleep": [
+        "arceus-mini-enter-sleep.apng"
+      ],
+      "mini-crabwalk": [
+        "arceus-mini-swim.apng"
+      ]
+    },
+    "timings": {
+      "minDisplay": {
+        "mini-alert": 4000,
+        "mini-happy": 4000
+      },
+      "autoReturn": {
+        "mini-alert": 4000,
+        "mini-happy": 4000
+      }
+    },
+    "hitBox": {
+      "x": 56,
+      "y": 56,
+      "w": 154,
+      "h": 132
+    }
+  }
+}
